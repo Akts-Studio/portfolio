@@ -1,6 +1,14 @@
 # Durum — websitesi (eymen.akts.tr)
 
-Güncelleme: 2026-10-22 | Son araç: claude
+Güncelleme: 2026-12-12 | Son araç: claude
+
+## 2026-12-12 — baştan yeniden tasarım (DAL `yeniden-tasarim`, CANLI DEĞİL)
+
+Eymen sesli aramada "baştan, scroll animasyonlu" istedi. main'e birleştirme = yayın; Eymen'in onayını bekliyor.
+- index.html sıfırdan: ince üst çubuk + okuma çizgisi, dev "Eymen / Aktaş." (kaydırınca satırlar iki yana ayrılır), manifesto (kelimeler kaydırdıkça yanar, sticky), kaydırmaya bağlı iki teknoloji şeridi, öne çıkan 3 uygulama yatay sabit sahnede, numaralı proje dizini, çizilen zaman çizgili roller, hakkında + Discord kartı (JS/CSS aynen taşındı), büyük e-posta, katmanlı "Nemy." sonu.
+- `scroll-katman.js` kaldırıldı; yerine sayfa içi motor: `data-k="leave|pin|pass"` öğelerine `--p` yazar. `data-scroll-oran` / `?oran=` / `scrollKatman.oran` hâlâ çalışır (0 = kapalı); pin sahneleri orandan etkilenmez.
+- Uygulama ekran görüntüleri artık yerel: `assets/shots/*.jpg` (akts-landing'den kopya). Font CSS yolu göreli.
+- Dar ekran (<=820px) ve reduced-motion: yatay sahne dikey kartlara, manifesto düz metne döner.
 
 ## Hedef
 
