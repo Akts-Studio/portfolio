@@ -6,15 +6,16 @@ Kişisel portfolyo sitem.
 
 ## Hakkında
 
-Minecraft ekosisteminde çalışıyorum; yanında makine öğrenmesi ve derin
-öğrenmeyle ilgileniyorum.
+PaketSoft'un kurucusuyum, BlankReel'de developer'ım. Web, Android ve
+makine öğrenmesi üzerine çalışıyorum; kod yazmaya Minecraft'ta başladım.
 
-- **Ecstacy Anticheat** — Media Manager
+- **PaketSoft** — kurucu ve developer
+- **BlankReel** — developer
 - **TrPrac** — eski owner
 - **wrus.net** — eski developer
 
-Site tek sayfalık statik bir çalışma: koyu/açık tema, marka renkli
-teknoloji ikonları ve bölüm bazlı içerik.
+Site tek sayfalık statik bir çalışma: koyu/açık tema, yayındaki işlerin
+gerçek ekranlarıyla cihaz görünümleri, beceriler ve projeler.
 
 ## Kaynak kod
 
