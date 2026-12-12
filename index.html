@@ -1330,7 +1330,7 @@ document.querySelectorAll(".rv").forEach(el => (reduce.matches || !rvIO) ? el.cl
     iletisim: "Bir fikrin varsa yaz. Önce bana da sorabilirsin!",
   };
   const yukle = () => import("./assets/piko.js").then(m => m.piko({ satirlar })).catch(() => {});
-  const bos = window.requestIdleCallback || (f => setTimeout(f, 600));
+  const bos = f => "requestIdleCallback" in window ? requestIdleCallback(f, { timeout: 2500 }) : setTimeout(f, 600);
   if (document.readyState === "complete") bos(yukle); else addEventListener("load", () => bos(yukle), { once: true });
 })();
 </script>
