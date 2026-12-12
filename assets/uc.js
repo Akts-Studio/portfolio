@@ -432,8 +432,8 @@ function kameraYerlestir(cam, egim) {
 }
 
 /* ═══════════ Canlı vitrin: tek sahne, işler sırayla ═══════════
-   Geçiş: kapak yarıya iner, cihazlar bir tur döner, ekranlar
-   değişir, kapak yeni işle açılır. */
+   Kart değişince tuval yeni karta taşınır ve yeni iş doğrudan,
+   kapak açık hâlde görünür; eski iş hiç gösterilmez. */
 export async function vitrin(fig, CANLI) {
   const yer = fig.querySelector(".uc"), canvas = yer?.querySelector("canvas"); if (!canvas || !CANLI.length) return;
   let r;
@@ -455,8 +455,9 @@ export async function vitrin(fig, CANLI) {
   golgeTema(); temaDinle.add(golgeTema);
 
   // İşlerin ekranları ilk gerektiğinde kurulur
-  const hazir = new Map();
+  const hazir = new Map(), hazirSon = new Map();
   const hazirla = i => {
+    i = (i + CANLI.length) % CANLI.length;
     if (hazir.has(i)) return hazir.get(i);
     const c = CANLI[i];
     const p = (async () => {
@@ -472,7 +473,7 @@ export async function vitrin(fig, CANLI) {
       const kodM = kodK ? kodKarti(kodK.tex) : null;
       return { c, ekran, telE, kodK, kodM, kasa: tonla(c.renk, 0x9a9aa0, .62), arka: tonla(c.renk, 0x2a2a2e, .5) };
     })();
-    hazir.set(i, p); return p;
+    hazir.set(i, p); p.then(v => hazirSon.set(i, v)); return p;
   };
   let is = null, t0 = 0;
   const uygula = h => {
@@ -501,13 +502,21 @@ export async function vitrin(fig, CANLI) {
   // gecis.p: 0 → 1; .4'te ekranlar değişir
   let gecis = null, telOlc = 0, kodOlc = 0, sonCiz = 0, ilk = true;
   kapak.rotation.x = azaltMQ.matches ? ACIK : KAPALI;
+  let istenen = -1;
   const basla = async (i, acilis, hizli) => {
     const h = hazirla(i);
-    // Kart değişti: tuval yeni karta taşındı, dizüstü kapalıdan açılarak yeni işi gösterir
+    // Kart değişti: tuval yeni karta taşındı. Yeni iş hazır olunca doğrudan,
+    // kapak açık gösterilir; sayfa tuvali ancak o zaman görünür yapar.
     if (hizli) {
-      gecis = { p: .4, acilis: true, h, a0: durum.aci, a1: durum.aci };
-      kapak.rotation.x = azaltMQ.matches ? ACIK : KAPALI; telOlc = kodOlc = 0;
-      hazirla((i + 1) % CANLI.length);
+      istenen = i; gecis = null;
+      const bitir = v => {
+        if (istenen !== i) return;
+        uygula(v); kapak.rotation.x = ACIK;
+        telOlc = v.telE ? 1 : 0; kodOlc = v.kodM ? 1 : 0;
+        fig.dispatchEvent(new CustomEvent("uc-hazir", { detail: { i } }));
+      };
+      if (hazirSon.has(i)) bitir(hazirSon.get(i)); else h.then(bitir, () => {});
+      hazirla(i + 1); hazirla(i - 1);
       return;
     }
     if (acilis) { uygula(await h); gecis = { p: .4, acilis: true, a0: durum.aci, a1: durum.aci }; }
@@ -517,8 +526,8 @@ export async function vitrin(fig, CANLI) {
       if (gecis && !gecis.acilis && !gecis.alindi) { gecis.h = h; gecis.bekle = null; return; }
       gecis = { p: 0, h, a0, a1 };
     }
-    // Sıradakini önceden hazırla
-    hazirla((i + 1) % CANLI.length);
+    // Komşuları önceden hazırla
+    hazirla(i + 1); hazirla(i - 1);
   };
   fig.addEventListener("sec", e => basla(e.detail.i, false, e.detail.hizli));
 
