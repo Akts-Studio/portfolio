@@ -207,6 +207,10 @@ footer a:hover{color:var(--fg);border-color:var(--line);background:var(--surface
   });
 })();
 </script>
+<script>
+/* Piko: sağ altta soruları yanıtlar; konuşma tarayıcıya kaydedilmez */
+addEventListener("load", () => import("./assets/piko.js").then(m => m.piko({ satirlar: { selam: "Selam, ben Piko! Bir şey merak edersen sağ alttayım." } })).catch(() => {}), { once: true });
+</script>
 
 </body>
 </html>
