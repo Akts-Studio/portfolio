@@ -53,8 +53,10 @@ export function piko3d(canvas) {
   const sahne = new THREE.Scene();
   const pm = new THREE.PMREMGenerator(r);
   sahne.environment = pm.fromScene(new RoomEnvironment(), .04).texture; pm.dispose();
-  const ana = new THREE.DirectionalLight(0xffffff, 1.6); ana.position.set(2.5, 4, 5); sahne.add(ana);
-  const arka = new THREE.DirectionalLight(0xffd2b0, 1.1); arka.position.set(-3, 2, -4); sahne.add(arka);
+  sahne.environmentIntensity = .3;           // yansıma az: mat görünüm
+  sahne.add(new THREE.HemisphereLight(0xfff3e8, 0x3b2b20, 1.1));
+  const ana = new THREE.DirectionalLight(0xffffff, 1.15); ana.position.set(2.5, 4, 5); sahne.add(ana);
+  const arka = new THREE.DirectionalLight(0xffd2b0, .55); arka.position.set(-3, 2, -4); sahne.add(arka);
 
   const cam = new THREE.PerspectiveCamera(28, 1, .1, 30);
   cam.position.set(0, .12, 4.6); cam.lookAt(0, .08, 0);
@@ -62,24 +64,24 @@ export function piko3d(canvas) {
   // ── model ──
   const kok = new THREE.Group(); sahne.add(kok);        // konum ve zıplama
   const govde = new THREE.Group(); kok.add(govde);       // dönüş ve numaralar
-  const kafaMal = new THREE.MeshPhysicalMaterial({ color: TURUNCU, roughness: .36, clearcoat: .9, clearcoatRoughness: .14, sheen: .3, sheenColor: new THREE.Color(0xffc49a) });
+  const kafaMal = new THREE.MeshStandardMaterial({ color: TURUNCU, roughness: .85, metalness: 0 });
   govde.add(new THREE.Mesh(kafaGeo(), kafaMal));
 
   // yüz dokusu
   const tuv = document.createElement("canvas"); tuv.width = 512; tuv.height = Math.round(512 * EY / EG);
   const c = tuv.getContext("2d");
   const doku = new THREE.CanvasTexture(tuv); doku.colorSpace = THREE.SRGBColorSpace; doku.anisotropy = 4;
-  const ekranMal = new THREE.MeshPhysicalMaterial({
-    map: doku, emissiveMap: doku, emissive: 0xffffff, emissiveIntensity: .85, transparent: true, alphaTest: .02,
-    roughness: .12, metalness: 0, clearcoat: 1, clearcoatRoughness: .05,
+  const ekranMal = new THREE.MeshStandardMaterial({
+    map: doku, emissiveMap: doku, emissive: 0xffffff, emissiveIntensity: .6, transparent: true, alphaTest: .02,
+    roughness: .75, metalness: 0,
   });
   const ekran = new THREE.Mesh(ekranGeo(), ekranMal); govde.add(ekran);
 
   // anten ve ampul
-  const antenMal = new THREE.MeshPhysicalMaterial({ color: 0xe0661a, roughness: .4, clearcoat: .6 });
+  const antenMal = new THREE.MeshStandardMaterial({ color: 0xe0661a, roughness: .85 });
   const anten = new THREE.Mesh(new THREE.CylinderGeometry(.026, .036, .25, 20), antenMal);
   anten.position.y = B + .1; govde.add(anten);
-  const ampulMal = new THREE.MeshStandardMaterial({ color: 0xffb27a, emissive: 0xffb27a, emissiveIntensity: 1, roughness: .25 });
+  const ampulMal = new THREE.MeshStandardMaterial({ color: 0xffb27a, emissive: 0xffb27a, emissiveIntensity: .5, roughness: .7 });
   const ampul = new THREE.Mesh(new THREE.SphereGeometry(.088, 32, 24), ampulMal);
   ampul.position.y = B + .25; govde.add(ampul);
   // ampulün ışıltısı
@@ -87,7 +89,7 @@ export function piko3d(canvas) {
   const pc = pt.getContext("2d"), gr = pc.createRadialGradient(32, 32, 0, 32, 32, 32);
   gr.addColorStop(0, "rgba(255,190,140,.9)"); gr.addColorStop(.35, "rgba(255,150,80,.35)"); gr.addColorStop(1, "rgba(255,120,40,0)");
   pc.fillStyle = gr; pc.fillRect(0, 0, 64, 64);
-  const isilti = new THREE.Sprite(new THREE.SpriteMaterial({ map: new THREE.CanvasTexture(pt), blending: THREE.AdditiveBlending, depthWrite: false, transparent: true }));
+  const isilti = new THREE.Sprite(new THREE.SpriteMaterial({ map: new THREE.CanvasTexture(pt), blending: THREE.AdditiveBlending, depthWrite: false, transparent: true, opacity: .4 }));
   isilti.position.copy(ampul.position); isilti.scale.setScalar(.42); govde.add(isilti);
 
   // ── yüz çizimi ──
@@ -174,8 +176,8 @@ export function piko3d(canvas) {
 
     // ampul nefes alır
     const nabiz = (Math.sin(t * (dusun ? 9 : 2.6)) + 1) / 2;
-    ampulMal.emissiveIntensity = .7 + nabiz * 1.1;
-    isilti.scale.setScalar(.36 + nabiz * .16);
+    ampulMal.emissiveIntensity = .35 + nabiz * .45;
+    isilti.scale.setScalar(.3 + nabiz * .08);
 
     // süzülme
     let y = Math.sin(t * 2.1) * .045, rx = simdi.bakY * .28 + simdi.egimX, ry = simdi.bakX * .55, rz = simdi.egimZ, sx = 1, sy = 1;
