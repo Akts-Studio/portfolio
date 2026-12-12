@@ -501,8 +501,15 @@ export async function vitrin(fig, CANLI) {
   // gecis.p: 0 → 1; .4'te ekranlar değişir
   let gecis = null, telOlc = 0, kodOlc = 0, sonCiz = 0, ilk = true;
   kapak.rotation.x = azaltMQ.matches ? ACIK : KAPALI;
-  const basla = async (i, acilis) => {
+  const basla = async (i, acilis, hizli) => {
     const h = hazirla(i);
+    // Kart değişti: tuval yeni karta taşındı, dizüstü kapalıdan açılarak yeni işi gösterir
+    if (hizli) {
+      gecis = { p: .4, acilis: true, h, a0: durum.aci, a1: durum.aci };
+      kapak.rotation.x = azaltMQ.matches ? ACIK : KAPALI; telOlc = kodOlc = 0;
+      hazirla((i + 1) % CANLI.length);
+      return;
+    }
     if (acilis) { uygula(await h); gecis = { p: .4, acilis: true, a0: durum.aci, a1: durum.aci }; }
     else {
       const a0 = durum.aci, f = on() - .28;
@@ -513,7 +520,7 @@ export async function vitrin(fig, CANLI) {
     // Sıradakini önceden hazırla
     hazirla((i + 1) % CANLI.length);
   };
-  fig.addEventListener("sec", e => basla(e.detail.i, false));
+  fig.addEventListener("sec", e => basla(e.detail.i, false, e.detail.hizli));
 
   const s = {
     kare(t, dt) {
