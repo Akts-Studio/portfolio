@@ -237,6 +237,14 @@ p,li,h3{overflow-wrap:break-word}
 .hakkinda .yazi p+p{margin-top:1.1em}
 .hakkinda .yazi b{color:var(--y);font-weight:600}
 .yan{display:grid;gap:36px;position:sticky;top:84px}
+.blok{margin:0;display:none}
+.uc-var .blok{display:block}
+.blok-sahne{position:relative;aspect-ratio:1/1;max-width:340px;margin:-8px auto 0;touch-action:pan-y;cursor:grab}
+.blok-sahne:active{cursor:grabbing}
+.blok-sahne canvas{display:block;width:100%;height:100%;opacity:0;transition:opacity .9s var(--ease)}
+.blok.gl canvas{opacity:1}
+.blok figcaption{font-size:13px;line-height:1.5;color:var(--y3);text-align:center;max-width:30ch;margin:6px auto 0;text-wrap:balance}
+@media (max-width:900px){.blok-sahne{max-width:280px}}
 blockquote{font:700 clamp(24px,2.3vw,32px)/1.2 var(--dev);letter-spacing:-.03em}
 blockquote cite{display:block;margin-top:12px;font:500 14px/1.4 var(--font);letter-spacing:0;color:var(--y3);font-style:normal}
 .dc-wrap .etiket-k{margin-bottom:12px}
@@ -297,17 +305,49 @@ blockquote cite{display:block;margin-top:12px;font:500 14px/1.4 var(--font);lett
    bir kez yatıktan düzlenir (geçişli), .cihazlar imleç ve kaydırmayla her
    karede döner (geçişsiz). Derinlik: telefon ve kod kartı translateZ ile
    dizüstünün önünde durur. */
-.canli-liste{display:grid;gap:clamp(72px,12svh,140px)}
-.canli{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,5vw,80px);align-items:center}
-.canli:nth-child(even) .canli-yazi{order:2}
+/* Vitrin: solda tek sahne (three.js, yoksa CSS cihazlar), sağda sekmeler ve anlatım */
+.vitrin{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(24px,4vw,64px);align-items:center}
+.v-sahne{position:relative;margin:0;min-width:0}
+.v-yedek{display:grid;aspect-ratio:1.22;align-items:center;transition:opacity .6s var(--ease),visibility 0s .6s}
+.v-y{grid-area:1/1;opacity:0;visibility:hidden;transition:opacity .5s var(--ease),visibility 0s .5s}
+.v-y.on{opacity:1;visibility:visible;transition:opacity .5s var(--ease)}
+.v-sahne .uc{position:absolute;inset:0 0 auto;aspect-ratio:1.22;touch-action:pan-y;cursor:grab;-webkit-tap-highlight-color:transparent}
+.v-sahne .uc.tutuyor,.v-sahne .uc:active{cursor:grabbing}
+.v-sahne canvas{display:block;width:100%;height:100%;opacity:0;transition:opacity .8s var(--ease);outline:none}
+.v-sahne.gl canvas{opacity:1}
+.v-sahne.gl .v-yedek{opacity:0;visibility:hidden}
+.v-sahne figcaption{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 18px;margin-top:8px;font-size:13px;color:var(--y3);text-align:center}
+.v-ipucu{display:none;align-items:center;gap:6px;font-weight:600;color:var(--y2)}
+.v-ipucu svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.v-sahne.gl .v-ipucu{display:inline-flex}
+.v-panel{min-width:0}
+.v-sekmeler{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:clamp(24px,3.4vw,36px)}
+.v-sekme{position:relative;display:inline-flex;align-items:center;gap:9px;padding:8px 14px 8px 9px;border:0;border-radius:999px;overflow:hidden;
+  font:600 14px/1 var(--font);color:var(--y2);background:var(--z2);box-shadow:inset 0 0 0 1px var(--cizgi);cursor:pointer;
+  transition:background-color .25s var(--ease),color .25s var(--ease),transform .15s var(--ease);-webkit-tap-highlight-color:transparent}
+.v-sekme img{width:22px;height:22px;border-radius:6px;object-fit:contain;flex-shrink:0}
+.v-sekme img.genis{width:auto;max-width:56px;padding:2px 4px;background:#fff}
+.v-sekme span{white-space:nowrap}
+.v-sekme i{position:absolute;left:12px;right:12px;bottom:3px;height:2px;border-radius:2px;background:var(--k);transform:scaleX(var(--p,0));transform-origin:0 50%;opacity:0}
+.v-sekme[aria-selected="true"]{color:var(--y);background:color-mix(in srgb,var(--k) 16%,var(--z2));box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--k) 55%,transparent)}
+.v-sekme[aria-selected="true"] i{opacity:1}
+.v-sekme:active{transform:scale(.96)}
+.v-sekme:focus-visible{outline:2px solid var(--k);outline-offset:2px}
+@media (hover:hover) and (pointer:fine){.v-sekme:not([aria-selected="true"]):hover{color:var(--y);background:var(--kart)}}
+.v-icerik{display:grid}
+.v-is{grid-area:1/1;min-width:0}
+.v-is.gel>*{animation:vgel .7s var(--ease) both}
+.v-is.gel>:nth-child(2){animation-delay:.05s}.v-is.gel>:nth-child(3),.v-is.gel>:nth-child(4){animation-delay:.1s}
+.v-is.gel>:nth-child(5){animation-delay:.15s}.v-is.gel>:nth-child(6){animation-delay:.2s}.v-is.gel>:nth-child(n+7){animation-delay:.25s}
+@keyframes vgel{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 .canli-ust{display:flex;align-items:center;gap:14px;min-width:0}
 .canli-logo{width:48px;height:48px;border-radius:12px;flex-shrink:0;object-fit:contain}
 .canli-logo.genis{width:auto;height:48px;max-width:150px;padding:7px 12px;background:#fff;box-shadow:inset 0 0 0 1px rgba(0,0,0,.08)}
 .canli-ust>div{min-width:0}
 .canli-ust small{display:block;font-size:13px;font-weight:600;color:var(--y3)}
 .canli-ust h3{font-size:clamp(30px,3vw,42px);letter-spacing:-.035em;line-height:1.05;overflow-wrap:anywhere}
-.canli .ozet{margin-top:18px;color:var(--y2);font-size:17px;line-height:1.55;max-width:46ch}
-.canli h4{margin-top:24px;font-size:13px;font-weight:600;color:var(--y3)}
+.v-is .ozet{margin-top:18px;color:var(--y2);font-size:17px;line-height:1.55;max-width:46ch}
+.v-is h4{margin-top:24px;font-size:13px;font-weight:600;color:var(--y3)}
 .madde{list-style:none;display:grid;gap:9px;margin-top:10px}
 .madde li{position:relative;padding-left:22px;font-size:15.5px;line-height:1.45}
 .madde li::before{content:"";position:absolute;left:2px;top:.52em;width:8px;height:8px;border-radius:3px;background:var(--k);box-shadow:0 0 0 3px color-mix(in srgb,var(--k) 22%,transparent)}
@@ -327,7 +367,6 @@ blockquote cite{display:block;margin-top:12px;font:500 14px/1.4 var(--font);lett
 .sahne.rv.in{opacity:1;transform:none}
 .cihazlar{position:relative;transform-style:preserve-3d;
   transform:rotateX(calc(var(--s,0) * 6deg + var(--rx,0deg))) rotateY(calc(var(--y0,-9deg) + var(--ry,0deg)))}
-.canli:nth-child(even) .cihazlar{--y0:9deg}
 .laptop{position:relative;transform-style:preserve-3d}
 .kapak{position:relative;padding:2.1% 2.1% 2.6%;border-radius:clamp(12px,1.6vw,20px) clamp(12px,1.6vw,20px) 4px 4px;background:#0c0c0e;
   box-shadow:0 0 0 1.5px #3b3b40,0 0 0 3px #16161a,inset 0 0 0 1px #000,0 40px 80px -30px rgba(0,0,0,.55)}
@@ -364,10 +403,13 @@ blockquote cite{display:block;margin-top:12px;font:500 14px/1.4 var(--font);lett
 [data-theme="light"] .golge{background:radial-gradient(closest-side,rgba(0,0,0,.22),transparent)}
 .sahne figcaption{margin-top:clamp(34px,5vw,56px);text-align:center;font-size:13px;color:var(--y3)}
 @media (max-width:900px){
-  .canli{grid-template-columns:minmax(0,1fr)}
-  .canli:nth-child(even) .canli-yazi{order:0}
+  .vitrin{grid-template-columns:minmax(0,1fr);gap:8px}
+  .v-yedek,.v-sahne .uc{aspect-ratio:1.18}
+  .v-sekmeler{flex-wrap:nowrap;overflow-x:auto;margin:0 calc(var(--kenar,20px) * -1) 24px;padding:2px var(--kenar,20px);scrollbar-width:none;scroll-padding:0 var(--kenar,20px)}
+  .v-sekmeler::-webkit-scrollbar{display:none}
+  .v-sekme{flex-shrink:0}
   .sahne{padding:2% 4% 0}
-  .cihazlar,.canli:nth-child(even) .cihazlar{--y0:0deg}
+  .cihazlar{--y0:0deg}
   .kod{left:-2%;width:64%;font-size:10px;padding:11px 12px 12px}
   .telefon{width:25%;right:-2%}
 }
@@ -408,6 +450,7 @@ blockquote cite{display:block;margin-top:12px;font:500 14px/1.4 var(--font);lett
   .sahne.rv{transform:none;transition:none}
   .cihazlar{transform:rotateY(var(--y0,-9deg))}
   .ekran-ic.kayar img{animation:none}
+  .v-is.gel>*{animation:none}
 }
 
 /* ═══════════ DISCORD PROFİL KARTI ═══════════
@@ -516,8 +559,8 @@ blockquote cite{display:block;margin-top:12px;font:500 14px/1.4 var(--font);lett
 
 <section class="bolum" id="canli" aria-labelledby="canli-b">
   <div class="ic">
-    <div class="bolum-bas rv"><span class="etiket-k">Canlı</span><h2 id="canli-b">Yayındaki işler</h2><p>Ekranlardaki her şey sitelerin bugünkü hâli. İmleci üzerinde gezdir, cihazlar döner; Avantaj Depo kendi kendine kayar.</p></div>
-    <div class="canli-liste" id="canliListe"></div>
+    <div class="bolum-bas rv"><span class="etiket-k">Canlı</span><h2 id="canli-b">Yayındaki işler</h2><p>Ekranlardaki her şey sitelerin bugünkü hâli, kullanılırken. İşler sırayla değişir; birini seç ya da cihazları sürükleyip çevir.</p></div>
+    <div class="vitrin rv" id="vitrin"></div>
   </div>
 </section>
 
@@ -555,6 +598,7 @@ blockquote cite{display:block;margin-top:12px;font:500 14px/1.4 var(--font);lett
       <p class="rv">Nasıl çalıştığıma gelince: çoğunlukla <b>vibe coder</b>’ım. Uzun uzun plan yapmak yerine AI ile hızlıca deniyor, çalışanı tutup gerisini atıyorum. Hızlı sonuç veriyor; önemli olan yerlerde de altında ne döndüğünü anlamaya özen gösteriyorum.</p>
     </div>
     <div class="yan">
+      <figure class="blok rv" data-uc="blok"><div class="blok-sahne"><canvas aria-hidden="true"></canvas></div><figcaption>3×3×3 blok: bir Minecraft bloğu, bir paket ve bir tensör. Turuncular, ağdan geçen sinyal.</figcaption></figure>
       <blockquote class="rv">“Konuşmak ucuzdur. Bana kodu göster.”<cite>Linus Torvalds</cite></blockquote>
       <div class="rv dc-wrap">
         <span class="etiket-k">Şu an Discord’da</span>
@@ -759,21 +803,24 @@ const CANLI = [
     madde: ["Mağaza vitrini, mağaza paneli ve developer API’si", "30 hazır sektör teması ve tasarım düzenleyici", "Ödeme, kargo, muhasebe ve SMS dahil 66+ entegrasyon"],
     sayilar: [["30", "hazır tema"], ["66+", "entegrasyon"], ["%0", "satış komisyonu"]],
     yigin: ["Next.js 16", "React 19", "TypeScript", "PostgreSQL", "Tailwind CSS", "GSAP", "three.js"],
-    ekran: "assets/shots/paketsoft.webp", tel: "assets/shots/paketsoft-mobil.webp" },
+    ekran: "assets/shots/paketsoft.webp", tel: "assets/shots/paketsoft-mobil.webp",
+    dongu: ["assets/shots/loop/paketsoft-1.webp", "assets/shots/loop/paketsoft-2.webp", "assets/shots/loop/paketsoft-3.webp", "assets/shots/loop/paketsoft-4.webp"], hedef: [[.39, .69], [.45, .42], [.48, .28], [.27, .55]] },
   { ad: "Avantaj Depo", rol: "PaketSoft ile kurulan mağaza", url: "https://avantajdepo.com", renk: "#ff7a00", logo: "assets/logo/avantajdepo.webp", genis: true,
     ozet: "Elektrikli el aletleri, banyo, bahçe ve güvenlik ürünleri satan mağaza; PaketSoft’un üzerinde yayında. Dizüstündeki ekran sitenin baştan sona bugünkü hâli.",
     baslik: "Mağazada",
     madde: ["Einhell, Bosch, VitrA, Grohe ve Kärcher dahil marka vitrinleri", "Kategori sayfaları, kampanyalar ve havale/EFT’ye %5 indirim", "Mobilde alt menü, barkodla arama ve hızlı iletişim"],
     sayilar: [["6", "kategori"], ["12", "marka"], ["%5", "havale indirimi"]],
     yigin: ["PaketSoft", "Mobil uyumlu tema"],
-    ekran: "assets/shots/avantaj-uzun.webp", kayar: true, tel: "assets/shots/avantaj-mobil.webp" },
+    ekran: "assets/shots/avantaj-uzun.webp", kayar: true, tel: "assets/shots/avantaj-mobil.webp",
+    hedef: [[.5, .35], [.3, .55], [.68, .5], [.45, .62], [.55, .4]] },
   { ad: "BlankReel", rol: "Developer", url: "https://blankreel.com", renk: "#f5c518", logo: "assets/logo/blankreel.svg",
     ozet: "Kodla kısa video üreten API. Sahneleri JSON olarak gönderiyorsun; TikTok, Shorts ve Reels için hazır dikey video dönüyor.",
     baslik: "Üründe",
     madde: ["Tek istekle render eden REST API ve hazır şablonlar", "n8n, Make ve Zapier ile otomasyon", "Ajanlar için MCP bağlantısı"],
     sayilar: [["1080p", "dikey video"], ["60", "FPS"]],
     yigin: ["Next.js", "Remotion", "Supabase", "TypeScript"],
-    ekran: "assets/shots/blankreel.webp",
+    ekran: "assets/shots/blankreel.webp", tel: "assets/shots/blankreel-tel.webp", telVideo: true,
+    dongu: ["assets/shots/loop/blankreel-1.webp", "assets/shots/loop/blankreel-2.webp", "assets/shots/loop/blankreel-3.webp"], hedef: [[.93, .12], [.83, .72], [.55, .72]],
     kod: `<b>POST</b> /api/v1/render\n{\n  <u>"template_id"</u>: <em>"tpl_official_storytelling"</em>,\n  <u>"scenes"</u>: [{\n    <u>"text"</u>: <em>"In 1994, a deep-sea diver…"</em>,\n    <u>"duration"</u>: 5.3\n  }]\n}` },
   { ad: "akts.tr", rol: "Tasarım ve kod", url: "https://akts.tr", renk: "#e0453a", logo: "assets/logo/akts.svg",
     ozet: "Akts Studio’nun ana sayfası: yayındaki uygulamalar, siteler ve servisler tek yerde, her biri gerçek ekranıyla.",
@@ -781,7 +828,8 @@ const CANLI = [
     madde: ["Uygulamaları telefon ekranlarıyla gösteren vitrin", "Açık ve koyu tema, mobil menü", "main’e her push’ta GitHub Actions ile otomatik yayın"],
     sayilar: [],
     yigin: ["React 19", "Vite", "TypeScript", "Tailwind CSS"],
-    ekran: "assets/shots/akts.webp" },
+    ekran: "assets/shots/akts.webp", tel: "assets/shots/mehtapp.jpg",
+    dongu: ["assets/shots/loop/akts-1.webp", "assets/shots/loop/akts-2.webp", "assets/shots/loop/akts-3.webp"], hedef: [[.86, .11], [.5, .72], [.24, .8]] },
 ];
 // GitHub'daki depolarımın dil dağılımı (profil istatistiği, Aralık 2026)
 const DILLER = [["HTML", 46.2, "#e34c26"], ["TypeScript", 20.3, "#3178c6"], ["CSS", 12.5, "#663399"], ["Python", 11.2, "#3572a5"], ["JavaScript", 6.2, "#f1e05a"], ["Java", 1.9, "#b07219"], ["Diğer", 1.7, "#8b8b93"]];
@@ -862,19 +910,9 @@ document.getElementById("digerler").innerHTML = diger.map(p => `
   <div><h3>${esc0(p.ad)}</h3><p>${esc0(p.d)}</p></div>${ok}
 </a>`).join("");
 bolumGizle("uygB", !uyg.length); bolumGizle("digerB", !diger.length);
-// Canlı: dizüstü + telefon (ya da kod kartı)
-document.getElementById("canliListe").innerHTML = CANLI.map((c, i) => `
-<article class="canli" style="--k:${renk(c.renk)}" aria-labelledby="canli-${i}">
-  <div class="canli-yazi rv">
-    <div class="canli-ust"><img class="canli-logo${c.genis ? " genis" : ""}" src="${esc0(c.logo)}" alt="" height="48" loading="lazy"><div><small>${esc0(c.rol)}</small><h3 id="canli-${i}">${esc0(c.ad)}</h3></div></div>
-    <p class="ozet">${esc0(c.ozet)}</p>
-    ${(c.madde || []).length ? `<h4>${esc0(c.baslik)}</h4><ul class="madde">${c.madde.map(m => `<li>${esc0(m)}</li>`).join("")}</ul>` : ""}
-    ${(c.sayilar || []).length ? `<dl class="sayilar">${c.sayilar.map(([a, b]) => `<div><dt>${esc0(a)}</dt><dd>${esc0(b)}</dd></div>`).join("")}</dl>` : ""}
-    ${(c.yigin || []).length ? `<ul class="yigin-k" aria-label="Kullanılanlar">${c.yigin.map(t => `<li>${esc0(t)}</li>`).join("")}</ul>` : ""}
-    <a class="git" href="${esc0(c.url)}" target="_blank" rel="noopener"><span>${esc0(host(c.url))} sitesini aç</span>${ok}</a>
-  </div>
-  <figure class="sahne rv">
-    <div class="cihazlar" aria-hidden="true">
+// Canlı: solda dönen cihazlar, sağda anlatım; işler sırayla değişir
+const vitrinEl = document.getElementById("vitrin");
+const cihazHTML = c => `<div class="cihazlar">
       <div class="laptop">
         <div class="kapak"><span class="kamera"></span>
           <div class="ekran"><div class="tarayici"><i></i><i></i><i></i><span>${KILIT}${esc0(host(c.url))}</span></div>
@@ -885,11 +923,69 @@ document.getElementById("canliListe").innerHTML = CANLI.map((c, i) => `
       ${c.tel ? `<div class="telefon"><div class="tel-kasa"><div class="tel-ekran"><img src="${esc0(c.tel)}" alt="" loading="lazy" decoding="async"></div></div></div>` : ""}
       ${c.kod ? `<pre class="kod">${c.kod}</pre>` : ""}
       <div class="golge"></div>
-    </div>
-    <figcaption>${esc0(host(c.url))} · ekranlar 12 Aralık 2026’da canlı siteden alındı</figcaption>
-  </figure>
-</article>`).join("");
+    </div>`;
+vitrinEl.innerHTML = `
+<figure class="v-sahne" data-uc="vitrin">
+  <div class="v-yedek" aria-hidden="true">${CANLI.map((c, i) => `<div class="sahne v-y" data-i="${i}">${cihazHTML(c)}</div>`).join("")}</div>
+  <div class="uc"><canvas aria-label="Seçili işin dönen 3D dizüstü ve telefon görünümü; sürükleyerek çevrilebilir" role="img"></canvas></div>
+  <figcaption><span class="v-ipucu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M4 12l4-4M4 12l4 4M20 12l-4-4M20 12l-4 4"/></svg>Sürükle, çevir</span><span>Ekranlar 12 Aralık 2026’da canlı siteden alındı</span></figcaption>
+</figure>
+<div class="v-panel">
+  <div class="v-sekmeler" role="tablist" aria-label="Yayındaki işler">${CANLI.map((c, i) => `<button class="v-sekme" role="tab" id="vs-${i}" aria-controls="vp-${i}" aria-selected="false" tabindex="-1" type="button" style="--k:${renk(c.renk)}"><img src="${esc0(c.logo)}" alt="" width="22" height="22"${c.genis ? ' class="genis"' : ""}><span>${esc0(c.ad)}</span><i aria-hidden="true"></i></button>`).join("")}</div>
+  <div class="v-icerik">${CANLI.map((c, i) => `
+  <article class="v-is" id="vp-${i}" role="tabpanel" aria-labelledby="vs-${i}" style="--k:${renk(c.renk)}" hidden>
+    <div class="canli-ust"><img class="canli-logo${c.genis ? " genis" : ""}" src="${esc0(c.logo)}" alt="" height="48" loading="lazy"><div><small>${esc0(c.rol)}</small><h3>${esc0(c.ad)}</h3></div></div>
+    <p class="ozet">${esc0(c.ozet)}</p>
+    ${(c.madde || []).length ? `<h4>${esc0(c.baslik)}</h4><ul class="madde">${c.madde.map(m => `<li>${esc0(m)}</li>`).join("")}</ul>` : ""}
+    ${(c.sayilar || []).length ? `<dl class="sayilar">${c.sayilar.map(([a, b]) => `<div><dt>${esc0(a)}</dt><dd>${esc0(b)}</dd></div>`).join("")}</dl>` : ""}
+    ${(c.yigin || []).length ? `<ul class="yigin-k" aria-label="Kullanılanlar">${c.yigin.map(t => `<li>${esc0(t)}</li>`).join("")}</ul>` : ""}
+    <a class="git" href="${esc0(c.url)}" target="_blank" rel="noopener"><span>${esc0(host(c.url))} sitesini aç</span>${ok}</a>
+  </article>`).join("")}</div>
+</div>`;
 bolumGizle("canli", !CANLI.length);
+/* Vitrin sırası: 10 sn'de bir sonraki iş. Üzerindeyken, sürüklerken,
+   ekran dışındayken ya da hareket azaltılmışken bekler. */
+const vitrin = (() => {
+  const sekme = [...vitrinEl.querySelectorAll(".v-sekme")], panel = [...vitrinEl.querySelectorAll(".v-icerik .v-is")];
+  const yedek = [...vitrinEl.querySelectorAll(".v-y")], sahneF = vitrinEl.querySelector(".v-sahne");
+  const SURE = 10;
+  let aktif = -1, ilerleme = 0, sonT = 0, gorunur = false, ustunde = false, tutuyor = false, dongu = 0;
+  const sec = (i, kaynak) => {
+    i = (i + CANLI.length) % CANLI.length; if (i === aktif) return;
+    const ilk = aktif < 0; aktif = i; ilerleme = 0;
+    sekme.forEach((b, j) => { b.setAttribute("aria-selected", String(j === i)); b.tabIndex = j === i ? 0 : -1; b.style.setProperty("--p", 0); });
+    panel.forEach((p, j) => { p.hidden = j !== i; if (j === i) { p.classList.remove("gel"); void p.offsetWidth; p.classList.add("gel"); } });
+    yedek.forEach((y, j) => y.classList.toggle("on", j === i));
+    vitrinEl.style.setProperty("--k", renk(CANLI[i].renk));
+    if (kaynak === "kullanici") sekme[i].scrollIntoView({ block: "nearest", inline: "nearest", behavior: reduce.matches ? "auto" : "smooth" });
+    sahneF.dataset.aktif = i;
+    sahneF.dispatchEvent(new CustomEvent("sec", { detail: { i, ilk } }));
+  };
+  const adim = now => {
+    dongu = 0;
+    const dt = sonT ? Math.min(.1, (now - sonT) / 1000) : 0; sonT = now;
+    if (!(ustunde || tutuyor || reduce.matches)) {
+      ilerleme += dt / SURE;
+      if (ilerleme >= 1) sec(aktif + 1, "oto");
+    }
+    sekme[aktif]?.style.setProperty("--p", reduce.matches ? 1 : Math.min(1, ilerleme).toFixed(4));
+    if (gorunur) dongu = requestAnimationFrame(adim); else sonT = 0;
+  };
+  sekme.forEach((b, i) => b.addEventListener("click", () => sec(i, "kullanici")));
+  vitrinEl.querySelector(".v-sekmeler").addEventListener("keydown", e => {
+    const d = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key]; let h = null;
+    if (d) h = aktif + d; else if (e.key === "Home") h = 0; else if (e.key === "End") h = CANLI.length - 1;
+    if (h === null) return; e.preventDefault(); sec(h, "kullanici"); sekme[aktif].focus();
+  });
+  if (matchMedia("(hover:hover) and (pointer:fine)").matches) { vitrinEl.addEventListener("pointerenter", () => ustunde = true); vitrinEl.addEventListener("pointerleave", () => ustunde = false); }
+  vitrinEl.addEventListener("focusin", () => ustunde = true); vitrinEl.addEventListener("focusout", e => { if (!vitrinEl.contains(e.relatedTarget)) ustunde = false; });
+  const uc = vitrinEl.querySelector(".uc");
+  uc.addEventListener("pointerdown", () => tutuyor = true);
+  addEventListener("pointerup", () => tutuyor = false); addEventListener("pointercancel", () => tutuyor = false);
+  if ("IntersectionObserver" in window) new IntersectionObserver(es => { gorunur = es[0].isIntersecting; if (gorunur && !dongu) dongu = requestAnimationFrame(adim); }).observe(vitrinEl);
+  if (CANLI.length) sec(0);
+  return { aktif: () => aktif };
+})();
 // Beceriler
 const toplamDil = DILLER.reduce((t, d) => t + d[1], 0) || 1;
 document.getElementById("diller").innerHTML = `<div class="diller-bas"><span>GitHub’daki depolarımın dil dağılımı</span><span>Aralık 2026</span></div>
@@ -1163,6 +1259,23 @@ const rvIO = "IntersectionObserver" in window ? new IntersectionObserver(l => l.
   if (e.isIntersecting) { e.target.classList.add("in"); rvIO.unobserve(e.target); }
 }), { rootMargin: "0px 0px -10% 0px" }) : null;
 document.querySelectorAll(".rv").forEach(el => (reduce.matches || !rvIO) ? el.classList.add("in") : rvIO.observe(el));
+</script>
+<script>
+/* 3D sahneler: WebGL varsa ve görünüme yaklaşınca modül yüklenir */
+(() => {
+  let gl = false;
+  try { const c = document.createElement("canvas"); gl = !!(c.getContext("webgl2") || c.getContext("webgl")); } catch {}
+  if (!gl) return;
+  document.documentElement.classList.add("uc-var");
+  let mod = null;
+  const al = () => mod || (mod = import("./assets/uc.js"));
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting) return;
+    io.unobserve(e.target);
+    al().then(m => m[e.target.dataset.uc]?.(e.target, typeof CANLI !== "undefined" ? CANLI : [])).catch(() => {});
+  }), { rootMargin: "900px 0px" });
+  document.querySelectorAll("[data-uc]").forEach(el => io.observe(el));
+})();
 </script>
 </body>
 </html>
