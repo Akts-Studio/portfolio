@@ -29,6 +29,7 @@ const YUZ = `<svg viewBox="0 0 48 48" aria-hidden="true" class="pko-yuz"><g clas
 const CSS = `
 .pko-ac,.pko-pano,.pko-gez,.pko-balon{--pko-tr:#f27625;--pko-sf:#ffb27a;--pko-z:#17120e;--pko-z2:#241c16;--pko-y:#f7efe7;--pko-y2:#c9b8aa;--pko-c:rgba(255,178,122,.16);font-family:inherit;-webkit-font-smoothing:antialiased;box-sizing:border-box}
 .pko-ac *,.pko-pano *{box-sizing:border-box}
+.pko-bosluk{height:calc(84px + env(safe-area-inset-bottom));pointer-events:none}
 .pko-yuz{display:block;overflow:visible}
 .pko-yuz .pko-goz{transform-box:fill-box;transform-origin:center;animation:pko-kirp 4.6s infinite}
 .pko-yuz .pko-ampul{animation:pko-ampul 2.4s ease-in-out infinite}
@@ -354,6 +355,8 @@ export function piko({ satirlar = {}, gez = true } = {}) {
   if (window.__piko) return;
   window.__piko = true;
   const st = el("style", "", { id: "pko-css" }); st.textContent = CSS; document.head.append(st);
+  // Sayfanın en altındaki satır (Başa dön gibi) sağ alttaki düğmenin altında kalmasın
+  if (gez) document.body.append(el("div", "pko-bosluk", { "aria-hidden": "true" }));
   const gezen = gez && !azalt.matches && webglVar() ? gezenKur(satirlar, import.meta.url) : null;
   sohbet(gezen);
 }
