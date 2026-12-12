@@ -3,98 +3,167 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Sayfa bulunamadı — eymen.akts.tr</title>
-<meta name="description" content="Aradığınız sayfa bulunamadı." />
+<title>Sayfa bulunamadı · eymen.akts.tr</title>
+<meta name="description" content="Aradığın sayfa bulunamadı." />
 <meta name="robots" content="noindex" />
-<link href="/assets/fonts/inter.css" rel="stylesheet" />
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" />
-<meta name="theme-color" content="#0a0a0a" />
+<meta name="theme-color" content="#e6742e" />
+<script>
+(() => { let t; try { t = localStorage.getItem("eymen-tema") || localStorage.getItem("eymen-theme"); } catch {}
+  document.documentElement.dataset.theme = t === "light" || t === "dark" ? t : (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark"); })();
+</script>
 <style>
-/* Token bloğu index.html ile aynı olmalı — orada bir renk değişirse
-   burası da değişmeli. Site bilerek tek dosya olduğu için ortak CSS
-   çıkarılmadı. */
+/* Ana sayfayla aynı token'lar (index.html :root). Orada bir renk değişirse burada da değişmeli. */
 :root{
-  --bg:#0a0a0a;--surface:#121212;--surface-hi:#1a1a1a;
-  --fg:#f5f5f5;--muted:#8e8e93;--dim:#7e7e84;
-  --line:rgba(255,255,255,.08);--line-hi:rgba(255,255,255,.16);
-  --accent:#26c281;
-  --font:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Inter","Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  --z:#0b0b0c;--z2:#141416;
+  --y:#f5f5f7;--y2:rgba(245,245,247,.66);--y3:rgba(245,245,247,.46);
+  --cizgi:rgba(255,255,255,.09);
+  --vurgu:#f08a4b;
+  --u:#2c2d32;--s:#1f2024;--o:#16171a;
+  --font:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --dev:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --mono:ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,monospace;
   --ease:cubic-bezier(.22,1,.36,1);
+  color-scheme:dark;
 }
 [data-theme="light"]{
-  --bg:#fbfbfd;--surface:#ffffff;--surface-hi:#f2f2f4;
-  --fg:#111113;--muted:#6e6e73;--dim:#74747a;
-  --line:rgba(0,0,0,.09);--line-hi:rgba(0,0,0,.17);
-  --accent:#0f9b68;
+  --z:#f5f5f7;--z2:#fff;
+  --y:#1d1d1f;--y2:rgba(29,29,31,.7);--y3:rgba(29,29,31,.52);
+  --cizgi:rgba(0,0,0,.09);
+  --vurgu:#b4500c;
+  --u:#ffffff;--s:#e7e5e0;--o:#d3d0c9;
+  color-scheme:light;
 }
-
-*{box-sizing:border-box;margin:0;padding:0}
-html{-webkit-text-size-adjust:100%}
-body{
-  background:var(--bg);color:var(--fg);font-family:var(--font);line-height:1.6;
-  min-height:100dvh;display:grid;place-items:center;padding:24px;
-  -webkit-font-smoothing:antialiased;
-  transition:background .4s var(--ease),color .4s var(--ease);
-}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;background:var(--z)}
+body{background:var(--z);color:var(--y);font:17px/1.55 var(--font);letter-spacing:-.011em;-webkit-font-smoothing:antialiased;
+  min-height:100svh;display:grid;grid-template-rows:auto 1fr auto;overflow-x:clip}
 a{color:inherit;text-decoration:none}
+.ust,.alt,main{width:min(1180px,100% - 2*clamp(20px,5vw,64px));margin:0 auto}
+.ust,.alt{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.ust{padding:22px 0}
+.marka{display:inline-flex;align-items:center;gap:10px;font-weight:650;letter-spacing:-.02em}
+.marka img{width:30px;height:30px;border-radius:50%;object-fit:cover}
+.tema{width:40px;height:40px;border-radius:50%;border:1px solid var(--cizgi);background:var(--z2);color:var(--y);display:grid;place-items:center;cursor:pointer;transition:border-color .2s}
+.tema:focus-visible,.btn:focus-visible,.marka:focus-visible,.alt a:focus-visible{outline:2px solid var(--vurgu);outline-offset:3px}
+.tema svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 
-.glow{
-  position:fixed;inset:0 0 auto;height:56vh;pointer-events:none;z-index:0;
-  background:radial-gradient(60% 100% at 50% 0%,rgba(38,194,129,.11),transparent 70%);
-}
+main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:clamp(24px,5vw,72px);padding:24px 0 56px}
+.sahne{aspect-ratio:1;max-width:500px;width:100%;justify-self:center}
+.sahne svg{width:100%;height:100%;overflow:visible;display:block}
+.yuz-u{fill:var(--u)}.yuz-s{fill:var(--s)}.yuz-o{fill:var(--o)}
+.kup path{stroke:var(--cizgi);stroke-width:1;stroke-linejoin:round}
+.bos path{fill:color-mix(in srgb,var(--vurgu) 10%,transparent);stroke:var(--vurgu);stroke-width:1.4;stroke-dasharray:5 5;stroke-linejoin:round}
+.kayip{animation:suz 4.2s ease-in-out infinite alternate}
+.kayip .yuz-u{fill:color-mix(in srgb,var(--vurgu) 70%,#fff)}
+.kayip .yuz-s{fill:var(--vurgu)}
+.kayip .yuz-o{fill:color-mix(in srgb,var(--vurgu) 68%,#000)}
+.golge{fill:var(--vurgu);filter:blur(5px);animation:golge 4.2s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:center}
+@keyframes suz{from{transform:translateY(0)}to{transform:translateY(-14px)}}
+@keyframes golge{from{transform:scale(1);opacity:.22}to{transform:scale(.8);opacity:.1}}
 
-main{position:relative;z-index:1;text-align:center;max-width:44ch}
-
-/* Dev "404" ve alta doğru sönen maske — 21st.dev'in "not-found-2"
-   bileşeninin fikri. Orada Tailwind v4'ün `mask-b-*` yardımcısıyla
-   yapılıyor; burası saf CSS olduğu için doğrudan mask-image. */
-.big{
-  font-size:clamp(6rem,26vw,11rem);font-weight:700;line-height:.9;
-  letter-spacing:-.05em;color:var(--fg);
-  -webkit-mask-image:linear-gradient(to bottom,#000 22%,transparent 88%);
-  mask-image:linear-gradient(to bottom,#000 22%,transparent 88%);
-}
-h1{margin-top:-6px;font-size:clamp(1.25rem,4vw,1.6rem);font-weight:600;letter-spacing:-.02em}
-p{margin-top:12px;color:var(--muted);font-size:15px;text-wrap:balance}
-
-.actions{margin-top:30px;display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
-.btn{
-  display:inline-flex;align-items:center;gap:8px;
-  padding:10px 20px;border-radius:999px;font-size:14px;font-weight:600;
-  border:1px solid var(--line);background:var(--surface);color:var(--fg);
-  transition:border-color .3s,background .3s,transform .2s var(--ease);
-}
-.btn:hover{border-color:var(--line-hi);background:var(--surface-hi)}
+.kod{font:600 13px/1 var(--mono);color:var(--vurgu);letter-spacing:.04em;display:inline-flex;align-items:center;gap:10px}
+.kod::before{content:"";width:22px;height:2px;border-radius:2px;background:currentColor}
+h1{margin-top:18px;font:700 clamp(40px,6vw,72px)/1 var(--dev);letter-spacing:-.045em;text-wrap:balance}
+.aciklama{margin-top:18px;color:var(--y2);font-size:clamp(17px,1.5vw,19px);max-width:36ch;text-wrap:pretty}
+.yol{margin-top:22px;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;max-width:100%;width:fit-content;padding:9px 13px;border-radius:12px;border:1px solid var(--cizgi);background:var(--z2);font:500 13.5px/1.45 var(--mono);color:var(--y3)}
+.yol b{color:var(--y);font-weight:600;overflow-wrap:anywhere;min-width:0}
+.yol[hidden]{display:none}
+.eylem{margin-top:30px;display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 20px;border-radius:999px;font-size:15.5px;font-weight:600;border:1px solid var(--cizgi);background:var(--z2);transition:transform .2s var(--ease),border-color .2s,opacity .2s}
 .btn:active{transform:scale(.97)}
-.btn.primary{background:var(--fg);color:var(--bg);border-color:transparent}
-.btn.primary:hover{opacity:.9;background:var(--fg)}
-.btn svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.btn.ana{background:var(--y);color:var(--z);border-color:transparent}
+.btn svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+@media (hover:hover) and (pointer:fine){.btn:hover,.tema:hover{border-color:var(--y3)}.btn.ana:hover{opacity:.88}.alt a:hover{color:var(--y)}}
 
-@media (prefers-reduced-motion:reduce){
-  *,*::before,*::after{animation:none!important;transition-duration:.01ms!important}
+.alt{padding:22px 0 28px;border-top:1px solid var(--cizgi);font-size:14px;color:var(--y3)}
+.alt nav{display:flex;gap:18px;flex-wrap:wrap}
+
+@media (max-width:820px){
+  main{grid-template-columns:minmax(0,1fr);padding-top:0}
+  .sahne{max-width:280px;justify-self:start;margin-left:-14px}
 }
+@media (prefers-reduced-motion:reduce){.kayip,.golge{animation:none}}
 </style>
 </head>
 <body>
-
-<div class="glow"></div>
+<header class="ust">
+  <a class="marka" href="/"><img src="/assets/profile.webp?v=3" alt="" width="30" height="30" onerror="this.remove()">Eymen Aktaş</a>
+  <button class="tema" id="tema" type="button" aria-label="Temayı değiştir"></button>
+</header>
 
 <main>
-  <div class="big" aria-hidden="true">404</div>
-  <h1>Sayfa bulunamadı</h1>
-  <p>Aradığınız sayfa taşınmış ya da hiç var olmamış olabilir.</p>
-  <div class="actions">
-    <a class="btn primary" href="/">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.8V21h14V9.8"/></svg>
-      Ana sayfa
-    </a>
-    <a class="btn" href="https://akts.tr" target="_blank" rel="noreferrer noopener">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18a15 15 0 0 1 0-18"/></svg>
-      akts.tr
-    </a>
+  <div class="sahne" aria-hidden="true"><svg id="blok" viewBox="40 -24 320 342"></svg></div>
+  <div>
+    <p class="kod">HATA 404</p>
+    <h1>Bu parça yerinde yok.</h1>
+    <p class="aciklama">Aradığın sayfa taşınmış ya da hiç olmamış olabilir. Ana sayfadan ya da yayındaki işlerden devam edebilirsin.</p>
+    <p class="yol" id="yol" hidden><span>İstenen adres</span><b id="yolAd"></b></p>
+    <div class="eylem">
+      <a class="btn ana" href="/"><svg viewBox="0 0 24 24"><path d="M3 11.5 12 4l9 7.5M5.5 9.5V20h13V9.5"/></svg>Ana sayfa</a>
+      <a class="btn" href="/#canli">Yayındaki işler</a>
+      <a class="btn" href="mailto:eymen@akts.tr">Yaz bana</a>
+    </div>
   </div>
 </main>
 
+<footer class="alt">
+  <span>© 2026 Eymen Aktaş</span>
+  <nav aria-label="Siteler"><a href="https://akts.tr">akts.tr</a><a href="https://github.com/eymenaktas">GitHub</a></nav>
+</footer>
+
+<script>
+// İzometrik 3×3×3 blok: ön üst köşedeki küp yerinde yok, boşluğun üstünde süzülüyor.
+(() => {
+  const svg = document.getElementById("blok"), NS = "http://www.w3.org/2000/svg";
+  const A = 52, cx = 200, cy = 150;
+  const iso = (x, y, z) => [cx + (x - y) * A * .866, cy + (x + y) * A * .5 - z * A];
+  const yolu = pts => "M" + pts.map(q => q.map(v => v.toFixed(1)).join(",")).join("L") + "Z";
+  const yap = (ad, ozellik, ust) => { const e = document.createElementNS(NS, ad); for (const k in ozellik) e.setAttribute(k, ozellik[k]); (ust || svg).appendChild(e); return e; };
+  const kup = (x, y, z, sinif) => {
+    const g = yap("g", { class: sinif });
+    yap("path", { class: "yuz-u", d: yolu([iso(x, y, z + 1), iso(x + 1, y, z + 1), iso(x + 1, y + 1, z + 1), iso(x, y + 1, z + 1)]) }, g);
+    yap("path", { class: "yuz-s", d: yolu([iso(x, y + 1, z + 1), iso(x + 1, y + 1, z + 1), iso(x + 1, y + 1, z), iso(x, y + 1, z)]) }, g);
+    yap("path", { class: "yuz-o", d: yolu([iso(x + 1, y, z + 1), iso(x + 1, y + 1, z + 1), iso(x + 1, y + 1, z), iso(x + 1, y, z)]) }, g);
+    return g;
+  };
+  const E = [2, 2, 2], liste = [];
+  for (let x = 0; x < 3; x++) for (let y = 0; y < 3; y++) for (let z = 0; z < 3; z++)
+    if (x !== E[0] || y !== E[1] || z !== E[2]) liste.push([x, y, z]);
+  liste.sort((a, b) => (a[0] + a[1] + a[2]) - (b[0] + b[1] + b[2])); // arkadan öne
+  liste.forEach(c => kup(...c, "kup"));
+  // Boş yuvanın tabanı
+  const bos = yap("g", { class: "bos" });
+  yap("path", { d: yolu([iso(E[0], E[1], E[2]), iso(E[0] + 1, E[1], E[2]), iso(E[0] + 1, E[1] + 1, E[2]), iso(E[0], E[1] + 1, E[2])]) }, bos);
+  const [gx, gy] = iso(E[0] + .5, E[1] + .5, E[2]);
+  yap("ellipse", { class: "golge", cx: gx, cy: gy, rx: A * .62, ry: A * .34 });
+  kup(E[0], E[1], E[2] + 1.55, "kayip");
+})();
+
+// İstenen yol, yalnız metin olarak
+(() => {
+  let yol = location.pathname + location.search;
+  try { yol = decodeURIComponent(yol); } catch {}
+  if (yol && yol !== "/" && !/\/404(\.html)?$/.test(location.pathname)) {
+    document.getElementById("yolAd").textContent = yol.length > 120 ? yol.slice(0, 117) + "…" : yol;
+    document.getElementById("yol").hidden = false;
+  }
+})();
+
+// Tema
+(() => {
+  const btn = document.getElementById("tema"), root = document.documentElement;
+  const GUNES = '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>';
+  const AY = '<svg viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg>';
+  const ciz = () => { btn.innerHTML = root.dataset.theme === "dark" ? GUNES : AY; };
+  ciz();
+  btn.addEventListener("click", () => {
+    root.dataset.theme = root.dataset.theme === "dark" ? "light" : "dark";
+    try { localStorage.setItem("eymen-tema", root.dataset.theme); } catch {}
+    ciz();
+  });
+})();
+</script>
 </body>
 </html>
