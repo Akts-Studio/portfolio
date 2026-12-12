@@ -160,7 +160,7 @@ p,li,h3{overflow-wrap:break-word}
 .eski ul{list-style:none;border-top:1px solid var(--cizgi)}
 .eski li{display:grid;grid-template-columns:52px minmax(0,220px) minmax(0,1fr);gap:8px clamp(16px,3vw,40px);align-items:start;padding:22px 0;border-bottom:1px solid var(--cizgi)}
 .eski li img{width:52px;height:52px;border-radius:14px;object-fit:cover;flex-shrink:0;box-shadow:0 0 0 1px var(--cizgi)}
-.eski li b{font-size:19px;letter-spacing:-.02em;font-weight:650}
+.eski li b{font-size:19px;letter-spacing:-.02em;font-weight:650;overflow-wrap:anywhere}
 .eski li .r{display:block;font-size:14px;color:var(--y3);margin-top:2px}
 .eski li p{color:var(--y2);font-size:16px}
 @media (max-width:700px){.eski li{grid-template-columns:52px minmax(0,1fr)}.eski li p{grid-column:1/-1}}
@@ -170,9 +170,10 @@ p,li,h3{overflow-wrap:break-word}
 .uygulamalar{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px;margin-bottom:clamp(48px,8svh,80px)}
 .uyg{position:relative;display:grid;grid-template-rows:auto 1fr;min-height:560px;border-radius:28px;overflow:hidden;background:var(--k);color:var(--km);padding:26px 26px 0;isolation:isolate;
   box-shadow:inset 0 0 0 1px rgba(255,255,255,.07)}
+.uyg{grid-template-columns:minmax(0,1fr)}.uyg>div{min-width:0}.uyg:not(:has(.uyg-tel)){min-height:0;padding-bottom:26px}
 .uyg-ust{display:flex;justify-content:space-between;gap:12px;font-size:13px;font-weight:600;opacity:.72}
 .uyg-ust span:last-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
-.uyg h3{font-size:clamp(30px,2.8vw,38px);letter-spacing:-.035em;margin-top:14px}
+.uyg h3{font-size:clamp(30px,2.8vw,38px);letter-spacing:-.035em;margin-top:14px;overflow-wrap:anywhere}
 .uyg p{font-size:16px;line-height:1.5;opacity:.82;margin-top:8px;max-width:34ch}
 .uyg .sayi{display:inline-block;margin-top:14px;padding:5px 11px;border-radius:999px;font-size:13px;font-weight:600;background:color-mix(in srgb,var(--km) 12%,transparent)}
 .uyg-tel{align-self:end;justify-self:center;width:min(62%,240px);aspect-ratio:9/19;margin-top:28px;border-radius:34px 34px 0 0;padding:9px 9px 0;background:#1c1c1e;
@@ -193,7 +194,8 @@ p,li,h3{overflow-wrap:break-word}
 .is-ust i{width:10px;height:10px;border-radius:50%;background:var(--k);box-shadow:0 0 0 1px color-mix(in srgb,var(--y) 30%,transparent),0 0 0 4px color-mix(in srgb,var(--k) 18%,transparent);flex-shrink:0}
 .is-ust span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
 .is .buyuk{align-self:center;font:700 clamp(34px,3.6vw,48px)/1 var(--dev);letter-spacing:-.045em;overflow-wrap:anywhere}
-.is h3{font-size:22px;letter-spacing:-.025em}
+.is{grid-template-columns:minmax(0,1fr)}.is>*{min-width:0}
+.is h3{font-size:22px;letter-spacing:-.025em;overflow-wrap:anywhere}
 .is p{color:var(--y2);font-size:15.5px;line-height:1.5;margin-top:6px}
 
 /* ── Kullandıklarım ── */
@@ -536,7 +538,7 @@ document.getElementById("uygulamalar").innerHTML = uyg.map(p => `
 <a class="uyg rv" href="${esc0(p.url)}" style="--k:${renk(p.renk)};--km:${acik(p.renk) ? "#0b0b0c" : "#ffffff"}">
   <div><div class="uyg-ust"><span>${esc0(p.tur)}</span><span>${esc0(host(p.url))}</span></div>
   <h3>${esc0(p.ad)}</h3><p>${esc0(p.d)}</p>${p.sayi ? `<span class="sayi">${esc0(p.sayi)}</span>` : ""}</div>
-  <div class="uyg-tel" aria-hidden="true"><img src="${esc0(p.shot)}" alt="" loading="lazy"></div>${ok}
+  <div class="uyg-tel" aria-hidden="true"><img src="${esc0(p.shot)}" alt="" loading="lazy" onerror="this.parentNode.remove()"></div>${ok}
 </a>`).join("");
 document.getElementById("digerler").innerHTML = diger.map(p => `
 <a class="is rv" href="${esc0(p.url)}" style="--k:${renk(p.renk)}">
