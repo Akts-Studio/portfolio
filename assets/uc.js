@@ -521,7 +521,7 @@ export async function vitrin(fig, CANLI) {
       // Geçiş
       let kapakHedef = ACIK, telH = is?.telE ? 1 : 0, kodH = is?.kodM ? 1 : 0;
       if (gecis) {
-        const sure = gecis.acilis ? 1.6 : 1.35;
+        const sure = dur ? .2 : gecis.acilis ? 1.6 : 1.35;
         if (dur) gecis.p = Math.max(gecis.p, .4);
         if (!(gecis.h && gecis.p >= .4 && !gecis.alindi)) gecis.p = Math.min(1, gecis.p + dt / sure);
         if (gecis.h && gecis.p >= .4 && !gecis.alindi) {
@@ -537,7 +537,7 @@ export async function vitrin(fig, CANLI) {
         if (!gecis.acilis && !dur) { durum.aci = gecis.a0 + (gecis.a1 - gecis.a0) * yumusak(p); durum.hiz = 0; }
         if (gecis.p >= 1) gecis = null;
       }
-      const kh = dur && !gecis ? ACIK : kapakHedef;
+      const kh = dur ? ACIK : kapakHedef;
       kapak.rotation.x += (kh - kapak.rotation.x) * (dur ? 1 : Math.min(1, dt * 14));
       // Telefon ve kod kartı yaylı ölçekle girer/çıkar
       const yay = (v, h, k) => v + (h - v) * Math.min(1, dt * k);
