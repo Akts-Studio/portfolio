@@ -73,19 +73,51 @@ p,li,h3{overflow-wrap:break-word}
 .bolum-bas h2{font-size:clamp(40px,6vw,76px)}
 .bolum-bas p{color:var(--y2);font-size:clamp(17px,1.5vw,20px);max-width:560px}
 
-/* ── Üst şerit: yarı saydam malzeme ── */
-.krom{position:fixed;inset:0 0 auto;z-index:50;height:52px;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:0 var(--kenar);
-  background:var(--krom);-webkit-backdrop-filter:blur(20px) saturate(180%);backdrop-filter:blur(20px) saturate(180%);transition:box-shadow .3s var(--ease)}
-.krom.is-kaydi{box-shadow:0 1px 0 var(--cizgi)}
-.marka{font-weight:650;font-size:17px;letter-spacing:-.02em;white-space:nowrap}
-.krom nav{display:flex;align-items:center;gap:clamp(14px,2.4vw,28px);font-size:14px}
-.krom nav a{color:var(--y2);transition:color .2s ease}
-.krom nav a:hover{color:var(--y)}
-.tema{width:34px;height:34px;display:grid;place-items:center;border-radius:50%;color:var(--y2);transition:color .2s ease,transform .15s var(--ease)}
-.tema:hover{color:var(--y)}.tema:active{transform:scale(.92)}
+/* ── Üst şerit: yüzen yarı saydam kapsül ── */
+.krom{position:fixed;top:10px;left:50%;z-index:50;width:min(1040px,calc(100% - 20px));transform:translateX(-50%);border-radius:22px;
+  background:var(--krom);-webkit-backdrop-filter:blur(20px) saturate(180%);backdrop-filter:blur(20px) saturate(180%);
+  box-shadow:inset 0 0 0 1px var(--cizgi);transition:box-shadow .3s var(--ease)}
+.krom.is-kaydi{box-shadow:inset 0 0 0 1px var(--cizgi),0 10px 34px -12px rgba(0,0,0,.35)}
+.krom.acik{background:color-mix(in srgb,var(--z) 94%,transparent)}
+.krom-sira{height:56px;display:flex;align-items:center;gap:12px;padding:0 8px}
+.marka{display:inline-flex;align-items:center;gap:10px;min-width:0;padding:4px 10px 4px 4px;border-radius:999px;font-weight:650;font-size:16px;letter-spacing:-.02em;white-space:nowrap}
+.marka img{width:32px;height:32px;border-radius:50%;object-fit:cover;flex-shrink:0;box-shadow:0 0 0 1px var(--cizgi)}
+.marka span{overflow:hidden;text-overflow:ellipsis}
+.krom-nav{position:relative;display:flex;align-items:center;gap:2px;margin-inline:auto;padding:3px;border-radius:999px}
+.krom-nav a{position:relative;z-index:1;padding:8px 15px;border-radius:999px;font-size:14px;font-weight:500;color:var(--y2);white-space:nowrap;transition:color .2s ease}
+.krom-nav a:hover,.krom-nav a[aria-current]{color:var(--y)}
+.krom-pil{position:absolute;left:0;top:3px;bottom:3px;width:var(--w,0);transform:translateX(var(--x,0));border-radius:999px;background:var(--z2);
+  box-shadow:inset 0 0 0 1px var(--cizgi),0 1px 2px rgba(0,0,0,.12);opacity:0;pointer-events:none;transition:transform .5s var(--ease),width .5s var(--ease),opacity .25s ease}
+.krom-nav.var .krom-pil{opacity:1}
+.krom-sag{display:flex;align-items:center;gap:6px;flex-shrink:0}
+.krom-cta{display:inline-flex;align-items:center;gap:6px;height:38px;padding:0 16px;border-radius:999px;background:var(--y);color:var(--z);font-size:14px;font-weight:600;white-space:nowrap;transition:transform .15s var(--ease),opacity .2s ease}
+.krom-cta:hover{opacity:.86}.krom-cta:active{transform:scale(.96)}
+.tema,.menu-btn{width:38px;height:38px;display:grid;place-items:center;border-radius:50%;color:var(--y2);flex-shrink:0;transition:color .2s ease,background .2s ease,transform .15s var(--ease)}
+.tema:hover,.menu-btn:hover{color:var(--y);background:var(--z2)}.tema:active,.menu-btn:active{transform:scale(.92)}
 .tema svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round}
-@media (max-width:640px){.krom nav a{display:none}}
+.menu-btn{display:none;position:relative}
+.menu-btn i{position:absolute;left:12px;width:14px;height:1.7px;border-radius:2px;background:currentColor;transition:transform .35s var(--ease)}
+.menu-btn i:first-child{transform:translateY(-3.5px)}.menu-btn i:last-child{transform:translateY(3.5px)}
+.krom.acik .menu-btn i:first-child{transform:rotate(45deg)}.krom.acik .menu-btn i:last-child{transform:rotate(-45deg)}
+.krom-menu{display:none}
+@media (max-width:760px){
+  .krom-nav,.krom-cta{display:none}
+  .krom-sira{justify-content:space-between}
+  .menu-btn{display:grid}
+  .krom-menu{display:grid;grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows .45s var(--ease),visibility 0s .45s}
+  .krom.acik .krom-menu{grid-template-rows:1fr;visibility:visible;transition:grid-template-rows .45s var(--ease),visibility 0s}
+  .krom-menu>div{overflow:hidden;min-height:0}
+  .krom-menu nav{display:grid;padding:4px 10px 6px}
+  .krom-menu nav a{display:flex;align-items:center;justify-content:space-between;padding:14px 8px;border-top:1px solid var(--cizgi);font-size:24px;font-weight:650;letter-spacing:-.025em;opacity:0;transform:translateY(-6px);transition:opacity .3s ease,transform .4s var(--ease)}
+  .krom-menu nav a:first-child{border-top:0}
+  .krom-menu nav a[aria-current]::after{content:"";width:7px;height:7px;border-radius:50%;background:var(--vurgu)}
+  .krom.acik .krom-menu nav a{opacity:1;transform:none}
+  .krom.acik .krom-menu nav a:nth-child(2){transition-delay:.04s}.krom.acik .krom-menu nav a:nth-child(3){transition-delay:.08s}.krom.acik .krom-menu nav a:nth-child(4){transition-delay:.12s}
+  .krom-menu-alt{display:flex;flex-wrap:wrap;gap:8px;padding:4px 16px 16px}
+  .krom-menu-alt a{display:inline-flex;align-items:center;max-width:100%;padding:8px 14px;border-radius:999px;background:var(--z2);box-shadow:inset 0 0 0 1px var(--cizgi);font-size:14px;font-weight:500;color:var(--y2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+}
 @media (prefers-reduced-transparency:reduce){.krom{background:var(--z);-webkit-backdrop-filter:none;backdrop-filter:none}}
+@media (prefers-reduced-motion:reduce){.krom-pil,.krom-menu,.krom-menu nav a,.menu-btn i{transition:none!important}}
 
 /* ── Açılış ── */
 .acilis{min-height:100svh;display:grid;align-items:end;padding:96px 0 clamp(40px,8svh,88px)}
@@ -215,7 +247,7 @@ blockquote cite{display:block;margin-top:12px;font:500 14px/1.4 var(--font);lett
 @media (max-width:900px){.hakkinda .ic{grid-template-columns:minmax(0,1fr)}.yan{position:static}}
 
 /* ── İletişim ── */
-.son{padding:clamp(96px,16svh,180px) 0 28px}
+.son{padding:clamp(96px,16svh,180px) 0 0}
 .son h2{font-size:clamp(48px,9vw,128px);letter-spacing:-.05em;line-height:.95;max-width:12ch}
 .son h2 a{background:linear-gradient(currentColor,currentColor) 0 100%/0 .06em no-repeat;transition:background-size .6s var(--ease)}
 .son h2 a:hover{background-size:100% .06em}
@@ -226,8 +258,28 @@ blockquote cite{display:block;margin-top:12px;font:500 14px/1.4 var(--font);lett
 .bag .ok{transition:transform .35s var(--yay)}
 @media (hover:hover) and (pointer:fine){.bag a:hover .ok{transform:translate(2px,-2px)}}
 @media (max-width:600px){.bag a{grid-template-columns:minmax(0,1fr) auto;row-gap:2px}.bag small{grid-column:1/-1}}
-.taban{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 24px;margin-top:48px;font-size:13px;color:var(--y3)}
+
+/* ── Alt bilgi ── */
+.alt{margin-top:clamp(72px,12svh,128px);padding:clamp(40px,6svh,56px) 0 28px;border-top:1px solid var(--cizgi);background:var(--z2)}
+.alt-ust{display:grid;grid-template-columns:minmax(0,1.3fr) repeat(3,minmax(0,.7fr));gap:36px clamp(24px,4vw,56px)}
+.alt-kim{display:grid;gap:14px;align-content:start;max-width:34ch}
+.alt-kim .marka{padding:0;font-size:18px}
+.alt-kim p{font-size:15px;line-height:1.5;color:var(--y2)}
+.alt-saat{display:inline-flex;align-items:center;gap:8px;font-size:14px;color:var(--y3);font-variant-numeric:tabular-nums}
+.alt-saat i{width:7px;height:7px;border-radius:50%;background:#30d158;box-shadow:0 0 0 3px rgba(48,209,88,.18)}
+.alt nav h2{font:600 13px/1.3 var(--font);letter-spacing:0;color:var(--y3);margin-bottom:14px}
+.alt nav ul{list-style:none;display:grid;gap:10px}
+.alt nav a{font-size:15px;color:var(--y2);overflow-wrap:anywhere;transition:color .2s ease}
+.alt nav a:hover{color:var(--y)}
+.taban{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 24px;margin-top:clamp(40px,6svh,56px);padding-top:20px;border-top:1px solid var(--cizgi);font-size:13px;color:var(--y3)}
+.taban-sol{display:flex;flex-wrap:wrap;gap:6px 18px}
 .taban a:hover{color:var(--y)}
+.basa{display:inline-flex;align-items:center;gap:8px;height:36px;padding:0 14px;border-radius:999px;font-size:13px;font-weight:500;color:var(--y2);box-shadow:inset 0 0 0 1px var(--cizgi);transition:color .2s ease,transform .15s var(--ease)}
+.basa:hover{color:var(--y)}.basa:active{transform:scale(.96)}
+.basa svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;transition:transform .35s var(--yay)}
+@media (hover:hover) and (pointer:fine){.basa:hover svg{transform:translateY(-2px)}}
+@media (max-width:900px){.alt-ust{grid-template-columns:repeat(3,minmax(0,1fr))}.alt-kim{grid-column:1/-1}}
+@media (max-width:560px){.alt-ust{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
 /* Ekrana girince bir kez */
 .rv{opacity:0;transform:translateY(24px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
@@ -297,11 +349,24 @@ blockquote cite{display:block;margin-top:12px;font:500 14px/1.4 var(--font);lett
 </head>
 <body>
 <header class="krom" id="krom">
-  <a class="marka" href="#" aria-label="Eymen Aktaş, başa dön">Eymen Aktaş</a>
-  <nav aria-label="Bölümler">
-    <a href="#roller">Roller</a><a href="#isler">İşler</a><a href="#hakkinda">Hakkında</a><a href="#iletisim">İletişim</a>
-    <button class="tema" id="temaBtn" type="button" aria-label="Temayı değiştir" title="Temayı değiştir"><svg viewBox="0 0 24 24" id="temaIkon" aria-hidden="true"></svg></button>
-  </nav>
+  <div class="krom-sira">
+    <a class="marka" href="#" aria-label="Eymen Aktaş, başa dön"><img src="assets/profile.webp?v=3" width="32" height="32" alt="" decoding="async"><span>Eymen Aktaş</span></a>
+    <nav class="krom-nav" id="kromNav" aria-label="Bölümler">
+      <span class="krom-pil" aria-hidden="true"></span>
+      <a href="#roller">Roller</a><a href="#isler">İşler</a><a href="#hakkinda">Hakkında</a><a href="#iletisim">İletişim</a>
+    </nav>
+    <div class="krom-sag">
+      <button class="tema" id="temaBtn" type="button" aria-label="Temayı değiştir" title="Temayı değiştir"><svg viewBox="0 0 24 24" id="temaIkon" aria-hidden="true"></svg></button>
+      <a class="krom-cta" href="mailto:eymen@akts.tr">Yaz bana</a>
+      <button class="menu-btn" id="menuBtn" type="button" aria-label="Menüyü aç" aria-expanded="false" aria-controls="kromMenu"><i></i><i></i></button>
+    </div>
+  </div>
+  <div class="krom-menu" id="kromMenu">
+    <div>
+      <nav aria-label="Bölümler, mobil"><a href="#roller">Roller</a><a href="#isler">İşler</a><a href="#hakkinda">Hakkında</a><a href="#iletisim">İletişim</a></nav>
+      <div class="krom-menu-alt"><a href="mailto:eymen@akts.tr">eymen@akts.tr</a><a href="https://github.com/eymenaktas" target="_blank" rel="noopener">GitHub</a><a href="https://discord.com/users/1507392064206278919" target="_blank" rel="noopener">Discord</a></div>
+    </div>
+  </div>
 </header>
 
 <main>
@@ -378,12 +443,30 @@ blockquote cite{display:block;margin-top:12px;font:500 14px/1.4 var(--font);lett
 </section>
 </main>
 
-<footer class="son" id="iletisim" aria-labelledby="iletisim-b">
+<section class="son" id="iletisim" aria-labelledby="iletisim-b">
   <div class="ic">
     <span class="etiket-k rv">İletişim</span>
     <h2 id="iletisim-b" class="rv"><a href="mailto:eymen@akts.tr">Bir şey mi yapıyoruz?</a></h2>
     <ul class="bag" id="bag"></ul>
-    <div class="taban"><span>© <span id="yil"></span> Eymen Aktaş · <a href="https://akts.tr">akts.tr</a></span><a href="gizlilik.html">Gizlilik</a></div>
+  </div>
+</section>
+
+<footer class="alt">
+  <div class="ic">
+    <div class="alt-ust">
+      <div class="alt-kim">
+        <a class="marka" href="#" aria-label="Eymen Aktaş, başa dön"><img src="assets/profile.webp?v=3" width="32" height="32" alt="" loading="lazy" decoding="async"><span>Eymen Aktaş</span></a>
+        <p>Minecraft geliştiricisi. Makine öğrenmesi ve derin öğrenme. Akts Studio’nun arkasındaki kişi.</p>
+        <span class="alt-saat"><i aria-hidden="true"></i><span>İstanbul · <time id="saat2"></time></span></span>
+      </div>
+      <nav aria-labelledby="alt-sayfa"><h2 id="alt-sayfa">Sayfa</h2><ul><li><a href="#roller">Roller</a></li><li><a href="#isler">İşler</a></li><li><a href="#hakkinda">Hakkında</a></li><li><a href="#iletisim">İletişim</a></li></ul></nav>
+      <nav aria-labelledby="alt-site"><h2 id="alt-site">Siteler</h2><ul><li><a href="https://akts.tr">akts.tr</a></li><li><a href="https://studytrack.tr" target="_blank" rel="noopener">studytrack.tr</a></li><li><a href="https://blankreel.com" target="_blank" rel="noopener">blankreel.com</a></li></ul></nav>
+      <nav aria-labelledby="alt-hesap"><h2 id="alt-hesap">Hesaplar</h2><ul><li><a href="https://github.com/eymenaktas" target="_blank" rel="noopener">GitHub</a></li><li><a href="https://github.com/Akts-Studio" target="_blank" rel="noopener">Akts Studio</a></li><li><a href="https://discord.com/users/1507392064206278919" target="_blank" rel="noopener">Discord</a></li><li><a href="mailto:eymen@akts.tr">Mail</a></li></ul></nav>
+    </div>
+    <div class="taban">
+      <div class="taban-sol"><span>© <span id="yil"></span> Eymen Aktaş</span><a href="gizlilik.html">Gizlilik</a></div>
+      <button class="basa" id="basaBtn" type="button">Başa dön<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button>
+    </div>
   </div>
 </footer>
 
@@ -559,7 +642,8 @@ const kelimeler = [...kisaca.querySelectorAll(".w")];
 
 // Saat
 const saat = document.getElementById("saat");
-const saatYaz = () => saat.textContent = new Intl.DateTimeFormat("tr-TR", { timeZone: "Europe/Istanbul", hour: "2-digit", minute: "2-digit" }).format(new Date());
+const saat2 = document.getElementById("saat2");
+const saatYaz = () => { const t = new Intl.DateTimeFormat("tr-TR", { timeZone: "Europe/Istanbul", hour: "2-digit", minute: "2-digit" }).format(new Date()); saat.textContent = t; if (saat2) saat2.textContent = t; };
 saatYaz(); setInterval(saatYaz, 20000);
 
 /* ─────────── TEMA ─────────── */
@@ -693,9 +777,55 @@ const acilis = document.getElementById("acilis"), kisacaB = document.getElementB
 const roller = [...document.querySelectorAll(".rol")];
 const motion = () => !reduce.matches;
 let raf = 0, sonN = -1;
+
+/* Menü ve etkin bölüm */
+const kromNav = document.getElementById("kromNav"), pil = kromNav.querySelector(".krom-pil");
+const menuBtn = document.getElementById("menuBtn"), kromMenu = document.getElementById("kromMenu");
+const spyBolum = ["roller", "isler", "hakkinda", "iletisim"].map(id => document.getElementById(id)).filter(Boolean);
+const spyLink = [...document.querySelectorAll('.krom a[href^="#"]:not(.marka)')];
+let sonAktif = null;
+const pilYaz = () => {
+  const a = sonAktif && kromNav.querySelector(`a[href="#${sonAktif}"]`);
+  kromNav.classList.toggle("var", !!a && a.offsetWidth > 0);
+  if (a) { pil.style.setProperty("--x", a.offsetLeft + "px"); pil.style.setProperty("--w", a.offsetWidth + "px"); }
+};
+const spy = () => {
+  const cizgi = innerHeight * .38;
+  let id = null;
+  for (const b of spyBolum) { const r = b.getBoundingClientRect(); if (r.top <= cizgi && r.bottom > cizgi) id = b.id; }
+  if (!id && spyBolum.length && innerHeight + scrollY >= document.documentElement.scrollHeight - 4) id = spyBolum[spyBolum.length - 1].id;
+  if (id === sonAktif) return;
+  sonAktif = id;
+  spyLink.forEach(a => a.getAttribute("href") === "#" + id ? a.setAttribute("aria-current", "true") : a.removeAttribute("aria-current"));
+  pilYaz();
+};
+const menuAc = ac => {
+  krom.classList.toggle("acik", ac);
+  menuBtn.setAttribute("aria-expanded", String(ac));
+  menuBtn.setAttribute("aria-label", ac ? "Menüyü kapat" : "Menüyü aç");
+  kromMenu.inert = !ac;
+  if (ac) kromMenu.querySelector("a")?.focus({ preventScroll: true });
+};
+kromMenu.inert = true;
+menuBtn.addEventListener("click", () => {
+  const ac = !krom.classList.contains("acik");
+  menuAc(ac);
+  if (!ac) menuBtn.focus();
+});
+kromMenu.addEventListener("click", e => { if (e.target.closest("a")) menuAc(false); });
+addEventListener("keydown", e => { if (e.key === "Escape" && krom.classList.contains("acik")) { menuAc(false); menuBtn.focus(); } });
+document.addEventListener("pointerdown", e => { if (krom.classList.contains("acik") && !krom.contains(e.target)) menuAc(false); });
+matchMedia("(min-width: 761px)").addEventListener?.("change", e => { if (e.matches) menuAc(false); pilYaz(); });
+document.getElementById("basaBtn").addEventListener("click", () => {
+  scrollTo({ top: 0, behavior: reduce.matches ? "auto" : "smooth" });
+  document.querySelector(".krom .marka").focus({ preventScroll: true });
+});
+document.fonts?.ready?.then(pilYaz);
+
 const kare = () => {
   raf = 0;
   krom.classList.toggle("is-kaydi", scrollY > 4);
+  spy();
   if (!motion()) return;
   const vh = innerHeight;
   // Açılış: ekrandan çıktıkça yazı yukarı süzülür, fotoğraf geride kalır
