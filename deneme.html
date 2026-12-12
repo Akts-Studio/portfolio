@@ -1,0 +1,12 @@
+<!doctype html><html lang="tr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>deneme</title>
+<body style="background:#111;color:#eee;font:15px system-ui;min-height:300vh"><pre id="log">başladı
+</pre><section id="roller" style="height:100vh">roller</section><section id="canli" style="height:100vh">canli</section>
+<script>
+const L=t=>document.getElementById('log').textContent+=t+"\n";
+addEventListener('error',e=>L('HATA '+e.message+' '+e.filename+':'+e.lineno));
+addEventListener('unhandledrejection',e=>L('RED '+(e.reason&&e.reason.stack||e.reason)));
+addEventListener('load',()=>L('load oldu, rIC: '+('requestIdleCallback' in window)));
+</script>
+<script type="module">
+try{ const m=await import('./assets/piko.js'); L('modül geldi'); m.piko({satirlar:{selam:'Selam'}}); L('piko çağrıldı, düğme: '+!!document.querySelector('.pko-ac')); }catch(e){ L('import hatası '+e.stack) }
+</script>
