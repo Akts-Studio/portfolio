@@ -20,8 +20,6 @@
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="Eymen Aktaş · aka Nemy" />
 <meta name="twitter:image" content="https://eymen.akts.tr/og/eymen-akts-2026.png" />
-<link rel="preload" as="font" type="font/woff2" href="assets/fonts/inter-v20-UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7W0Q5nw.woff2" crossorigin />
-<link href="assets/fonts/inter.css?v=2" rel="stylesheet" />
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
 <!-- Discord bağlantı önizlemesinin yan şeridi bu rengi kullanır. -->
@@ -33,150 +31,218 @@
 </script>
 <style>
 /* ═══════════════════════════════════════════════════════════════
-   eymen.akts.tr · Sahne
-   Sayfa bir dizi tam ekran sahne: adın noktasına girilir, her rol
-   ekranı kendi rengine boyar, işler yana akar, fotoğraf bir daireden
-   büyür, sayfa mercan renginde tek soruyla biter.
-   Hareketin hepsi kaydırmaya bağlı; motor her [data-k] öğesine
-   --p (0..1) yazar. Hareket azaltılmışsa motor çalışmaz, en alttaki
-   blok durağan düzeni verir.
+   eymen.akts.tr · Vitrin
+   akts.tr ile aynı dil: sistem fontu, yarı saydam üst şerit, tek
+   vurgu rengi (Discord kartındaki turuncu). Roller kart kart üst
+   üste biner, Android uygulamaları gerçek ekranlarıyla durur,
+   "Kısaca" cümlesi okudukça yanar.
+   Hareket yalnız transform ve opacity; kaydırma motoru gerekli
+   öğelere --p / --t yazar. Hareket azaltılmışsa motor çalışmaz.
    ═══════════════════════════════════════════════════════════════ */
 :root{
-  --zemin:#070707;--metin:#f2f0ea;--soluk:rgba(242,240,234,.6);--cizgi:rgba(242,240,234,.14);
-  --mercan:#ff5b4a;--ters:#f2f0ea;--ters-metin:#0b0b0b;
-  --govde:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+  --z:#0b0b0c;--z2:#141416;--kart:#19191b;
+  --y:#f5f5f7;--y2:rgba(245,245,247,.66);--y3:rgba(245,245,247,.46);
+  --cizgi:rgba(255,255,255,.09);--krom:rgba(11,11,12,.72);
+  --vurgu:#f08a4b;
+  --font:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
   --dev:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
-  --mono:ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,monospace;--font:var(--govde);
+  --mono:ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,monospace;
   --ease:cubic-bezier(.22,1,.36,1);--yay:cubic-bezier(.34,1.32,.44,1);
-  --pad:clamp(16px,5vw,72px);
+  --kenar:clamp(20px,5vw,64px);--en:1180px;
   color-scheme:dark;
 }
-[data-theme="light"]{--zemin:#f2f0ea;--metin:#0b0b0b;--soluk:rgba(11,11,11,.6);--cizgi:rgba(11,11,11,.14);--mercan:#e2402f;--ters:#0b0b0b;--ters-metin:#f2f0ea;color-scheme:light}
+[data-theme="light"]{
+  --z:#f5f5f7;--z2:#fff;--kart:#fff;
+  --y:#1d1d1f;--y2:rgba(29,29,31,.7);--y3:rgba(29,29,31,.52);
+  --cizgi:rgba(0,0,0,.09);--krom:rgba(245,245,247,.74);
+  --vurgu:#b4500c;color-scheme:light;
+}
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-html{-webkit-text-size-adjust:100%;background:var(--zemin);scrollbar-width:none}
-html::-webkit-scrollbar{display:none}
-body{background:var(--zemin);color:var(--metin);font:16px/1.6 var(--govde);letter-spacing:-.011em;-webkit-font-smoothing:antialiased;overflow-x:clip}
+html{-webkit-text-size-adjust:100%;background:var(--z)}
+body{background:var(--z);color:var(--y);font:17px/1.55 var(--font);letter-spacing:-.011em;-webkit-font-smoothing:antialiased;overflow-x:clip}
 a{color:inherit;text-decoration:none}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 img{display:block;max-width:100%}
-::selection{background:var(--mercan);color:#fff}
-:focus-visible{outline:2px solid currentColor;outline-offset:4px;border-radius:6px}
-.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-.mono{font-family:var(--mono);font-size:12px;letter-spacing:.06em}
-.zemin{position:fixed;inset:0;z-index:-1;transition:background-color .7s var(--ease)}
-.sahne{position:sticky;top:0;height:100svh;overflow:hidden}
+:focus-visible{outline:2px solid currentColor;outline-offset:3px;border-radius:8px}
+h1,h2,h3{font-family:var(--dev);font-weight:700;letter-spacing:-.035em;line-height:1.04;text-wrap:balance;overflow-wrap:break-word}
+p,li,h3{overflow-wrap:break-word}
+.ic{width:min(var(--en),100%);margin-inline:auto;padding-inline:var(--kenar)}
+.etiket-k{display:block;font-size:14px;font-weight:600;letter-spacing:0;color:var(--y3);margin-bottom:14px}
+.bolum{padding-block:clamp(88px,14svh,160px) 0}
+.bolum-bas{display:grid;gap:14px;margin-bottom:clamp(36px,6svh,64px);max-width:720px}
+.bolum-bas h2{font-size:clamp(40px,6vw,76px)}
+.bolum-bas p{color:var(--y2);font-size:clamp(17px,1.5vw,20px);max-width:560px}
 
-/* Üst şerit: fark karışımıyla her zeminde okunur */
-.ust{position:fixed;inset:0 0 auto;z-index:40;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:14px clamp(16px,4vw,40px);color:#fff;mix-blend-mode:difference;font-size:14px}
-.ust .marka{font:900 20px/1 var(--dev);letter-spacing:-.06em}
-.ust nav{display:flex;align-items:center;gap:clamp(12px,2.4vw,26px)}
-.ust nav a{opacity:.72;transition:opacity .2s var(--ease)}.ust nav a:hover{opacity:1}
-.ust .ico{display:grid;place-items:center;width:34px;height:34px;border-radius:50%}
-.ust .ico:hover{background:rgba(255,255,255,.14)}
-.ust .ico svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round}
-@media (max-width:700px){.ust nav a{display:none}}
-.ilerleme{position:fixed;right:clamp(10px,1.6vw,22px);top:50%;z-index:40;display:flex;flex-direction:column;gap:9px;transform:translateY(-50%);mix-blend-mode:difference}
-.ilerleme i{width:6px;height:6px;border-radius:50%;background:#fff;opacity:.32;transition:opacity .3s var(--ease),transform .3s var(--ease)}
-.ilerleme i.on{opacity:1;transform:scale(1.6)}
-@media (max-width:700px){.ilerleme{display:none}}
+/* ── Üst şerit: yarı saydam malzeme ── */
+.krom{position:fixed;inset:0 0 auto;z-index:50;height:52px;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:0 var(--kenar);
+  background:var(--krom);-webkit-backdrop-filter:blur(20px) saturate(180%);backdrop-filter:blur(20px) saturate(180%);transition:box-shadow .3s var(--ease)}
+.krom.is-kaydi{box-shadow:0 1px 0 var(--cizgi)}
+.marka{font-weight:650;font-size:17px;letter-spacing:-.02em;white-space:nowrap}
+.krom nav{display:flex;align-items:center;gap:clamp(14px,2.4vw,28px);font-size:14px}
+.krom nav a{color:var(--y2);transition:color .2s ease}
+.krom nav a:hover{color:var(--y)}
+.tema{width:34px;height:34px;display:grid;place-items:center;border-radius:50%;color:var(--y2);transition:color .2s ease,transform .15s var(--ease)}
+.tema:hover{color:var(--y)}.tema:active{transform:scale(.92)}
+.tema svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round}
+@media (max-width:640px){.krom nav a{display:none}}
+@media (prefers-reduced-transparency:reduce){.krom{background:var(--z);-webkit-backdrop-filter:none;backdrop-filter:none}}
 
-/* ── Giriş: adın noktasının içinden geçilir ── */
-.giris{height:300vh;position:relative}
-.giris .sahne{display:grid;place-items:center}
-.dev{font:900 clamp(100px,25vw,430px)/.78 var(--dev);letter-spacing:-.08em;white-space:nowrap;padding-right:.08em;transform:scale(var(--zoom,1));transform-origin:var(--odak,50% 50%)}
-.dev .h{display:inline-block;vertical-align:bottom;clip-path:inset(-.3em -.4em 0 -.4em);padding-bottom:.04em}
-.dev .h>span{display:inline-block;animation:yuksel 1.1s var(--ease) both;animation-delay:calc(var(--i)*65ms + 120ms)}
-.dev .n{display:inline-block;width:.17em;height:.17em;margin-left:.03em;border-radius:50%;background:var(--mercan);animation:dam .9s var(--yay) both .6s}
-@keyframes yuksel{from{transform:translateY(105%)}}
-@keyframes dam{from{transform:scale(0)}}
-.tul{position:absolute;inset:0;opacity:var(--tul,0);pointer-events:none}
-.giris .kose{position:absolute;bottom:clamp(18px,6vh,56px);font-size:14px;line-height:1.45;color:var(--soluk);opacity:calc(1 - var(--p,0)*6)}
-.giris .sol{left:clamp(16px,4vw,40px);max-width:34ch}
-.giris .sol b{display:block;color:var(--metin);font-size:clamp(17px,1.6vw,20px);font-weight:600;letter-spacing:-.02em}
-.giris .sag{right:clamp(16px,4vw,40px);text-align:right}
-.kaydir{display:inline-block;margin-top:6px;color:var(--metin);animation:sallan 2.2s ease-in-out infinite 1.6s}
-@keyframes sallan{50%{transform:translateY(5px)}}
+/* ── Açılış ── */
+.acilis{min-height:100svh;display:grid;align-items:end;padding:96px 0 clamp(40px,8svh,88px)}
+.acilis .ic{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:clamp(28px,5vw,72px);align-items:end}
+.acilis-yazi{transform:translateY(calc(var(--p,0) * -48px));opacity:calc(1 - var(--p,0) * 1.15)}
+.aka{display:inline-flex;align-items:center;gap:8px;font-size:15px;font-weight:600;color:var(--vurgu);margin-bottom:18px}
+.acilis h1{font-size:clamp(56px,10.4vw,148px);letter-spacing:-.05em;line-height:.94}
+.acilis h1 span{display:block}
+.acilis .giris{margin-top:clamp(20px,3svh,32px);font-size:clamp(18px,1.7vw,23px);line-height:1.45;color:var(--y2);max-width:34ch}
+.simdi{display:flex;flex-wrap:wrap;gap:8px;margin-top:clamp(24px,4svh,40px);list-style:none}
+.simdi li{display:inline-flex;align-items:center;gap:8px;max-width:100%;padding:7px 14px 7px 8px;border-radius:999px;background:var(--z2);box-shadow:inset 0 0 0 1px var(--cizgi);font-size:14px;color:var(--y2)}
+.simdi li img{width:22px;height:22px;border-radius:6px;flex-shrink:0;object-fit:cover}
+.simdi li b{color:var(--y);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;flex-shrink:1}
+.simdi li span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0;flex-shrink:2}
+.acilis-foto{position:relative;justify-self:end;width:100%;max-width:400px;aspect-ratio:4/5;border-radius:clamp(22px,2.4vw,32px);overflow:hidden;background:var(--kart);
+  box-shadow:0 0 0 1px var(--cizgi),0 30px 80px -30px rgba(0,0,0,.6);
+  transform:translateY(calc(var(--p,0) * 56px)) scale(calc(1 - var(--p,0) * .06));transform-origin:50% 100%}
+.acilis-foto img{width:100%;height:100%;object-fit:cover}
+.acilis-foto figcaption{position:absolute;left:14px;right:14px;bottom:14px;display:flex;justify-content:space-between;gap:10px;padding:10px 14px;border-radius:14px;font-size:13px;color:#f5f5f7;
+  background:rgba(11,11,12,.55);-webkit-backdrop-filter:blur(16px) saturate(160%);backdrop-filter:blur(16px) saturate(160%)}
+.acilis-foto figcaption time{font-variant-numeric:tabular-nums;color:rgba(245,245,247,.72)}
+@media (prefers-reduced-transparency:reduce){.acilis-foto figcaption{background:rgba(11,11,12,.92);-webkit-backdrop-filter:none;backdrop-filter:none}}
+@media (max-width:820px){
+  .acilis{align-items:start;padding-top:88px}
+  .acilis .ic{grid-template-columns:minmax(0,1fr)}
+  .acilis-foto{order:-1;justify-self:start;max-width:none;aspect-ratio:16/11}
+  .acilis-foto img{object-position:50% 30%}
+}
+/* Girişte bir kez */
+@keyframes yukari{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+@keyframes belir{from{opacity:0;transform:scale(.965)}to{opacity:1;transform:none}}
+.acilis .aka,.acilis h1 span,.acilis .giris,.acilis .simdi{animation:yukari .9s var(--ease) both}
+.acilis h1 span:nth-child(1){animation-delay:.06s}.acilis h1 span:nth-child(2){animation-delay:.14s}
+.acilis .giris{animation-delay:.24s}.acilis .simdi{animation-delay:.32s}
+.acilis-foto>*{animation:belir 1.1s var(--ease) .1s both}
 
-/* ── Rol: ekran rolün rengine boyanır, ad harf harf yükselir ── */
-.rol{height:230vh;position:relative}
-.rol .sahne{display:flex;flex-direction:column;justify-content:center;padding:0 var(--pad)}
-.rol .ust-satir{display:flex;justify-content:space-between;align-items:center;gap:16px;opacity:.75}
-.rol .ust-satir .canli{display:inline-flex;align-items:center;gap:8px}
-.rol .ust-satir .canli::before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor;animation:nabiz 1.8s ease-in-out infinite}
-@keyframes nabiz{50%{opacity:.25}}
-.rol h2{font:900 clamp(62px,14vw,250px)/.82 var(--dev);letter-spacing:-.075em;margin:22px 0 28px;white-space:nowrap}
-.rol h2 .h{display:inline-block;clip-path:inset(-.3em -.4em 0 -.4em)}
-.rol h2 .h>span{display:inline-block;transform:translate3d(0,calc((1 - var(--h,1))*110%),0)}
-.rol .alt{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:clamp(16px,3vw,40px);align-items:end;opacity:var(--b,1);transform:translate3d(0,calc((1 - var(--b,1))*30px),0)}
-.rol .logo{width:clamp(56px,6vw,84px);height:clamp(56px,6vw,84px);border-radius:20px;background:rgba(0,0,0,.18);padding:10px;object-fit:contain}
-.rol p{font-size:clamp(17px,1.7vw,22px);line-height:1.42;max-width:46ch;letter-spacing:-.02em}
-.rol p b{font-weight:700}
-.etiket{display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end;list-style:none}
-.etiket li{border:1px solid currentColor;border-radius:999px;padding:3px 11px;font-size:12px;opacity:.75}
-.rol .dev-no{position:absolute;right:var(--pad);top:9vh;font:900 clamp(90px,17vw,280px)/1 var(--dev);letter-spacing:-.08em;opacity:.1;transform:translate3d(0,calc(var(--p,0)*-24vh),0)}
-@media (max-width:760px){.rol .alt{grid-template-columns:1fr}.etiket{justify-content:flex-start}.rol h2{white-space:normal}}
+/* ── Kısaca: okudukça yanan cümle ── */
+.kisaca{height:170svh}
+.kisaca-sahne{position:sticky;top:0;height:100svh;display:grid;place-items:center}
+.kisaca p{font:700 clamp(30px,4.6vw,64px)/1.12 var(--dev);letter-spacing:-.035em;max-width:20ch;text-wrap:balance}
+.kisaca .w{opacity:.16;transition:opacity .35s ease}
+.kisaca .w.on{opacity:1}
+.kisaca .w.vurgu{color:var(--vurgu)}
+
+/* ── Roller: üst üste binen kartlar ── */
+.yigin{display:grid;gap:clamp(18px,3svh,28px);padding-bottom:8px}
+.rol{position:sticky;top:calc(72px + var(--i,0) * 14px);min-height:min(68svh,600px);border-radius:clamp(24px,2.6vw,34px);padding:clamp(24px,3.6vw,48px);
+  display:grid;grid-template-rows:auto 1fr auto;gap:24px;overflow:hidden;isolation:isolate;
+  transform:scale(calc(1 - var(--t,0) * .05));transform-origin:50% 0;box-shadow:0 -1px 0 rgba(255,255,255,.08) inset,0 24px 60px -32px rgba(0,0,0,.55)}
+.rol::after{content:"";position:absolute;inset:0;background:#000;opacity:calc(var(--t,0) * .42);pointer-events:none;z-index:2}
+.rol-ust{display:flex;align-items:center;justify-content:space-between;gap:16px;font-size:14px;font-weight:600}
+.rol-ust span{opacity:.72}
+.canli{display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.14);white-space:nowrap}
+.canli::before{content:"";width:7px;height:7px;border-radius:50%;background:#34c759}
+.rol[data-acik] .canli{background:rgba(0,0,0,.08)}
+.rol-orta{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(18px,2.4vw,32px);align-items:end;align-self:end}
+.rol-orta img{width:clamp(64px,7vw,96px);height:clamp(64px,7vw,96px);border-radius:22%;object-fit:cover;flex-shrink:0;box-shadow:0 0 0 1px rgba(255,255,255,.18)}
+.rol h3{font-size:clamp(44px,7.4vw,108px);letter-spacing:-.05em;line-height:.95;overflow-wrap:anywhere}
+.rol h3 small{display:block;font:600 clamp(16px,1.6vw,20px)/1.3 var(--font);letter-spacing:-.01em;opacity:.78;margin-top:10px}
+.rol-alt{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:20px clamp(24px,4vw,56px);align-items:end}
+.rol-alt p{font-size:clamp(16px,1.35vw,18px);line-height:1.55;opacity:.88;max-width:60ch}
+.rozet{display:flex;flex-wrap:wrap;gap:8px;list-style:none;justify-content:flex-end}
+.rozet li{padding:6px 12px;border-radius:999px;font-size:13px;font-weight:600;background:rgba(255,255,255,.14)}
+.rol[data-acik] .rozet li{background:rgba(0,0,0,.07)}
+@media (max-width:760px){.rol{min-height:0}.rol-alt{grid-template-columns:minmax(0,1fr)}.rozet{justify-content:flex-start}.rol-orta{grid-template-columns:minmax(0,1fr);align-items:start}}
 
 /* ── Eski roller ── */
-.eski{padding:clamp(110px,16vh,180px) var(--pad) clamp(60px,10vh,120px)}
-.eski h2,.baslik-kucuk{font:500 12px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--soluk);margin-bottom:18px}
-.eski ul{list-style:none}
-.eski li{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:6px 20px;align-items:center;padding:22px 0;border-top:1px solid var(--cizgi)}
-.eski li:last-child{border-bottom:1px solid var(--cizgi)}
-.eski img{width:52px;height:52px;border-radius:14px}
-.eski b{font:800 clamp(28px,3.6vw,48px)/1 var(--dev);letter-spacing:-.05em}
-.eski .r{color:var(--soluk);font-size:14px}
-.eski p{grid-column:2/-1;color:var(--soluk);max-width:64ch}
+.eski{margin-top:clamp(56px,9svh,96px)}
+.eski h3{font-size:clamp(24px,2.4vw,30px);letter-spacing:-.025em;margin-bottom:18px}
+.eski ul{list-style:none;border-top:1px solid var(--cizgi)}
+.eski li{display:grid;grid-template-columns:52px minmax(0,220px) minmax(0,1fr);gap:8px clamp(16px,3vw,40px);align-items:start;padding:22px 0;border-bottom:1px solid var(--cizgi)}
+.eski li img{width:52px;height:52px;border-radius:14px;object-fit:cover;flex-shrink:0;box-shadow:0 0 0 1px var(--cizgi)}
+.eski li b{font-size:19px;letter-spacing:-.02em;font-weight:650;overflow-wrap:anywhere}
+.eski li .r{display:block;font-size:14px;color:var(--y3);margin-top:2px}
+.eski li p{color:var(--y2);font-size:16px}
+@media (max-width:700px){.eski li{grid-template-columns:52px minmax(0,1fr)}.eski li p{grid-column:1/-1}}
 
-/* ── Kısaca: kelimeler kaydırdıkça yanar ── */
-.kisaca{height:220vh;position:relative}
-.kisaca .sahne{display:flex;flex-direction:column;justify-content:center;padding:0 var(--pad)}
-.kisaca p{font:800 clamp(34px,5.4vw,84px)/1.02 var(--dev);letter-spacing:-.055em;max-width:18ch}
-.kisaca .w{opacity:.16;transition:opacity .35s var(--ease)}
-.kisaca .w.on{opacity:1}
-.kisaca .w.vurgu{color:var(--mercan)}
+/* ── İşler ── */
+.alt-baslik{font-size:clamp(22px,2.2vw,28px);letter-spacing:-.025em;margin:0 0 18px}
+.uygulamalar{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px;margin-bottom:clamp(48px,8svh,80px)}
+.uyg{position:relative;display:grid;grid-template-rows:auto 1fr;min-height:560px;border-radius:28px;overflow:hidden;background:var(--k);color:var(--km);padding:26px 26px 0;isolation:isolate;
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.07)}
+.uyg{grid-template-columns:minmax(0,1fr)}.uyg>div{min-width:0}.uyg:not(:has(.uyg-tel)){min-height:0;padding-bottom:26px}
+.uyg-ust{display:flex;justify-content:space-between;gap:12px;font-size:13px;font-weight:600;opacity:.72}
+.uyg-ust span:last-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.uyg h3{font-size:clamp(30px,2.8vw,38px);letter-spacing:-.035em;margin-top:14px;overflow-wrap:anywhere}
+.uyg p{font-size:16px;line-height:1.5;opacity:.82;margin-top:8px;max-width:34ch}
+.uyg .sayi{display:inline-block;margin-top:14px;padding:5px 11px;border-radius:999px;font-size:13px;font-weight:600;background:color-mix(in srgb,var(--km) 12%,transparent)}
+.uyg-tel{align-self:end;justify-self:center;width:min(62%,240px);aspect-ratio:9/19;margin-top:28px;border-radius:34px 34px 0 0;padding:9px 9px 0;background:#1c1c1e;
+  box-shadow:0 0 0 1.5px #3a3a3c,0 -20px 60px -20px rgba(0,0,0,.6);transform:translateY(18%);transition:transform .6s var(--ease)}
+.uyg-tel img{width:100%;height:100%;object-fit:cover;object-position:top;border-radius:26px 26px 0 0}
+@media (hover:hover) and (pointer:fine){.uyg:hover .uyg-tel{transform:translateY(12%)}}
+.uyg .ok,.is .ok{position:absolute;top:22px;right:22px}
+.ok{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;flex-shrink:0;font-size:15px;background:color-mix(in srgb,currentColor 12%,transparent);transition:transform .35s var(--yay)}
+@media (hover:hover) and (pointer:fine){a:hover>.ok{transform:translate(2px,-2px)}}
+.uyg .uyg-ust{padding-right:44px}
 
-/* ── İşler: yatay şerit, hızla eğilir ── */
-.isler{position:relative}
-.isler .sahne{display:flex;align-items:center}
-.ray{display:flex;align-items:stretch;gap:clamp(14px,1.8vw,24px);padding:0 var(--pad);will-change:transform}
-.ray-baslik{flex:none;width:min(80vw,520px);display:flex;flex-direction:column;justify-content:space-between;padding:6px 0}
-.ray-baslik h2{font:900 clamp(70px,10vw,170px)/.82 var(--dev);letter-spacing:-.08em}
-.ray-baslik p{color:var(--soluk);max-width:26ch}
-.kart{flex:none;position:relative;overflow:hidden;width:min(80vw,400px);min-height:min(64vh,480px);padding:26px;border-radius:30px;display:flex;flex-direction:column;justify-content:space-between;gap:28px;background:var(--k);color:var(--km);transition:transform .45s var(--ease)}
-.kart .ust-satir{display:flex;justify-content:space-between;font:500 12px/1 var(--mono);opacity:.75}
-.kart h3{font:900 clamp(36px,3.6vw,54px)/.92 var(--dev);letter-spacing:-.06em}
-.kart p{margin-top:12px;opacity:.82;max-width:30ch;font-size:15px}
-.kart .alt-satir{display:flex;justify-content:space-between;align-items:end;font:600 13px/1.2 var(--mono)}
-.kart .ok{font-size:26px;line-height:1;transition:transform .35s var(--yay)}
-.kart .tel{position:absolute;right:-26px;bottom:-60px;width:150px;aspect-ratio:9/19.6;border-radius:26px;overflow:hidden;box-shadow:0 0 0 6px #0b0b0b,0 30px 60px -20px rgba(0,0,0,.6);transform:rotate(-10deg);transition:transform .5s var(--ease)}
-.kart .tel img{width:100%;height:100%;object-fit:cover}
-.kart.telli p{max-width:20ch}
-@media (hover:hover) and (pointer:fine){.kart:hover{transform:translateY(-12px) rotate(-1.2deg)}.kart:hover .ok{transform:translate(4px,-4px)}.kart:hover .tel{transform:rotate(-4deg) translateY(-24px)}}
-@media (max-width:760px){.isler{height:auto!important}.isler .sahne{position:static;height:auto;padding:90px 0 60px}.ray{flex-direction:column;transform:none!important}.ray-baslik,.kart{width:auto}.ray-baslik{gap:14px;margin-bottom:10px}.kart{min-height:280px}}
+.isler-izgara{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:16px}
+.is{position:relative;display:grid;grid-template-rows:auto 1fr auto;gap:22px;min-height:300px;padding:24px;border-radius:26px;background:var(--kart);box-shadow:inset 0 0 0 1px var(--cizgi);
+  transition:transform .3s var(--ease),box-shadow .3s var(--ease)}
+@media (hover:hover) and (pointer:fine){.is:hover{transform:translateY(-3px);box-shadow:inset 0 0 0 1px var(--cizgi),0 18px 40px -24px rgba(0,0,0,.5)}}
+.is:active,.uyg:active{transform:scale(.985)}
+.is-ust{display:flex;align-items:center;gap:10px;padding-right:44px;font-size:13px;font-weight:600;color:var(--y3);min-width:0}
+.is-ust i{width:10px;height:10px;border-radius:50%;background:var(--k);box-shadow:0 0 0 1px color-mix(in srgb,var(--y) 30%,transparent),0 0 0 4px color-mix(in srgb,var(--k) 18%,transparent);flex-shrink:0}
+.is-ust span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.is .buyuk{align-self:center;font:700 clamp(34px,3.6vw,48px)/1 var(--dev);letter-spacing:-.045em;overflow-wrap:anywhere}
+.is{grid-template-columns:minmax(0,1fr)}.is>*{min-width:0}
+.is h3{font-size:22px;letter-spacing:-.025em;overflow-wrap:anywhere}
+.is p{color:var(--y2);font-size:15.5px;line-height:1.5;margin-top:6px}
 
-/* ── Yığın: dev kelime satırları ters yönlere kayar ── */
-.yigin{padding:clamp(80px,12vh,140px) 0;overflow:hidden}
-.yigin .baslik-kucuk{padding:0 var(--pad)}
-.satir{display:flex;gap:.4em;white-space:nowrap;font:900 clamp(48px,8vw,140px)/1.02 var(--dev);letter-spacing:-.06em;transform:translate3d(calc(var(--yon,1)*(var(--p,.5) - .5)*40vw),0,0)}
-.satir span:nth-child(even){color:transparent;-webkit-text-stroke:1.5px var(--metin);opacity:.55}
+/* ── Kullandıklarım ── */
+.arac{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin-top:clamp(48px,8svh,80px)}
+.arac li{padding:8px 15px;border-radius:999px;background:var(--z2);box-shadow:inset 0 0 0 1px var(--cizgi);font-size:15px;font-weight:500;color:var(--y2)}
+.arac-bas{margin-top:clamp(48px,8svh,80px)}
+.arac-bas+.arac{margin-top:0}
 
-/* ── Hakkında: fotoğraf daireden büyür ── */
-.kisi{height:230vh;position:relative}
-.kisi .sahne{display:grid;place-items:center}
-.kisi .foto{position:absolute;inset:0;background:center 30%/cover no-repeat;clip-path:circle(calc(7% + var(--p,0)*85%) at 50% 50%);filter:grayscale(calc(1 - var(--p,0))) brightness(calc(1 - var(--p,0)*.58))}
-.kisi .yazi{position:relative;text-align:center;color:#fff;padding:0 16px;opacity:calc((var(--p,0) - .32)*3.2);transform:translate3d(0,calc((1 - min(1,var(--p,0)*1.5))*50px),0)}
-.kisi .yazi .mono{opacity:.8}
-.kisi h2{font:900 clamp(56px,10vw,170px)/.86 var(--dev);letter-spacing:-.075em;margin-top:10px}
-.hakkinda{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(32px,6vw,96px);padding:clamp(90px,14vh,160px) var(--pad);align-items:start}
-.hakkinda .yazi p{font-size:clamp(17px,1.5vw,20px);line-height:1.6;color:var(--soluk);max-width:60ch}
+/* ── Hakkında ── */
+.hakkinda .ic{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(300px,.85fr);gap:clamp(36px,6vw,88px);align-items:start}
+.hakkinda h2{font-size:clamp(40px,6vw,76px);margin-bottom:clamp(24px,4svh,40px)}
+.hakkinda .yazi p{font-size:clamp(17px,1.4vw,19px);line-height:1.62;color:var(--y2);max-width:62ch}
 .hakkinda .yazi p+p{margin-top:1.1em}
-.hakkinda .yazi b{color:var(--metin);font-weight:600}
-.hakkinda blockquote{font:800 clamp(28px,3vw,44px)/1.05 var(--dev);letter-spacing:-.045em;margin-bottom:clamp(32px,5vh,56px)}
-.hakkinda blockquote span{color:var(--soluk)}
-.hakkinda cite{display:block;margin-top:12px;font:500 12px/1 var(--mono);font-style:normal;color:var(--soluk)}
-.rv{opacity:0;transform:translate3d(0,26px,0);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.hakkinda .yazi b{color:var(--y);font-weight:600}
+.yan{display:grid;gap:36px;position:sticky;top:84px}
+blockquote{font:700 clamp(24px,2.3vw,32px)/1.2 var(--dev);letter-spacing:-.03em}
+blockquote cite{display:block;margin-top:12px;font:500 14px/1.4 var(--font);letter-spacing:0;color:var(--y3);font-style:normal}
+.dc-wrap .etiket-k{margin-bottom:12px}
+@media (max-width:900px){.hakkinda .ic{grid-template-columns:minmax(0,1fr)}.yan{position:static}}
+
+/* ── İletişim ── */
+.son{padding:clamp(96px,16svh,180px) 0 28px}
+.son h2{font-size:clamp(48px,9vw,128px);letter-spacing:-.05em;line-height:.95;max-width:12ch}
+.son h2 a{background:linear-gradient(currentColor,currentColor) 0 100%/0 .06em no-repeat;transition:background-size .6s var(--ease)}
+.son h2 a:hover{background-size:100% .06em}
+.bag{list-style:none;margin-top:clamp(40px,7svh,72px);border-top:1px solid var(--cizgi)}
+.bag a{display:grid;grid-template-columns:140px minmax(0,1fr) auto;gap:16px;align-items:center;padding:18px 0;border-bottom:1px solid var(--cizgi);font-size:clamp(18px,2vw,24px);font-weight:600;letter-spacing:-.02em}
+.bag small{font-size:14px;font-weight:500;color:var(--y3);letter-spacing:0}
+.bag span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bag .ok{transition:transform .35s var(--yay)}
+@media (hover:hover) and (pointer:fine){.bag a:hover .ok{transform:translate(2px,-2px)}}
+@media (max-width:600px){.bag a{grid-template-columns:minmax(0,1fr) auto;row-gap:2px}.bag small{grid-column:1/-1}}
+.taban{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 24px;margin-top:48px;font-size:13px;color:var(--y3)}
+.taban a:hover{color:var(--y)}
+
+/* Ekrana girince bir kez */
+.rv{opacity:0;transform:translateY(24px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
 .rv.in{opacity:1;transform:none}
-@media (max-width:900px){.hakkinda{grid-template-columns:1fr}}
+
+@media (prefers-reduced-motion:reduce){
+  .acilis *,.acilis-foto>*{animation:none!important}
+  .acilis-yazi,.acilis-foto{transform:none;opacity:1}
+  .kisaca{height:auto}.kisaca-sahne{position:relative;height:auto;padding:clamp(88px,14svh,160px) 0}
+  .kisaca .w{opacity:1;transition:none}
+  .rol{transform:none}.rol::after{display:none}
+  .rv{opacity:1;transform:none;transition:none}
+  .uyg-tel,.is,.ok{transition:none}
+}
+
 /* ═══════════ DISCORD PROFİL KARTI ═══════════
    Discord'un koyu teması: kart #232428, iç gövde #111214, ayraç #2e2f34,
    metin #f2f3f5 / #dbdee1 / #b5bac1, köşe 8px, genişlik 300-340px. */
@@ -227,102 +293,71 @@ img{display:block;max-width:100%}
 .dc-btn:hover{background:#e6742e}
 .dc-btn svg{width:18px;height:18px}
 .dc-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-
-
-/* ── Son: mercan, tek soru ── */
-.son{min-height:100svh;display:flex;flex-direction:column;justify-content:space-between;padding:clamp(100px,15vh,170px) var(--pad) 26px;color:#140302}
-.son .soru{font:900 clamp(52px,10vw,170px)/.88 var(--dev);letter-spacing:-.075em}
-.son .soru a{background:linear-gradient(currentColor,currentColor) 0 96%/0 .07em no-repeat;transition:background-size .6s var(--ease)}
-.son .soru a:hover{background-size:100% .07em}
-.son ul{list-style:none;margin-top:clamp(40px,7vh,72px)}
-.son li a{display:grid;grid-template-columns:120px minmax(0,1fr) auto;gap:16px;align-items:baseline;padding:16px 0;border-top:1px solid rgba(20,3,2,.28);font-size:clamp(18px,2vw,26px);font-weight:600;letter-spacing:-.02em;transition:padding .35s var(--ease)}
-.son li:last-child a{border-bottom:1px solid rgba(20,3,2,.28)}
-.son li small{font:500 12px/1 var(--mono);opacity:.7;letter-spacing:.04em}
-.son li i{font-style:normal;transition:transform .35s var(--yay)}
-@media (hover:hover) and (pointer:fine){.son li a:hover{padding-left:14px}.son li a:hover i{transform:translate(4px,-4px)}}
-.son .taban{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 24px;margin-top:48px;font-size:13px;opacity:.75}
-.son .taban a:hover{text-decoration:underline;text-underline-offset:3px}
-@media (max-width:600px){.son li a{grid-template-columns:1fr auto}.son li small{grid-column:1/-1}}
-
-@media (prefers-reduced-motion:reduce){
-  .giris,.rol,.kisaca,.kisi{height:auto}
-  .giris .sahne,.rol .sahne,.kisaca .sahne,.kisi .sahne{position:relative;height:auto;min-height:100svh}
-  .rol .sahne,.kisaca .sahne{padding-top:110px;padding-bottom:110px}
-  .dev{transform:none}.dev .h>span,.dev .n,.kaydir,.rol .ust-satir .canli::before{animation:none}
-  .tul{display:none}.rol h2 .h>span{transform:none}.rol .alt{opacity:1;transform:none}.rol .dev-no{transform:none}
-  .kisaca .w{opacity:1}.satir{transform:none}
-  .kisi .foto{clip-path:none;filter:grayscale(.2) brightness(.45)}.kisi .yazi{opacity:1;transform:none}
-  .rv{opacity:1;transform:none;transition:none}.zemin{transition:none}
-  .isler .sahne{position:relative;height:auto;overflow-x:auto;padding:110px 0 60px}
-}
 </style>
 </head>
 <body>
-<div class="zemin" id="zemin" aria-hidden="true"></div>
-<header class="ust">
-  <a class="marka" href="#" aria-label="Eymen Aktaş, başa dön">Eymen.</a>
+<header class="krom" id="krom">
+  <a class="marka" href="#" aria-label="Eymen Aktaş, başa dön">Eymen Aktaş</a>
   <nav aria-label="Bölümler">
     <a href="#roller">Roller</a><a href="#isler">İşler</a><a href="#hakkinda">Hakkında</a><a href="#iletisim">İletişim</a>
-    <button class="ico" id="temaBtn" type="button" aria-label="Temayı değiştir" title="Temayı değiştir"><svg viewBox="0 0 24 24" id="temaIkon" aria-hidden="true"></svg></button>
+    <button class="tema" id="temaBtn" type="button" aria-label="Temayı değiştir" title="Temayı değiştir"><svg viewBox="0 0 24 24" id="temaIkon" aria-hidden="true"></svg></button>
   </nav>
 </header>
-<div class="ilerleme" id="ilerleme" aria-hidden="true"></div>
 
 <main>
-<section class="giris" data-k="pin" data-zemin="" id="giris" aria-labelledby="ad">
-  <div class="sahne">
-    <h1 class="dev" id="ad" aria-label="Eymen Aktaş"><span class="h" aria-hidden="true"><span style="--i:0">E</span></span><span class="h" aria-hidden="true"><span style="--i:1">y</span></span><span class="h" aria-hidden="true"><span style="--i:2">m</span></span><span class="h" aria-hidden="true"><span style="--i:3">e</span></span><span class="h" aria-hidden="true"><span style="--i:4">n</span></span><span class="n" id="nokta" aria-hidden="true"></span></h1>
-    <div class="tul" id="tul" style="background:#c2410c"></div>
-    <p class="kose sol"><b>Eymen Aktaş, aka Nemy</b>Minecraft geliştiricisi. Makine öğrenmesi ve derin öğrenme. Akts Studio’nun arkasındaki kişi.</p>
-    <p class="kose sag mono">İstanbul · <time id="saat"></time><br><span class="kaydir" aria-hidden="true">kaydır ↓</span></p>
-  </div>
-</section>
-
-<div id="roller"></div>
-
-<section class="eski" data-zemin="" aria-labelledby="eski-b">
-  <h2 id="eski-b">Eski roller</h2>
-  <ul id="eski"></ul>
-</section>
-
-<section class="kisaca" data-k="pin" data-zemin="" aria-label="Kısaca">
-  <div class="sahne">
-    <span class="baslik-kucuk">Kısaca</span>
-    <p id="kisaca">İki şeyin arasında gidip geliyorum: Minecraft ve makine öğrenmesi. Uzun uzun plan yapmak yerine hızlıca deniyorum, *çalışanı tutup gerisini atıyorum.*</p>
-  </div>
-</section>
-
-<section class="isler" data-k="pin" data-zemin="" id="isler" aria-labelledby="isler-b">
-  <div class="sahne">
-    <div class="ray" id="ray">
-      <div class="ray-baslik"><h2 id="isler-b">İşler</h2><p>Açık kaynak modeller, Android uygulamaları ve yayındaki siteler.</p></div>
+<section class="acilis" id="acilis" aria-labelledby="ad">
+  <div class="ic">
+    <div class="acilis-yazi">
+      <p class="aka">aka Nemy</p>
+      <h1 id="ad"><span>Eymen</span> <span>Aktaş</span></h1>
+      <p class="giris">Minecraft geliştiricisi. Makine öğrenmesi ve derin öğrenme. Akts Studio’nun arkasındaki kişi.</p>
+      <ul class="simdi" id="simdi" aria-label="Şu anki roller"></ul>
     </div>
+    <figure class="acilis-foto">
+      <img src="assets/profile.jpg" alt="Eymen Aktaş" width="512" height="512" fetchpriority="high" decoding="async">
+      <figcaption><span>İstanbul</span><time id="saat"></time></figcaption>
+    </figure>
   </div>
 </section>
 
-<section class="yigin" data-zemin="" aria-labelledby="yigin-b">
-  <h2 class="baslik-kucuk" id="yigin-b">Kullandıklarım</h2>
-  <div id="yigin"></div>
-</section>
-
-<section class="kisi" data-k="pin" data-zemin="" id="hakkinda" aria-labelledby="kisi-b">
-  <div class="sahne">
-    <div class="foto" style="background-image:url(assets/profile.jpg)" aria-hidden="true"></div>
-    <div class="yazi"><span class="mono">Hakkında</span><h2 id="kisi-b">İki dünya,<br>tek masa.</h2></div>
+<section class="kisaca" id="kisacaB" aria-label="Kısaca">
+  <div class="kisaca-sahne">
+    <div class="ic"><span class="etiket-k">Kısaca</span><p id="kisaca">İki şeyin arasında gidip geliyorum: Minecraft ve makine öğrenmesi. Uzun uzun plan yapmak yerine hızlıca deniyorum, *çalışanı tutup gerisini atıyorum.*</p></div>
   </div>
 </section>
 
-<section class="hakkinda" data-zemin="">
-  <div class="yazi">
-    <p class="rv">İki şeyin arasında gidip geliyorum: <b>Minecraft</b> ve <b>makine öğrenmesi</b>. Sunucu tarafında yıllardır varım. Plugin yazdım, sunucu kurdum, ekip yönettim. Bir işin sadece kod kısmında değil, insan ve organizasyon kısmında da bulunmuş olmak epey şey öğretti.</p>
-    <p class="rv">Şu an <b>Ecstacy Anticheat</b>’te Media Manager’ım. İşim tamamen medya tarafında: tanıtım içerikleri, tespit videoları, sürüm duyuruları ve topluluk iletişimi. Anticheat’in koduna dokunmuyorum; karmaşık bir işi anlaşılır anlatmakla uğraşıyorum. Kod yazdığım yerler <b>TrPrac</b> (owner) ve <b>wrus.net</b> (developer) oldu.</p>
-    <p class="rv">Diğer yarısı <b>makine öğrenmesi ve derin öğrenme</b>. Bir kavramı anladığımı düşündüğümde onu NumPy dışında bir şey kullanmadan yeniden yazıyorum. Backpropagation’ı elle uygulamak, okumaktan çok daha kalıcı oluyor. Sonrasında aynı şeyi <b>PyTorch</b> ile kurup karşılaştırıyorum.</p>
-    <p class="rv">Nasıl çalıştığıma gelince: çoğunlukla <b>vibe coder</b>’ım. Uzun uzun plan yapmak yerine AI ile hızlıca deniyor, çalışanı tutup gerisini atıyorum. Hızlı sonuç veriyor; önemli olan yerlerde de altında ne döndüğünü anlamaya özen gösteriyorum.</p>
+<section class="bolum" id="roller" aria-labelledby="roller-b">
+  <div class="ic">
+    <div class="bolum-bas rv"><span class="etiket-k">Şu an</span><h2 id="roller-b">Roller</h2><p>Kurduğum, içinde çalıştığım ve dışarıya anlattığım işler.</p></div>
+    <div class="yigin" id="yigin"></div>
+    <div class="eski" id="eskiB"><h3 class="rv">Eski roller</h3><ul id="eski"></ul></div>
   </div>
-  <div>
-    <blockquote class="rv">“Konuşmak ucuzdur. <span>Bana kodu göster.”</span><cite>Linus Torvalds</cite></blockquote>
-    <div class="rv dc-wrap">
-      <p class="baslik-kucuk">Şu an Discord’da</p>
+</section>
+
+<section class="bolum" id="isler" aria-labelledby="isler-b">
+  <div class="ic">
+    <div class="bolum-bas rv"><span class="etiket-k">Yaptıklarım</span><h2 id="isler-b">İşler</h2><p>Açık kaynak modeller, Android uygulamaları ve yayındaki siteler.</p></div>
+    <div id="uygB"><h3 class="alt-baslik rv">Android</h3><div class="uygulamalar" id="uygulamalar"></div></div>
+    <div id="digerB"><h3 class="alt-baslik rv">Modeller, siteler ve servisler</h3><div class="isler-izgara" id="digerler"></div></div>
+    <h3 class="alt-baslik arac-bas rv" id="arac-b">Kullandıklarım</h3>
+    <ul class="arac rv" id="arac" aria-labelledby="arac-b"></ul>
+  </div>
+</section>
+
+<section class="bolum hakkinda" id="hakkinda" aria-labelledby="hakkinda-b">
+  <div class="ic">
+    <div class="yazi">
+      <span class="etiket-k rv">Hakkında</span>
+      <h2 id="hakkinda-b" class="rv">İki dünya, tek masa</h2>
+      <p class="rv">İki şeyin arasında gidip geliyorum: <b>Minecraft</b> ve <b>makine öğrenmesi</b>. Sunucu tarafında yıllardır varım. Plugin yazdım, sunucu kurdum, ekip yönettim. Bir işin sadece kod kısmında değil, insan ve organizasyon kısmında da bulunmuş olmak epey şey öğretti.</p>
+      <p class="rv">Şu an <b>Ecstacy Anticheat</b>’te Media Manager’ım. İşim tamamen medya tarafında: tanıtım içerikleri, tespit videoları, sürüm duyuruları ve topluluk iletişimi. Anticheat’in koduna dokunmuyorum; karmaşık bir işi anlaşılır anlatmakla uğraşıyorum. Kod yazdığım yerler <b>TrPrac</b> (owner) ve <b>wrus.net</b> (developer) oldu.</p>
+      <p class="rv">Diğer yarısı <b>makine öğrenmesi ve derin öğrenme</b>. Bir kavramı anladığımı düşündüğümde onu NumPy dışında bir şey kullanmadan yeniden yazıyorum. Backpropagation’ı elle uygulamak, okumaktan çok daha kalıcı oluyor. Sonrasında aynı şeyi <b>PyTorch</b> ile kurup karşılaştırıyorum.</p>
+      <p class="rv">Nasıl çalıştığıma gelince: çoğunlukla <b>vibe coder</b>’ım. Uzun uzun plan yapmak yerine AI ile hızlıca deniyor, çalışanı tutup gerisini atıyorum. Hızlı sonuç veriyor; önemli olan yerlerde de altında ne döndüğünü anlamaya özen gösteriyorum.</p>
+    </div>
+    <div class="yan">
+      <blockquote class="rv">“Konuşmak ucuzdur. Bana kodu göster.”<cite>Linus Torvalds</cite></blockquote>
+      <div class="rv dc-wrap">
+        <span class="etiket-k">Şu an Discord’da</span>
       <article class="dc-card" id="dcCard" aria-label="Discord profili">
         <div class="dc-banner" id="dcBanner"></div>
         <div class="dc-head">
@@ -337,17 +372,19 @@ img{display:block;max-width:100%}
           <a class="dc-btn" id="dcBtn" href="https://discord.com/users/1507392064206278919" target="_blank" rel="noopener">Discord’da gör</a>
         </div>
       </article>
+      </div>
     </div>
   </div>
 </section>
 </main>
 
-<footer class="son" id="iletisim" data-zemin="var(--mercan)">
-  <div>
-    <p class="soru"><a href="mailto:eymen@akts.tr">Bir şey mi yapıyoruz?</a></p>
-    <ul id="bag"></ul>
+<footer class="son" id="iletisim" aria-labelledby="iletisim-b">
+  <div class="ic">
+    <span class="etiket-k rv">İletişim</span>
+    <h2 id="iletisim-b" class="rv"><a href="mailto:eymen@akts.tr">Bir şey mi yapıyoruz?</a></h2>
+    <ul class="bag" id="bag"></ul>
+    <div class="taban"><span>© <span id="yil"></span> Eymen Aktaş · <a href="https://akts.tr">akts.tr</a></span><a href="gizlilik.html">Gizlilik</a></div>
   </div>
-  <div class="taban"><span>© <span id="yil"></span> Eymen Aktaş · <a href="https://akts.tr">akts.tr</a></span><a href="gizlilik.html">Gizlilik</a></div>
 </footer>
 
 <script>
@@ -464,50 +501,58 @@ const BAG = [
 /* ─────────── ÇİZİM ─────────── */
 const root = document.documentElement;
 const reduce = matchMedia("(prefers-reduced-motion: reduce)");
-const esc0 = v => String(v).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
-const harfler = s => [...s].map((c, i) => `<span class="h" aria-hidden="true"><span style="--i:${i}">${c === " " ? "&nbsp;" : esc0(c)}</span></span>`).join("");
-const aktif = ROLLER.filter(r => r.aktif);
-document.getElementById("roller").innerHTML = aktif.map((r, i) => `
-<section class="rol" data-k="pin" data-zemin="${r.zemin}" style="color:${r.metin}" aria-labelledby="rol-${i}">
-  <div class="sahne">
-    <div class="dev-no" aria-hidden="true">0${i + 1}</div>
-    <div class="ust-satir mono"><span>Rol ${i + 1} / ${aktif.length}</span><span class="canli">Aktif</span></div>
-    <h2 id="rol-${i}" aria-label="${esc0(r.tam || r.ad)}">${harfler(r.ad)}</h2>
-    <div class="alt">
-      <img class="logo" src="${r.logo}" alt="" width="84" height="84" loading="lazy">
-      <p><b>${esc0(r.rol)}.</b> ${esc0(r.d)}</p>
-      <ul class="etiket">${r.etiket.map(t => `<li>${esc0(t)}</li>`).join("")}</ul>
-    </div>
+const esc0 = v => String(v ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+const renk = v => /^#[0-9a-f]{6}$/i.test(v || "") ? v : "#2c2c2e";
+const acik = h => { const n = parseInt(renk(h).slice(1), 16); return ((n >> 16) * .3 + ((n >> 8) & 255) * .59 + (n & 255) * .11) > 160; };
+const host = u => String(u).replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "").replace(/^github\.com\//, "gh/");
+const bolumGizle = (id, bos) => { const b = document.getElementById(id); if (b) b.hidden = bos; };
+
+const aktif = ROLLER.filter(r => r.aktif), eski = ROLLER.filter(r => !r.aktif);
+document.getElementById("simdi").innerHTML = aktif.map(r =>
+  `<li title="${esc0(r.ad)} · ${esc0(r.rol)}">${r.logo ? `<img src="${esc0(r.logo)}" alt="" width="22" height="22">` : ""}<b>${esc0(r.ad)}</b><span>${esc0(r.rol)}</span></li>`).join("");
+document.getElementById("yigin").innerHTML = aktif.map((r, i) => `
+<article class="rol" style="--i:${i};background:${renk(r.zemin)};color:${renk(r.metin || "#ffffff")}"${acik(r.zemin) ? " data-acik" : ""} aria-labelledby="rol-${i}">
+  <div class="rol-ust"><span>${i + 1} / ${aktif.length}</span><span class="canli">Aktif</span></div>
+  <div class="rol-orta">
+    ${r.logo ? `<img src="${esc0(r.logo)}" alt="" width="96" height="96" loading="lazy">` : ""}
+    <h3 id="rol-${i}">${esc0(r.tam || r.ad)}<small>${esc0(r.rol)}</small></h3>
   </div>
-</section>`).join("");
-document.getElementById("eski").innerHTML = ROLLER.filter(r => !r.aktif).map(r => `
-<li class="rv"><img src="${r.logo}" alt="" width="52" height="52" loading="lazy"><b>${esc0(r.ad)}</b><span class="r">${esc0(r.rol)}</span><p>${esc0(r.d)}</p></li>`).join("");
+  <div class="rol-alt">
+    <p>${esc0(r.d)}</p>
+    ${(r.etiket || []).length ? `<ul class="rozet">${r.etiket.map(t => `<li>${esc0(t)}</li>`).join("")}</ul>` : ""}
+  </div>
+</article>`).join("");
+document.getElementById("eski").innerHTML = eski.map(r => `
+<li class="rv">${r.logo ? `<img src="${esc0(r.logo)}" alt="" width="52" height="52" loading="lazy">` : "<span></span>"}<div><b>${esc0(r.ad)}</b><span class="r">${esc0(r.rol)}</span></div><p>${esc0(r.d)}</p></li>`).join("");
+bolumGizle("eskiB", !eski.length);
 
-const acik = h => { const n = parseInt(h.slice(1), 16); return ((n >> 16) * .3 + ((n >> 8) & 255) * .59 + (n & 255) * .11) > 160; };
-const host = u => u.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "").replace(/^github\.com\//, "gh/");
-document.getElementById("ray").insertAdjacentHTML("beforeend", ISLER.map((p, i) => `
-<a class="kart${p.shot ? " telli" : ""}" href="${p.url}" style="--k:${p.renk};--km:${acik(p.renk) ? "#0a0a0a" : "#fff"}">
-  <div class="ust-satir"><span>${String(i + 1).padStart(2, "0")} · ${esc0(p.tur)}</span><span>${esc0(host(p.url))}</span></div>
-  <div><h3>${esc0(p.ad)}</h3><p>${esc0(p.d)}</p></div>
-  <div class="alt-satir"><span>${esc0(p.sayi)}</span><span class="ok" aria-hidden="true">↗</span></div>
-  ${p.shot ? `<div class="tel" aria-hidden="true"><img src="${p.shot}" alt="" loading="lazy"></div>` : ""}
-</a>`).join(""));
-
-const satirlar = [YIGIN.slice(0, 6), YIGIN.slice(6, 11), YIGIN.slice(11)];
-document.getElementById("yigin").innerHTML = satirlar.map((s, i) =>
-  `<div class="satir" data-k="pass" style="--yon:${i % 2 ? -1 : 1}">${[...s, ...s].map(t => `<span>${esc0(t)}</span>`).join("")}</div>`).join("");
+const uyg = ISLER.filter(p => p.shot), diger = ISLER.filter(p => !p.shot);
+const ok = `<span class="ok" aria-hidden="true">↗</span>`;
+document.getElementById("uygulamalar").innerHTML = uyg.map(p => `
+<a class="uyg rv" href="${esc0(p.url)}" style="--k:${renk(p.renk)};--km:${acik(p.renk) ? "#0b0b0c" : "#ffffff"}">
+  <div><div class="uyg-ust"><span>${esc0(p.tur)}</span><span>${esc0(host(p.url))}</span></div>
+  <h3>${esc0(p.ad)}</h3><p>${esc0(p.d)}</p>${p.sayi ? `<span class="sayi">${esc0(p.sayi)}</span>` : ""}</div>
+  <div class="uyg-tel" aria-hidden="true"><img src="${esc0(p.shot)}" alt="" loading="lazy" onerror="this.parentNode.remove()"></div>${ok}
+</a>`).join("");
+document.getElementById("digerler").innerHTML = diger.map(p => `
+<a class="is rv" href="${esc0(p.url)}" style="--k:${renk(p.renk)}">
+  <div class="is-ust"><i></i><span>${esc0(p.tur)} · ${esc0(host(p.url))}</span></div>
+  <div class="buyuk">${esc0(p.sayi || p.ad)}</div>
+  <div><h3>${esc0(p.ad)}</h3><p>${esc0(p.d)}</p></div>${ok}
+</a>`).join("");
+bolumGizle("uygB", !uyg.length); bolumGizle("digerB", !diger.length);
+document.getElementById("arac").innerHTML = YIGIN.map(t => `<li>${esc0(t)}</li>`).join("");
 document.getElementById("bag").innerHTML = BAG.map(([k, v, u]) =>
-  `<li><a href="${u}"><small>${esc0(k)}</small><span>${esc0(v)}</span><i aria-hidden="true">↗</i></a></li>`).join("");
+  `<li class="rv"><a href="${esc0(u)}"><small>${esc0(k)}</small><span>${esc0(v)}</span>${ok}</a></li>`).join("");
 document.getElementById("yil").textContent = new Date().getFullYear();
 
 // Kısaca: *yıldızlı* kelimeler vurgu rengini alır
 const kisaca = document.getElementById("kisaca");
 let vurgu = false;
-kisaca.innerHTML = kisaca.textContent.split(/\s+/).map(w => {
-  const bas = w.startsWith("*"), son = w.endsWith("*") || w.endsWith("*.");
-  if (bas) vurgu = true;
+kisaca.innerHTML = kisaca.textContent.split(/\s+/).filter(Boolean).map(w => {
+  if (w.startsWith("*")) vurgu = true;
   const s = `<span class="w${vurgu ? " vurgu" : ""}">${esc0(w.replace(/\*/g, ""))}</span>`;
-  if (son) vurgu = false;
+  if (/\*[.,!?]?$/.test(w)) vurgu = false;
   return s;
 }).join(" ");
 const kelimeler = [...kisaca.querySelectorAll(".w")];
@@ -639,97 +684,54 @@ const dcYokla = async () => {
 dcYokla();
 setInterval(() => { if (!document.hidden) dcYokla(); }, 30000);
 
-
-
-/* ─────────── KAYDIRMA MOTORU ───────────
-   Tek pasif dinleyici, karede bir ölçüm. [data-k] öğelerine --p yazar.
-     pin  — uzun bölüm + sticky sahne: üst kenar ekran üstünde 0, alt kenar ekran altında 1
-     pass — alttan girerken 0, üstten çıkarken 1 */
-const motion = () => !reduce.matches;
+/* ─────────── KAYDIRMA ───────────
+   Tek pasif dinleyici, karede bir ölçüm. Yalnız CSS değişkeni yazar;
+   görünüm transform ve opacity ile CSS'te. */
 const clamp = v => v < 0 ? 0 : v > 1 ? 1 : v;
-const easeIn = t => t * t * t, easeOut = t => 1 - Math.pow(1 - t, 3);
-const items = [...document.querySelectorAll("[data-k]")].map(el => ({ el, k: el.dataset.k, last: -1 }));
-const ad = document.getElementById("ad"), nokta = document.getElementById("nokta"), tul = document.getElementById("tul");
-const giris = document.getElementById("giris"), isler = document.getElementById("isler"), ray = document.getElementById("ray");
-const kisacaB = kisaca.closest(".kisaca");
-let zoomMax = 40, kayma = 0, egim = 0, rayX = 0;
-
-// Büyütmenin merkezi noktanın ortası; offset* transform'dan etkilenmez.
-const yerlestir = () => {
-  const cx = nokta.offsetLeft - ad.offsetLeft + nokta.offsetWidth / 2;
-  const cy = nokta.offsetTop - ad.offsetTop + nokta.offsetHeight / 2;
-  ad.style.setProperty("--odak", `${cx}px ${cy}px`);
-  zoomMax = (2 * Math.hypot(innerWidth, innerHeight)) / Math.max(1, nokta.offsetWidth) * 1.05;
-};
-const genis = matchMedia("(min-width:761px)");
-const rayOlc = () => {
-  if (!motion() || !genis.matches) { isler.style.height = ""; ray.style.transform = ""; kayma = 0; return; }
-  kayma = Math.max(0, ray.scrollWidth - innerWidth);
-  isler.style.height = (kayma + innerHeight) + "px";
-};
-const rayCiz = () => { if (kayma) ray.style.transform = `translate3d(${rayX.toFixed(1)}px,0,0) skewX(${egim.toFixed(2)}deg)`; };
-
-const frame = () => {
+const krom = document.getElementById("krom");
+const acilis = document.getElementById("acilis"), kisacaB = document.getElementById("kisacaB");
+const roller = [...document.querySelectorAll(".rol")];
+const motion = () => !reduce.matches;
+let raf = 0, sonN = -1;
+const kare = () => {
   raf = 0;
+  krom.classList.toggle("is-kaydi", scrollY > 4);
   if (!motion()) return;
   const vh = innerHeight;
-  for (const it of items) {
-    const r = it.el.getBoundingClientRect();
-    if (r.bottom < -vh || r.top > vh * 2) continue;
-    const p = it.k === "pin" ? clamp(-r.top / Math.max(1, r.height - vh)) : clamp((vh - r.top) / (vh + r.height));
-    if (Math.abs(p - it.last) < 0.0005) continue;
-    it.last = p;
-    const el = it.el;
-    el.style.setProperty("--p", p.toFixed(4));
-    if (el === giris) {
-      ad.style.setProperty("--zoom", (1 + easeIn(clamp(p / .92)) * (zoomMax - 1)).toFixed(3));
-      tul.style.setProperty("--tul", clamp((p - .78) / .16).toFixed(3));
-    } else if (el.classList.contains("rol")) {
-      const hs = el.querySelectorAll("h2 .h>span");
-      hs.forEach((s, i) => s.style.setProperty("--h", easeOut(clamp((p - i * .025) / .28)).toFixed(3)));
-      el.style.setProperty("--b", easeOut(clamp((p - .22) / .2)).toFixed(3));
-    } else if (el === kisacaB) {
-      const n = Math.round(clamp((p - .06) / .78) * kelimeler.length);
-      kelimeler.forEach((w, i) => w.classList.toggle("on", i < n));
-    } else if (el === isler) {
-      rayX = -kayma * p; rayCiz();
-    }
+  // Açılış: ekrandan çıktıkça yazı yukarı süzülür, fotoğraf geride kalır
+  const ar = acilis.getBoundingClientRect();
+  if (ar.bottom > 0) acilis.style.setProperty("--p", clamp(-ar.top / Math.max(1, ar.height * .9)).toFixed(4));
+  // Kısaca: sahne yapışıkken kelimeler sırayla yanar
+  const kr = kisacaB.getBoundingClientRect();
+  if (kr.top < vh && kr.bottom > 0) {
+    const p = clamp(-kr.top / Math.max(1, kr.height - vh));
+    const n = Math.round(clamp((p - .04) / .72) * kelimeler.length);
+    if (n !== sonN) { kelimeler.forEach((w, i) => w.classList.toggle("on", i < n)); sonN = n; }
+  }
+  // Roller: arkadaki kart, öndeki yaklaştıkça küçülüp kararır
+  for (let i = 0; i < roller.length - 1; i++) {
+    const bu = roller[i], sonraki = roller[i + 1];
+    const hedef = parseFloat(getComputedStyle(sonraki).top) || 0;
+    const t = clamp(1 - (sonraki.getBoundingClientRect().top - hedef) / Math.max(1, bu.offsetHeight));
+    bu.style.setProperty("--t", t.toFixed(4));
   }
 };
-let raf = 0;
-const tick = () => { if (!raf) raf = requestAnimationFrame(frame); };
+const tik = () => { if (!raf) raf = requestAnimationFrame(kare); };
+addEventListener("scroll", tik, { passive: true });
+addEventListener("resize", tik, { passive: true });
+const sifirla = () => {
+  sonN = -1;
+  if (!motion()) { acilis.style.removeProperty("--p"); roller.forEach(r => r.style.removeProperty("--t")); kelimeler.forEach(w => w.classList.add("on")); }
+  tik();
+};
+reduce.addEventListener?.("change", sifirla);
+sifirla();
 
-// Şerit hızla eğilir, durunca düzelir
-let sonY = scrollY, egimRaf = 0;
-const egimTik = () => { egimRaf = 0; egim *= .86; if (Math.abs(egim) < .02) egim = 0; rayCiz(); if (egim) egimRaf = requestAnimationFrame(egimTik); };
-addEventListener("scroll", () => {
-  tick();
-  if (!motion() || !kayma) return;
-  const y = scrollY; egim = Math.max(-7, Math.min(7, egim - (y - sonY) * .05)); sonY = y;
-  if (!egimRaf) egimRaf = requestAnimationFrame(egimTik);
-}, { passive: true });
-addEventListener("resize", () => { yerlestir(); rayOlc(); items.forEach(it => it.last = -1); tick(); }, { passive: true });
-addEventListener("load", () => { yerlestir(); rayOlc(); tick(); });
-document.fonts?.ready.then(() => { yerlestir(); tick(); });
-reduce.addEventListener?.("change", () => { rayOlc(); items.forEach(it => { it.last = -1; it.el.style.removeProperty("--p"); }); kelimeler.forEach(w => w.classList.toggle("on", !motion())); tick(); });
-yerlestir(); rayOlc(); tick();
-if (!motion()) kelimeler.forEach(w => w.classList.add("on"));
-
-/* Bölüm rengi: [data-zemin] ekranın ortasına gelince arka katman o renge geçer */
-const zemin = document.getElementById("zemin"), ilerleme = document.getElementById("ilerleme");
-const bolumler = [...document.querySelectorAll("[data-zemin]")];
-ilerleme.innerHTML = bolumler.map(() => "<i></i>").join("");
-const zIO = new IntersectionObserver(l => l.forEach(e => {
-  if (!e.isIntersecting) return;
-  zemin.style.backgroundColor = e.target.dataset.zemin || "transparent";
-  const k = bolumler.indexOf(e.target);
-  [...ilerleme.children].forEach((n, i) => n.classList.toggle("on", i === k));
-}), { rootMargin: "-50% 0px -50% 0px" });
-bolumler.forEach(b => zIO.observe(b));
-
-/* Eski roller ve Hakkında yazıları ekrana girince bir kez belirir */
-const rvIO = new IntersectionObserver(l => l.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); rvIO.unobserve(e.target); } }), { rootMargin: "0px 0px -12% 0px" });
-document.querySelectorAll(".rv").forEach(el => reduce.matches ? el.classList.add("in") : rvIO.observe(el));
+/* Ekrana girince bir kez belirir */
+const rvIO = "IntersectionObserver" in window ? new IntersectionObserver(l => l.forEach(e => {
+  if (e.isIntersecting) { e.target.classList.add("in"); rvIO.unobserve(e.target); }
+}), { rootMargin: "0px 0px -10% 0px" }) : null;
+document.querySelectorAll(".rv").forEach(el => (reduce.matches || !rvIO) ? el.classList.add("in") : rvIO.observe(el));
 </script>
 </body>
 </html>
