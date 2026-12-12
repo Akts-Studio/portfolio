@@ -100,8 +100,8 @@ p,li,h3{overflow-wrap:break-word}
 .simdi{display:flex;flex-wrap:wrap;gap:8px;margin-top:clamp(24px,4svh,40px);list-style:none}
 .simdi li{display:inline-flex;align-items:center;gap:8px;max-width:100%;padding:7px 14px 7px 8px;border-radius:999px;background:var(--z2);box-shadow:inset 0 0 0 1px var(--cizgi);font-size:14px;color:var(--y2)}
 .simdi li img{width:22px;height:22px;border-radius:6px;flex-shrink:0;object-fit:cover}
-.simdi li b{color:var(--y);font-weight:600;white-space:nowrap}
-.simdi li span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.simdi li b{color:var(--y);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;flex-shrink:1}
+.simdi li span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0;flex-shrink:2}
 .acilis-foto{position:relative;justify-self:end;width:100%;max-width:400px;aspect-ratio:4/5;border-radius:clamp(22px,2.4vw,32px);overflow:hidden;background:var(--kart);
   box-shadow:0 0 0 1px var(--cizgi),0 30px 80px -30px rgba(0,0,0,.6);
   transform:translateY(calc(var(--p,0) * 56px)) scale(calc(1 - var(--p,0) * .06));transform-origin:50% 100%}
@@ -112,7 +112,7 @@ p,li,h3{overflow-wrap:break-word}
 @media (prefers-reduced-transparency:reduce){.acilis-foto figcaption{background:rgba(11,11,12,.92);-webkit-backdrop-filter:none;backdrop-filter:none}}
 @media (max-width:820px){
   .acilis{align-items:start;padding-top:88px}
-  .acilis .ic{grid-template-columns:1fr}
+  .acilis .ic{grid-template-columns:minmax(0,1fr)}
   .acilis-foto{order:-1;justify-self:start;max-width:none;aspect-ratio:16/11}
   .acilis-foto img{object-position:50% 30%}
 }
@@ -152,7 +152,7 @@ p,li,h3{overflow-wrap:break-word}
 .rozet{display:flex;flex-wrap:wrap;gap:8px;list-style:none;justify-content:flex-end}
 .rozet li{padding:6px 12px;border-radius:999px;font-size:13px;font-weight:600;background:rgba(255,255,255,.14)}
 .rol[data-acik] .rozet li{background:rgba(0,0,0,.07)}
-@media (max-width:760px){.rol{min-height:0}.rol-alt{grid-template-columns:1fr}.rozet{justify-content:flex-start}.rol-orta{grid-template-columns:1fr;align-items:start}}
+@media (max-width:760px){.rol{min-height:0}.rol-alt{grid-template-columns:minmax(0,1fr)}.rozet{justify-content:flex-start}.rol-orta{grid-template-columns:minmax(0,1fr);align-items:start}}
 
 /* ── Eski roller ── */
 .eski{margin-top:clamp(56px,9svh,96px)}
@@ -190,7 +190,7 @@ p,li,h3{overflow-wrap:break-word}
 @media (hover:hover) and (pointer:fine){.is:hover{transform:translateY(-3px);box-shadow:inset 0 0 0 1px var(--cizgi),0 18px 40px -24px rgba(0,0,0,.5)}}
 .is:active,.uyg:active{transform:scale(.985)}
 .is-ust{display:flex;align-items:center;gap:10px;padding-right:44px;font-size:13px;font-weight:600;color:var(--y3);min-width:0}
-.is-ust i{width:10px;height:10px;border-radius:50%;background:var(--k);box-shadow:0 0 0 1px var(--cizgi),0 0 0 4px color-mix(in srgb,var(--k) 18%,transparent);flex-shrink:0}
+.is-ust i{width:10px;height:10px;border-radius:50%;background:var(--k);box-shadow:0 0 0 1px color-mix(in srgb,var(--y) 30%,transparent),0 0 0 4px color-mix(in srgb,var(--k) 18%,transparent);flex-shrink:0}
 .is-ust span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
 .is .buyuk{align-self:center;font:700 clamp(34px,3.6vw,48px)/1 var(--dev);letter-spacing:-.045em;overflow-wrap:anywhere}
 .is h3{font-size:22px;letter-spacing:-.025em}
@@ -212,7 +212,7 @@ p,li,h3{overflow-wrap:break-word}
 blockquote{font:700 clamp(24px,2.3vw,32px)/1.2 var(--dev);letter-spacing:-.03em}
 blockquote cite{display:block;margin-top:12px;font:500 14px/1.4 var(--font);letter-spacing:0;color:var(--y3);font-style:normal}
 .dc-wrap .etiket-k{margin-bottom:12px}
-@media (max-width:900px){.hakkinda .ic{grid-template-columns:1fr}.yan{position:static}}
+@media (max-width:900px){.hakkinda .ic{grid-template-columns:minmax(0,1fr)}.yan{position:static}}
 
 /* ── İletişim ── */
 .son{padding:clamp(96px,16svh,180px) 0 28px}
@@ -509,7 +509,7 @@ const bolumGizle = (id, bos) => { const b = document.getElementById(id); if (b) 
 
 const aktif = ROLLER.filter(r => r.aktif), eski = ROLLER.filter(r => !r.aktif);
 document.getElementById("simdi").innerHTML = aktif.map(r =>
-  `<li>${r.logo ? `<img src="${esc0(r.logo)}" alt="" width="22" height="22">` : ""}<b>${esc0(r.ad)}</b><span>${esc0(r.rol)}</span></li>`).join("");
+  `<li title="${esc0(r.ad)} · ${esc0(r.rol)}">${r.logo ? `<img src="${esc0(r.logo)}" alt="" width="22" height="22">` : ""}<b>${esc0(r.ad)}</b><span>${esc0(r.rol)}</span></li>`).join("");
 document.getElementById("yigin").innerHTML = aktif.map((r, i) => `
 <article class="rol" style="--i:${i};background:${renk(r.zemin)};color:${renk(r.metin || "#ffffff")}"${acik(r.zemin) ? " data-acik" : ""} aria-labelledby="rol-${i}">
   <div class="rol-ust"><span>${i + 1} / ${aktif.length}</span><span class="canli">Aktif</span></div>
