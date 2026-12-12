@@ -595,7 +595,7 @@ blockquote cite{display:block;margin-top:12px;font:500 14px/1.4 var(--font);lett
       <div class="dil" role="group" aria-label="Dil" data-en-aria-label="Language"><button type="button" data-dil="tr" lang="tr" aria-label="Türkçe">TR</button><button type="button" data-dil="en" lang="en" aria-label="English">EN</button></div>
       <button class="tema" id="temaBtn" type="button" aria-label="Temayı değiştir" title="Temayı değiştir" data-en-aria-label="Switch theme" data-en-title="Switch theme"><svg viewBox="0 0 24 24" id="temaIkon" aria-hidden="true"></svg></button>
       <a class="krom-cta" href="mailto:eymen@akts.tr" data-en="Write to me">Yaz bana</a>
-      <button class="menu-btn" id="menuBtn" type="button" aria-label="Menüyü aç" aria-expanded="false" aria-controls="kromMenu"><i></i><i></i></button>
+      <button class="menu-btn" id="menuBtn" type="button" aria-label="Menüyü aç" data-en-aria-label="Open menu" aria-expanded="false" aria-controls="kromMenu"><i></i><i></i></button>
     </div>
   </div>
   <div class="krom-menu" id="kromMenu">
@@ -1215,10 +1215,16 @@ document.getElementById("acKat").innerHTML = KATMAN.map((b, i) => `<li style="--
     ic.inert = !a;
   };
   ic.inert = true;
-  btn.addEventListener("click", () => { sabit = !kutu.classList.contains("acik"); ac(sabit); });
+  // Fareyle üstüne gelince açılır. Açıkken düğme "Kapat" der: tıklayınca kapanır ve fare çıkana kadar yeniden açılmaz.
+  // Kapalıyken tıklamak kartı sabitler; fare çıksa da açık kalır.
+  let bekle = false;
+  btn.addEventListener("click", () => {
+    if (kutu.classList.contains("acik")) { sabit = false; bekle = true; ac(false); }
+    else { sabit = true; ac(true); }
+  });
   if (matchMedia("(hover:hover) and (pointer:fine)").matches) {
-    kutu.addEventListener("pointerenter", () => ac(true));
-    kutu.addEventListener("pointerleave", () => { if (!sabit) ac(false); });
+    kutu.addEventListener("pointerenter", e => { if (e.pointerType === "mouse" && !bekle) ac(true); });
+    kutu.addEventListener("pointerleave", e => { if (e.pointerType !== "mouse") return; bekle = false; if (!sabit) ac(false); });
   }
   addEventListener("keydown", e => { if (e.key === "Escape" && kutu.classList.contains("acik")) { sabit = false; ac(false); } });
 })();
