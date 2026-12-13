@@ -434,8 +434,9 @@ function kameraYerlestir(cam, egim) {
 /* ═══════════ Canlı vitrin: tek sahne, işler sırayla ═══════════
    Kart değişince tuval yeni karta taşınır ve yeni iş doğrudan,
    kapak açık hâlde görünür; eski iş hiç gösterilmez. */
-export async function vitrin(fig, CANLI) {
-  const yer = fig.querySelector(".uc"), canvas = yer?.querySelector("canvas"); if (!canvas || !CANLI.length) return;
+export async function vitrin(fig, CANLI, ayar = {}) {
+  // ayar.yer: bu sahnenin tuvali; ayar.adim: kaçar kart atlayarak ilerlediği
+  const yer = ayar.yer || fig.querySelector(".uc"), adim = ayar.adim || 1, canvas = yer?.querySelector("canvas"); if (!canvas || !CANLI.length) return;
   let r;
   try { r = renderer(canvas); } catch { return; }
   const sahne = new THREE.Scene(); ortam(r, sahne);
@@ -513,10 +514,10 @@ export async function vitrin(fig, CANLI) {
         if (istenen !== i) return;
         uygula(v); kapak.rotation.x = ACIK;
         telOlc = v.telE ? 1 : 0; kodOlc = v.kodM ? 1 : 0;
-        fig.dispatchEvent(new CustomEvent("uc-hazir", { detail: { i } }));
+        fig.dispatchEvent(new CustomEvent("uc-hazir", { detail: { i, yer } }));
       };
       if (hazirSon.has(i)) bitir(hazirSon.get(i)); else h.then(bitir, () => {});
-      hazirla(i + 1); hazirla(i - 1);
+      hazirla(i + adim); hazirla(i - adim);
       return;
     }
     if (acilis) { uygula(await h); gecis = { p: .4, acilis: true, a0: durum.aci, a1: durum.aci }; }
@@ -527,9 +528,9 @@ export async function vitrin(fig, CANLI) {
       gecis = { p: 0, h, a0, a1 };
     }
     // Komşuları önceden hazırla
-    hazirla(i + 1); hazirla(i - 1);
+    hazirla(i + adim); hazirla(i - adim);
   };
-  fig.addEventListener("sec", e => basla(e.detail.i, false, e.detail.hizli));
+  fig.addEventListener("sec", e => { if (!e.detail.yer || e.detail.yer === yer) basla(e.detail.i, false, e.detail.hizli); });
 
   const s = {
     kare(t, dt) {
@@ -593,7 +594,8 @@ export async function vitrin(fig, CANLI) {
     },
   };
   canvas.addEventListener("webglcontextlost", e => { e.preventDefault(); sahneler.delete(s); fig.classList.remove("gl"); });
-  await basla(+fig.dataset.aktif || 0, true);
+  const basIs = ayar.ilk ?? (+fig.dataset.aktif || 0);
+  if (ayar.acilis === false) basla(basIs, false, true); else await basla(basIs, true);
   yer.__uc = s; gozcu.observe(yer);
 }
 

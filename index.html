@@ -918,12 +918,12 @@ const CANLI = [
     yigin: ["Next.js 16", "React 19", "TypeScript", "PostgreSQL", "Tailwind CSS", "GSAP", "three.js"],
     ekran: "assets/shots/paketsoft.webp", tel: "assets/shots/paketsoft-mobil.webp",
     dongu: ["assets/shots/loop/paketsoft-1.webp", "assets/shots/loop/paketsoft-2.webp", "assets/shots/loop/paketsoft-3.webp", "assets/shots/loop/paketsoft-4.webp"], hedef: [[.39, .69], [.45, .42], [.48, .28], [.27, .55]] },
-  { ad: "Avantaj Depo", rol: "PaketSoft ile kurulan mağaza", url: "https://avantajdepo.com", renk: "#ff7a00", logo: "assets/logo/avantajdepo.webp", genis: true,
-    ozet: "Elektrikli el aletleri, banyo, bahçe ve güvenlik ürünleri satan mağaza; PaketSoft’un üzerinde yayında. Dizüstündeki ekran sitenin baştan sona bugünkü hâli.",
+  { ad: "Avantaj Depo", rol: "PaketSoft ile kurulan mağaza ve stok uygulaması", url: "https://avantajdepo.com", renk: "#ff7a00", logo: "assets/logo/avantajdepo.webp", genis: true,
+    ozet: "Elektrikli el aletleri, banyo, bahçe ve güvenlik ürünleri satan mağaza; PaketSoft’un üzerinde yayında. Mağazanın yanında ekibin stok tuttuğu özel bir uygulama da yazdım. Dizüstündeki ekran sitenin baştan sona bugünkü hâli.",
     baslik: "Mağazada",
-    madde: ["Einhell, Bosch, VitrA, Grohe ve Kärcher dahil marka vitrinleri", "Kategori sayfaları, kampanyalar ve havale/EFT’ye %5 indirim", "Mobilde alt menü, barkodla arama ve hızlı iletişim"],
+    madde: ["Einhell, Bosch, VitrA, Grohe ve Kärcher dahil marka vitrinleri", "Kategori sayfaları, kampanyalar ve havale/EFT’ye %5 indirim", "Mobilde alt menü, barkodla arama ve hızlı iletişim", "Ekibe özel stok uygulaması: iOS, Android ve masaüstünde kamerayla barkod okutup sayım, depolar arası sevk ve ürün sorgulama"],
     sayilar: [["6", "kategori"], ["12", "marka"], ["%5", "havale indirimi"]],
-    yigin: ["PaketSoft", "Mobil uyumlu tema"],
+    yigin: ["PaketSoft", "Mobil uyumlu tema", "Expo", "React Native"],
     ekran: "assets/shots/avantaj-uzun.webp", kayar: true, tel: "assets/shots/avantaj-mobil.webp",
     hedef: [[.5, .35], [.3, .55], [.68, .5], [.45, .62], [.55, .4]] },
   { ad: "BlankReel", rol: "Developer", url: "https://blankreel.com", renk: "#f5c518", logo: "assets/logo/blankreel.svg",
@@ -1017,10 +1017,10 @@ const CANLI_EN = {
     ozet: "The e-commerce platform businesses use to open their own online store. You start on a free subdomain and connect your own domain when you want.",
     madde: ["Storefront, store dashboard and developer API", "30 ready-made industry themes and a design editor", "66+ integrations including payments, shipping, accounting and SMS"],
     sayilar: [["30", "ready themes"], ["66+", "integrations"], ["0%", "sales commission"]] },
-  "Avantaj Depo": { rol: "A store built with PaketSoft", baslik: "In the store",
-    ozet: "A store selling power tools, bathroom, garden and security products, live on PaketSoft. The laptop screen shows today’s site from top to bottom.",
-    madde: ["Brand showcases including Einhell, Bosch, VitrA, Grohe and Kärcher", "Category pages, campaigns and 5% off bank transfers", "Bottom menu on mobile, barcode search and quick contact"],
-    sayilar: [["6", "categories"], ["12", "brands"], ["5%", "transfer discount"]], yigin: ["PaketSoft", "Mobile-friendly theme"] },
+  "Avantaj Depo": { rol: "A store built with PaketSoft, plus a stock app", baslik: "In the store",
+    ozet: "A store selling power tools, bathroom, garden and security products, live on PaketSoft. Alongside the store I also wrote a custom app the team keeps stock with. The laptop screen shows today’s site from top to bottom.",
+    madde: ["Brand showcases including Einhell, Bosch, VitrA, Grohe and Kärcher", "Category pages, campaigns and 5% off bank transfers", "Bottom menu on mobile, barcode search and quick contact", "A custom stock app for the team: camera barcode counts, transfers between warehouses and product lookup on iOS, Android and desktop"],
+    sayilar: [["6", "categories"], ["12", "brands"], ["5%", "transfer discount"]], yigin: ["PaketSoft", "Mobile-friendly theme", "Expo", "React Native"] },
   BlankReel: { rol: "Developer", baslik: "In the product",
     ozet: "An API that makes short video with code. You send the scenes as JSON; you get back a vertical video ready for TikTok, Shorts and Reels.",
     madde: ["A REST API that renders in one request, plus ready templates", "Automation with n8n, Make and Zapier", "An MCP connection for agents"],
@@ -1165,26 +1165,41 @@ desteEl.innerHTML = CANLI.map((c, i) => `
 </article>`).join("");
 bolumGizle("canli", !CANLI.length);
 const dkler = [...desteEl.querySelectorAll(".dk")];
-const ucEl = document.createElement("div");
-ucEl.className = "uc gor";
-ucEl.innerHTML = `<canvas role="img" aria-label="${T("Kartın işi, dönen 3D dizüstü ve telefonda; sürükleyerek çevrilebilir", "The card’s project on a rotating 3D laptop and phone; drag to turn")}"></canvas>`;
-if (dkler.length) { dkler[0].querySelector(".dk-yuva").appendChild(ucEl); dkler[0].classList.add("uc-burada"); }
+// İki 3D tuval sırayla kartlara dağılır: biri etkin kartta, öteki gelen (ya da
+// altta kalan) kartta. Böylece kaydırırken üste binen kart da baştan 3D gelir.
+const ucler = dkler.slice(0, 2).map(() => {
+  const u = document.createElement("div");
+  u.className = "uc gor";
+  u.innerHTML = `<canvas role="img" aria-label="${T("Kartın işi, dönen 3D dizüstü ve telefonda; sürükleyerek çevrilebilir", "The card’s project on a rotating 3D laptop and phone; drag to turn")}"></canvas>`;
+  return u;
+});
+const ucKart = ucler.map((u, k) => { dkler[k].querySelector(".dk-yuva").appendChild(u); return k; });
+if (dkler.length) dkler[0].classList.add("uc-burada");
+// k numaralı tuvali i numaralı karta taşır; yeni iş hazır olana kadar kartın kendi görseli kalır
+const ucTasi = (k, i) => {
+  if (!ucler[k] || !dkler[i] || ucKart[k] === i || i % 2 !== k % 2) return;
+  dkler[ucKart[k]].classList.remove("uc-burada");
+  ucKart[k] = i;
+  ucler[k].classList.remove("gor");
+  dkler[i].querySelector(".dk-yuva").appendChild(ucler[k]);
+  desteEl.dispatchEvent(new CustomEvent("sec", { detail: { i, hizli: true, yer: ucler[k] } }));
+};
 let dkAktif = 0;
-// Etkin kart değişince tek 3D tuval o kartın sahnesine taşınır. Yeni iş hazır
-// olana kadar kartın kendi görseli kalır; eski iş hiç görünmez.
 const dkSec = i => {
-  if (i === dkAktif || !dkler[i]) return;
+  if (!dkler[i]) return;
   dkAktif = i;
-  dkler.forEach(d => d.classList.remove("uc-burada"));
-  ucEl.classList.remove("gor");
-  dkler[i].querySelector(".dk-yuva").appendChild(ucEl);
   desteEl.dataset.aktif = i;
-  desteEl.dispatchEvent(new CustomEvent("sec", { detail: { i, hizli: true } }));
+  const r = dkler[i].getBoundingClientRect(), ust = parseFloat(dkler[i].style.getPropertyValue("--ust")) || 12;
+  // Etkin kart yerine oturmadıysa üstteki önceki kart görünür; oturduysa sıradaki gelir
+  const oteki = r.top > ust + 2 ? i - 1 : i + 1;
+  ucTasi(i % 2, i);
+  if (oteki >= 0 && oteki < dkler.length) ucTasi(oteki % 2, oteki);
 };
 desteEl.addEventListener("uc-hazir", e => {
-  const i = e.detail.i; if (i !== dkAktif || !dkler[i]) return;
+  const { i, yer } = e.detail, k = ucler.indexOf(yer);
+  if (k < 0 || ucKart[k] !== i || !dkler[i]) return;
   dkler[i].classList.add("uc-burada");
-  requestAnimationFrame(() => requestAnimationFrame(() => ucEl.classList.add("gor")));
+  requestAnimationFrame(() => requestAnimationFrame(() => yer.classList.add("gor")));
 });
 // Ekrandan uzun kart önce sonuna kadar kayar, sonra yapışır
 const dkUst = () => dkler.forEach(d => d.style.setProperty("--ust", Math.min(12, innerHeight - d.offsetHeight - 12) + "px"));
@@ -1507,7 +1522,12 @@ document.querySelectorAll(".rv").forEach(el => (reduce.matches || !rvIO) ? el.cl
   const io = new IntersectionObserver(es => es.forEach(e => {
     if (!e.isIntersecting) return;
     io.unobserve(e.target);
-    al().then(m => m[e.target.dataset.uc]?.(e.target, typeof CANLI !== "undefined" ? CANLI : [])).catch(() => {});
+    al().then(m => {
+      const f = m[e.target.dataset.uc]; if (!f) return;
+      // Deste iki ayrı sahneyle çalışır: biri tek sıralı, öteki çift sıralı kartlarda
+      if (e.target === desteEl) ucler.forEach((yer, k) => f(e.target, CANLI, { yer, ilk: ucKart[k], adim: 2, acilis: k === 0 && ucKart[0] === 0 }).catch(() => {}));
+      else f(e.target, typeof CANLI !== "undefined" ? CANLI : []);
+    }).catch(() => {});
   }), { rootMargin: "900px 0px" });
   document.querySelectorAll("[data-uc]").forEach(el => io.observe(el));
 })();
