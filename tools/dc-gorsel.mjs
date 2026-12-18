@@ -16,7 +16,7 @@ import { execFileSync } from 'node:child_process';
 const indir = (u) => execFileSync('curl', ['-fsSL', '-m', '20', u], { maxBuffer: 32 << 20 });
 
 const KOK = new URL('..', import.meta.url).pathname;
-const HEDEF = join(KOK, 'assets/dc');
+const HEDEF = join(KOK, 'public/assets/dc');
 const kaynak = process.argv[2];
 
 const veri = kaynak
