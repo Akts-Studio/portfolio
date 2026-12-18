@@ -11,3 +11,4 @@ node_modules/
 # düzenleme öncesi elle alınan yedekler
 index.onceki-*.html
 *.yedek-*
+dist/

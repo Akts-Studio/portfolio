@@ -22,7 +22,8 @@ const TAU = Math.PI * 2;
 const sinirla = (v, a, b) => v < a ? a : v > b ? b : v;
 const yumusak = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
 const cik = t => 1 - Math.pow(1 - t, 3);
-const acik = () => document.documentElement.dataset.theme === "light";
+// Tema: akts ui gibi koyu tema <html class="dark"> ile gelir
+const acik = () => !document.documentElement.classList.contains("dark");
 const yukle = src => new Promise((ok, red) => { const i = new Image(); i.decoding = "async"; i.onload = () => ok(i); i.onerror = red; i.src = src; });
 const FONT = '-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif';
 const MONO = 'ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,monospace';
@@ -42,7 +43,7 @@ const gozcu = new IntersectionObserver(es => es.forEach(e => {
   e.isIntersecting ? sahneler.add(s) : sahneler.delete(s); calis();
 }), { rootMargin: "80px 0px" });
 const temaDinle = new Set();
-new MutationObserver(() => temaDinle.forEach(f => f())).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+new MutationObserver(() => temaDinle.forEach(f => f())).observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
 
 /* ── Geometri yardımcıları ── */
 function yd(w, h, r) {
