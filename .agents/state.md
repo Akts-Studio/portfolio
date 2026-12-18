@@ -63,3 +63,6 @@ Reveal: eşik .05 + rootMargin 15% alt, süreler .4-.55 sn, stagger 35 ms, tek s
 
 ## 2026-10-22 reveal v3 (claude, CANLI)
 rootMargin 0 0 40% 0, threshold 0, süre .3 sn (yalnız opacity+transform), kalıcı will-change yok. Hızlı kaydırmada görünüm alanının üstünde kalan öğeler anında (.instant) gösteriliyor. Boş kart örneği 0/276.
+
+## 2026-12-18 akts ui yeniden yazım (claude, dal akts-ui, CANLI DEĞİL)
+React 19 + TS + Vite 8 + Tailwind 4 + akts ui. Çok sayfalı derleme (index, gizlilik, 404), statikler public/ altında, 3D vitrin src/uc/ içinde ada. Dil `eymen-dil`, tema `eymen-tema` (eski `eymen-theme` de okunur), `.dark` sınıfı. Yayın akışı artık `npm ci && npm run build` sonrası yalnız dist/'i yüklüyor.

@@ -14,24 +14,29 @@ makine öğrenmesi üzerine çalışıyorum; kod yazmaya Minecraft'ta başladım
 - **TrPrac** — eski owner
 - **wrus.net** — eski developer
 
-Site tek sayfalık statik bir çalışma: koyu/açık tema, yayındaki işlerin
-gerçek ekranlarıyla cihaz görünümleri, beceriler ve projeler.
+Site React 19, TypeScript, Vite 8, Tailwind 4 ve [akts ui](https://github.com/Akts-Studio/ui)
+ile yazıldı: Türkçe ve İngilizce, açık ve koyu tema (sistemi izler, seçimi hatırlar),
+yayındaki işlerin three.js ile 3D cihaz vitrini (WebGL yoksa düz görünüm), beceriler,
+projeler ve canlı Discord kartı.
 
 ## Kaynak kod
 
-Tek `index.html` — CSS ve JS gömülü, build adımı yok. Görseller
-`assets/` altında.
-
 ```bash
-python3 -m http.server 4173     # sonra http://localhost:4173
+npm ci
+npm run dev       # http://localhost:5173
+npm run build     # tür denetimi + dist/
+npm run preview   # dist/'i yerelde aç
 ```
 
-**Yayın:** sunucuda `/var/www/portfolio/`, nginx doğrudan diskten
-servis ediyor.
+- `index.html`, `gizlilik.html`, `404.html`: Vite girişleri (çok sayfalı derleme, adresler aynı)
+- `src/components/`: bölümler (Açılış, Kısaca, Roller, Canlı, İşler, Beceriler, Nasıl, Hakkında, İletişim)
+- `src/data.ts`: bütün içerik, Türkçe ve İngilizce
+- `src/uc/`: 3D vitrin (three.js), React içinde ada olarak yüklenir
+- `src/registry/akts/`: akts ui bileşenleri; elle düzenlenmez, `node scripts/akts-ui.mjs <ui-deposu>` ile yenilenir
+- `public/`: olduğu gibi kopyalanan dosyalar (`/assets/…`, `/og/…`, `robots.txt`, `sitemap.xml`)
 
-```bash
-scp index.html akts:/var/www/portfolio/index.html
-```
+**Yayın:** `main`'e her push'ta GitHub Actions derler ve yalnız `dist/` klasörünü
+sunucuya yükler (`.github/workflows/deploy.yml`).
 
 ## İletişim
 
