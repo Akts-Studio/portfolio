@@ -1,6 +1,6 @@
 {
   "repo": "Akts-Studio/ui",
-  "commit": "cbeec1a82a4afbee7d02a827d23c13d7abd0af45",
+  "commit": "46333e3377c9c32fcbce4c43727b12336577caed",
   "components": [
     "button",
     "badge",
@@ -14,21 +14,34 @@
     "copy-button",
     "scroll-reveal",
     "kbd",
-    "accordion"
+    "accordion",
+    "liquid-glass",
+    "aurora-background",
+    "text-animate",
+    "ticker",
+    "command",
+    "scroll-progress"
   ],
   "copied": [
     "accordion",
+    "aurora-background",
     "avatar",
     "badge",
     "button",
     "card",
+    "command",
     "copy-button",
+    "dialog",
     "kbd",
     "lib",
+    "liquid-glass",
     "marquee",
     "navbar",
+    "scroll-progress",
     "scroll-reveal",
     "segmented",
+    "text-animate",
+    "ticker",
     "timeline",
     "tokens",
     "tooltip"

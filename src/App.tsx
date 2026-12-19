@@ -4,6 +4,7 @@ import { DilBag, dilKaydet, ilkDil } from "@/lib/site";
 import { Header } from "@/components/Header";
 import { Hero } from "@/components/Hero";
 import { Kisaca } from "@/components/Kisaca";
+import { Rakamlar } from "@/components/Rakamlar";
 import { Roller } from "@/components/Roller";
 import { Canli } from "@/components/Canli";
 import { Isler } from "@/components/Isler";
@@ -31,6 +32,7 @@ export function App() {
       <Header dil={dil} setDil={setDil} />
       <main id="ana" tabIndex={-1}>
         <Hero icerik={icerik} />
+        <Rakamlar icerik={icerik} />
         <Kisaca />
         <Roller icerik={icerik} />
         <Canli icerik={icerik} />

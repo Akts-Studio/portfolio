@@ -27,6 +27,7 @@ export function Iletisim({ icerik }: { icerik: Icerik }) {
           ))}
         </ul>
       </div>
+      <p className="imza" aria-hidden><span>Nemy</span></p>
     </section>
   );
 }

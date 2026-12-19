@@ -1,61 +1,85 @@
 import * as React from "react";
+import { AuroraBackground } from "@/registry/akts/aurora-background/aurora-background";
+import { LiquidGlass } from "@/registry/akts/liquid-glass/liquid-glass";
+import { TextAnimate } from "@/registry/akts/text-animate/text-animate";
 import { CopyButton } from "@/registry/akts/copy-button/copy-button";
 import type { Icerik } from "@/data";
-import { host, iki, useDil, useSaat, useT, varlik } from "@/lib/site";
-import { Arti } from "./ikon";
+import { host, useDil, useSaat, useT, varlik } from "@/lib/site";
 
-/** Fotoğraf kartı: üzerine gelince (dokunmatikte düğmeyle) açılır; içinden ekrandan sunucuya işin katmanları çıkar. */
-function FotoKart({ icerik }: { icerik: Icerik }) {
+/**
+ * Sayfanın tek "anı": dev ad, arkasında sakin bir aurora, önünde gerçek kırılmalı bir cam kart.
+ * Kart ince imleçte sürüklenir; altından geçen harfler camın kenarında bükülür. Çift tıklayınca yerine döner.
+ * Dokunmatikte sabit durur ki sayfa kaydırması bozulmasın.
+ */
+function CamKimlik({ icerik }: { icerik: Icerik }) {
   const t = useT();
   const dil = useDil();
   const saat = useSaat(dil);
-  const [acik, setAcik] = React.useState(false);
-  const sabit = React.useRef(false), bekle = React.useRef(false);
-  const icRef = React.useRef<HTMLDivElement>(null);
-  const katman = ["web", "mobil", "ml", "sunucu"].map((ik) => icerik.beceri.find((b) => b.ikon === ik)).filter((b) => !!b);
-  const ince = React.useMemo(() => matchMedia("(hover:hover) and (pointer:fine)").matches, []);
-  React.useEffect(() => { if (icRef.current) icRef.current.inert = !acik; }, [acik]);
-  React.useEffect(() => {
-    if (!acik) return;
-    const k = (e: KeyboardEvent) => { if (e.key === "Escape") { sabit.current = false; setAcik(false); } };
-    addEventListener("keydown", k);
-    return () => removeEventListener("keydown", k);
-  }, [acik]);
+  const ref = React.useRef<HTMLDivElement>(null);
+  const [ince, setInce] = React.useState(false);
+  const [suruk, setSuruk] = React.useState(false);
+  const [oynadi, setOynadi] = React.useState(false);
+  const konum = React.useRef({ x: 0, y: 0 });
+  const bas = React.useRef<{ x: number; y: number; ox: number; oy: number } | null>(null);
+  React.useEffect(() => { setInce(matchMedia("(hover: hover) and (pointer: fine)").matches); }, []);
+
+  const uygula = (x: number, y: number) => {
+    konum.current = { x, y };
+    ref.current?.style.setProperty("--kx", `${x}px`);
+    ref.current?.style.setProperty("--ky", `${y}px`);
+  };
+  const aktif = icerik.roller.find((r) => r.aktif);
+
   return (
     <div
-      className="foto-kart"
-      data-acik={acik || undefined}
-      onPointerEnter={(e) => { if (ince && e.pointerType === "mouse" && !bekle.current) setAcik(true); }}
-      onPointerLeave={(e) => { if (e.pointerType !== "mouse") return; bekle.current = false; if (!sabit.current) setAcik(false); }}
+      ref={ref}
+      className="kimlik-yer"
+      data-suruk={suruk || undefined}
+      data-ince={ince || undefined}
+      onPointerDown={(e) => {
+        if (!ince || e.button !== 0 || (e.target as HTMLElement).closest("a,button")) return;
+        e.currentTarget.setPointerCapture(e.pointerId);
+        bas.current = { x: e.clientX, y: e.clientY, ox: konum.current.x, oy: konum.current.y };
+        setSuruk(true);
+      }}
+      onPointerMove={(e) => {
+        const b = bas.current;
+        if (!b) return;
+        const sahne = ref.current?.closest(".sahne")?.getBoundingClientRect();
+        const kart = ref.current?.getBoundingClientRect();
+        let x = b.ox + e.clientX - b.x, y = b.oy + e.clientY - b.y;
+        if (sahne && kart) {
+          // Kart sahnenin içinde kalsın
+          const sol = kart.left + (x - konum.current.x), ust = kart.top + (y - konum.current.y);
+          if (sol < sahne.left + 8) x += sahne.left + 8 - sol;
+          if (sol + kart.width > sahne.right - 8) x -= sol + kart.width - (sahne.right - 8);
+          if (ust < sahne.top + 80) y += sahne.top + 80 - ust;
+          if (ust + kart.height > sahne.bottom - 8) y -= ust + kart.height - (sahne.bottom - 8);
+        }
+        uygula(x, y);
+        if (!oynadi && Math.hypot(x - b.ox, y - b.oy) > 6) setOynadi(true);
+      }}
+      onPointerUp={() => { bas.current = null; setSuruk(false); }}
+      onPointerCancel={() => { bas.current = null; setSuruk(false); }}
+      onDoubleClick={() => { uygula(0, 0); setOynadi(false); }}
     >
-      <figure className="foto">
-        <img src={varlik("assets/profile.jpg")} alt="Eymen Aktaş" width={512} height={512} fetchPriority="high" decoding="async" />
-        <figcaption><span>{t("İstanbul", "Istanbul")}</span><time>{saat}</time></figcaption>
-      </figure>
-      <div className="foto-ic" ref={icRef} id="foto-ic">
-        <div className="foto-bas">
-          <span className="etiket">{t("Ne yapıyorum", "What I do")}</span>
-          <p>{t("Sunucudan ekrana kadar hepsini kendim kuruyorum.", "From the server to the screen, I build it myself.")}</p>
+      <LiquidGlass className="kimlik" bezel={24} refraction={30} ior={1.6} dispersion={0.5} frost={2.5} specular={0.85}>
+        <div className="kimlik-ic">
+          <div className="kimlik-ust">
+            <img src={varlik("assets/profile.webp?v=3")} alt="" width={52} height={52} decoding="async" />
+            <div className="min-w-0">
+              <b>Eymen Aktaş</b>
+              <span>aka Nemy</span>
+            </div>
+            <span className="kimlik-saat"><i aria-hidden />{saat}</span>
+          </div>
+          <dl className="kimlik-satir">
+            <div><dt>{t("Şu an", "Now")}</dt><dd>{aktif ? `${aktif.ad} · ${aktif.rol}` : "Akts Studio"}</dd></div>
+            <div><dt>{t("Yer", "Based")}</dt><dd>{t("İstanbul, Türkiye", "Istanbul, Türkiye")}</dd></div>
+          </dl>
+          {ince && <span className="kimlik-ipucu" aria-hidden>{oynadi ? t("Çift tıkla, yerine dönsün", "Double-click to put it back") : t("Sürükle: cam, altındaki harfleri büker", "Drag me: the glass bends the letters below")}</span>}
         </div>
-        <ol className="foto-kat">
-          {katman.map((b, i) => (
-            <li key={b.ikon} style={{ "--i": i, "--brand": b.renk } as React.CSSProperties}>
-              <div className="ust"><span className="no">{iki(i + 1)}</span><b>{b.ad}</b><span className="yer">{b.nerede.split(/[,;]/)[0]}</span></div>
-              <small>{b.oge.slice(0, 4).join(" · ")}</small>
-            </li>
-          ))}
-        </ol>
-      </div>
-      <button
-        type="button"
-        className="foto-btn"
-        aria-expanded={acik}
-        aria-controls="foto-ic"
-        onClick={() => { if (acik) { sabit.current = false; bekle.current = true; setAcik(false); } else { sabit.current = true; setAcik(true); } }}
-      >
-        <Arti className="size-4" />
-        <span>{acik ? t("Kapat", "Close") : t("Ne yapıyorum", "What I do")}</span>
-      </button>
+      </LiquidGlass>
     </div>
   );
 }
@@ -66,15 +90,23 @@ export function Hero({ icerik }: { icerik: Icerik }) {
   const saat = useSaat(dil);
   const aktif = icerik.roller.filter((r) => r.aktif);
   return (
-    <section className="acilis" id="acilis" aria-labelledby="ad">
-      <div className="kap acilis-izgara">
-        <div className="acilis-yazi">
-          <p className="aka">aka Nemy</p>
-          <h1 id="ad"><span>Eymen</span> <span>Aktaş</span></h1>
-          <p className="giris">
-            {t("PaketSoft’un kurucusu, BlankReel’de developer. Web, Android ve makine öğrenmesi; Akts Studio’nun arkasındaki kişi.",
-              "Founder of PaketSoft, developer at BlankReel. Web, Android and machine learning; the person behind Akts Studio.")}
-          </p>
+    <section className="sahne" id="acilis" aria-labelledby="ad">
+      <AuroraBackground className="sahne-arka" motion="drift" intensity="subtle" aria-hidden />
+      <div className="kap sahne-ic">
+        <p className="aka"><span>aka Nemy</span><span aria-hidden>/</span><span>{t("İstanbul", "Istanbul")}</span></p>
+        <h1 id="ad" className="dev-ad"><span>Eymen</span> <span>Aktaş</span></h1>
+        <CamKimlik icerik={icerik} />
+        <div className="sahne-alt">
+          <TextAnimate
+            key={dil}
+            as="p"
+            className="giris"
+            effect="blur"
+            by="word"
+            stagger={26}
+            text={t("PaketSoft’u kurdum, BlankReel’de kod yazıyorum. Web, Android ve makine öğrenmesi; sunucudan ekrana kadar hepsini kendim kuruyorum.",
+              "I founded PaketSoft and write code at BlankReel. Web, Android and machine learning; from the server to the screen, I build it myself.")}
+          />
           <ul className="simdi" aria-label={t("Şu anki roller", "Current roles")}>
             {aktif.map((r) => (
               <li key={r.ad}>
@@ -86,7 +118,6 @@ export function Hero({ icerik }: { icerik: Icerik }) {
             ))}
           </ul>
         </div>
-        <FotoKart icerik={icerik} />
       </div>
       <div className="kap">
         <dl className="kunye">
