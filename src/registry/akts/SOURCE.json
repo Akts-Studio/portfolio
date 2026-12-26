@@ -12,14 +12,18 @@
     "navbar",
     "roll-text",
     "timeline",
-    "contour-field"
+    "contour-field",
+    "dither-field",
+    "magnetic"
   ],
   "copied": [
     "button",
     "contour-field",
     "copy-button",
+    "dither-field",
     "focus-grid",
     "lib",
+    "magnetic",
     "navbar",
     "roll-text",
     "scroll-reveal",

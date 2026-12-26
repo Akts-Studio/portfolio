@@ -7,6 +7,8 @@ import { Button } from "@/registry/akts/button/button";
 import { useEgim } from "@/lib/hareket";
 import { ContourField } from "@/registry/akts/contour-field/contour-field";
 import { CopyButton } from "@/registry/akts/copy-button/copy-button";
+import { DitherField } from "@/registry/akts/dither-field/dither-field";
+import { Magnetic } from "@/registry/akts/magnetic/magnetic";
 import { FocusGrid } from "@/registry/akts/focus-grid/focus-grid";
 import { RollText } from "@/registry/akts/roll-text/roll-text";
 import { ScrollReveal } from "@/registry/akts/scroll-reveal/scroll-reveal";
@@ -16,11 +18,13 @@ const BASLIK = {
   en: ["Eymen Aktaş · Web, Android and machine learning", "Eymen Aktaş (aka Nemy). Founder of PaketSoft, developer at BlankReel. Live work in e-commerce, apps, games and machine learning."],
 };
 
+const TURUNCU = ["#f1711f"];
+
 function Acilis() {
   const t = useT();
   return (
     <section className="acilis kap" aria-labelledby="ad">
-      <ContourField className="cizgiler" terrain="ridge" density="fine" />
+      <DitherField className="zemin-ef" colors={TURUNCU} fade={false} />
       <div className="kim">
         <img src={varlik("assets/profile.jpg")} width={512} height={512} alt={t("Eymen’in logosu: turuncu zeminde Snoopy", "Eymen’s logo: Snoopy on orange")} fetchPriority="high" />
         <h1 id="ad">Eymen Aktaş</h1>
@@ -32,10 +36,10 @@ function Acilis() {
           <Anma id="blankreel" ad="BlankReel" href="https://blankreel.com" />{t("’de developer’ım.", ".")}
         </span>
       </p>
-      <p className="acilis-dugme">
-        <Button asChild size="lg"><a href="mailto:eymen@akts.tr">{t("Birlikte çalışalım", "Work with me")}</a></Button>
+      <div className="acilis-dugme">
+        <Magnetic strength="soft"><Button asChild size="lg"><a href="mailto:eymen@akts.tr">{t("Birlikte çalışalım", "Work with me")}</a></Button></Magnetic>
         <Button asChild size="lg" tone="outline"><a href="https://github.com/eymenaktas">GitHub</a></Button>
-      </p>
+      </div>
     </section>
   );
 }
@@ -168,16 +172,36 @@ function Hakkinda() {
   );
 }
 
+/** Sayfa perde gibi yukarı kalkar, iletişim altından çıkar (akts UI curtain-footer deseni, sayfanın kendi kaydırmasıyla). */
+function Perde({ children }: { children: React.ReactNode }) {
+  const isaret = React.useRef<HTMLDivElement>(null);
+  const [yakin, setYakin] = React.useState(false);
+  React.useEffect(() => {
+    const g = new IntersectionObserver(([e]) => setYakin(e.isIntersecting), { rootMargin: "200px 0px" });
+    g.observe(isaret.current!);
+    return () => g.disconnect();
+  }, []);
+  return (
+    <>
+      <div id="iletisim" ref={isaret} />
+      {/* Klavyeyle gelinen bağlantı sayfanın altında kalmasın. */}
+      <div className="perde" onFocus={(e) => { if (e.target.matches(":focus-visible")) scrollTo({ top: document.documentElement.scrollHeight, behavior: "instant" }); }}>
+        {yakin && <ContourField className="cizgiler" terrain="tide" density="fine" />}
+        {children}
+      </div>
+    </>
+  );
+}
+
 function Iletisim() {
   const t = useT();
   return (
-    <section className="iletisim" id="iletisim" aria-labelledby="il-b">
-      <ContourField className="cizgiler" terrain="tide" density="fine" />
+    <section className="iletisim" aria-labelledby="il-b">
       <div className="kap">
         <Baslik id="il-b">{t("Yaptırmak istediğin bir şey varsa yaz.", "If there’s something you want built, write to me.")}</Baslik>
         <RollText className="posta" href="mailto:eymen@akts.tr" text="eymen@akts.tr" />
         <div className="iletisim-alt">
-          <CopyButton value="eymen@akts.tr" variant="label" size="lg" tone="solid" effect="morph" label={t("Adresi kopyala", "Copy address")} copiedLabel={t("Kopyalandı", "Copied")} />
+          <Magnetic strength="soft"><CopyButton value="eymen@akts.tr" variant="label" size="lg" tone="solid" effect="morph" label={t("Adresi kopyala", "Copy address")} copiedLabel={t("Kopyalandı", "Copied")} /></Magnetic>
           <a href="https://github.com/eymenaktas">GitHub</a>
           <a href="https://discord.com/users/1507392064206278919">Discord</a>
           <a href="https://akts.tr">akts.tr</a>
@@ -199,10 +223,12 @@ export function App() {
   return (
     <DilBag.Provider value={dil}>
       <Ust setDil={setDil} />
-      <main id="ana" tabIndex={-1}>
-        <Acilis /><Isler /><Uygulamalar /><Projeler /><Deneyim /><Hakkinda /><Iletisim />
-      </main>
-      <Alt />
+      <div className="sayfa">
+        <main id="ana" tabIndex={-1}>
+          <Acilis /><Isler /><Uygulamalar /><Projeler /><Deneyim /><Hakkinda />
+        </main>
+        <Perde><Iletisim /><Alt /></Perde>
+      </div>
     </DilBag.Provider>
   );
 }

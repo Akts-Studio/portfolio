@@ -288,6 +288,13 @@ code,kbd,pre,samp{font-family: var(--akts-font-mono);}
 .akts-sreveal[data-effect="highlight"] .akts-sreveal-w{opacity: calc(0.4 + 0.6 * var(--v)); border-radius: 4px; padding: 0 2px; margin: 0 -2px; background: linear-gradient(color-mix(in oklab, var(--akts-fg) 13%, transparent), color-mix(in oklab, var(--akts-fg) 13%, transparent)) no-repeat 0 60% / calc(var(--v) * 100%) 72%; box-decoration-break: clone; -webkit-box-decoration-break: clone;}
 @media (prefers-reduced-motion: reduce){.akts-sreveal-w{opacity: 1 !important; filter: none !important; background-size: 100% 72% !important;}
 }
+.akts-magnet,.akts-magnet-in{translate: var(--mx, 0px) var(--my, 0px); transition: translate calc(620ms * var(--akts-motion, 1)) var(--akts-ease-spring);}
+.akts-magnet-in{translate: 0 0;}
+.akts-magnet[data-inner] .akts-magnet-in{translate: calc(var(--mx, 0px) * 0.4) calc(var(--my, 0px) * 0.4);}
+.akts-magnet[data-on],.akts-magnet[data-on] .akts-magnet-in{transition-duration: calc(180ms * var(--akts-motion, 1)); transition-timing-function: var(--akts-ease-out);}
+@media (prefers-reduced-motion: reduce){.akts-magnet,.akts-magnet-in{animation: none !important; transition: none !important;}
+.akts-magnet,.akts-magnet-in{translate: none !important;}
+}
 tr[data-motion="rise"]{animation: akts-dt-rise calc(360ms * var(--akts-motion, 1)) var(--akts-ease-out) both; animation-delay: calc(min(var(--i, 0), 12) * calc(28ms * var(--akts-motion, 1)));}
 tr[data-motion="fade"]{animation: akts-dt-fade calc(300ms * var(--akts-motion, 1)) var(--akts-ease-out) both; animation-delay: calc(min(var(--i, 0), 12) * calc(22ms * var(--akts-motion, 1)));}
 @keyframes akts-dt-rise{ from { opacity: 0; transform: translateY(6px); } }
@@ -467,6 +474,7 @@ tr[data-motion="fade"]{animation: akts-dt-fade calc(300ms * var(--akts-motion, 1
 @keyframes akts-skipl-hit{ 0% { outline-color: var(--akts-ring); outline-offset: 10px; } 20% { outline-offset: 4px; } 70% { outline-color: var(--akts-ring); } 100% { outline-color: transparent; } }
 @media (prefers-reduced-motion: reduce){[data-akts-skip-hit]{animation: none !important;}
 }
+.akts-dith-cv{image-rendering: pixelated;}
 .akts-rolt{display: inline-block; color: inherit; font-weight: 600; line-height: 1.2; text-decoration: none; border-radius: 6px;}
 a.akts-rolt{cursor: pointer;}
 .akts-rolt:focus-visible{outline: 2px solid var(--akts-ring); outline-offset: 3px;}

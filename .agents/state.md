@@ -6,6 +6,7 @@ Güncelleme: 2026-12-26 | Son araç: claude
 
 - Sahneli sürüm beğenilmedi. Şimdi: Geist, nötr zemin, işlerde sessiz site kaydı (`public/assets/kayit`, 60 kare), markaların kendi logoları (`assets/marka`), akts UI `contour-field` arka planı, imleçle eğilen ekranlar, ad üstüne gelince izleyen önizleme (`src/lib/hareket.ts`), kendi bölümü olan Deneyim.
 - Tuzak: 24 karelik video oynarken tarayıcı sayfayı 30 kareye düşürüyor; kayıtlar 60 kare olmalı. `contour-field` rengi canvas'ta, `.cizgiler canvas { color: inherit }` şart.
+- Hero arka planı akts UI `dither-field` (turuncu), roller turuncu, düğmeler `magnetic`; iletişim perde gibi sayfanın altından çıkar (`.perde`, yapışık; `#iletisim` işareti `main`den hemen sonra).
 - Sıradaki: Eymen'in görüşü. Safari ve gerçek telefonda denenmedi.
 
 ## 2026-12-26 akşam (ESKİ, beğenilmedi): akts UI ve kaydırma sahneleri (DAL `yeni-tasarim`, CANLI DEĞİL)
