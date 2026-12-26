@@ -33,8 +33,8 @@ function Metin() {
       <h2>{t("Tarayıcında kalanlar", "What stays in your browser")}</h2>
       <p>
         {t(
-          "Seçtiğin dil, bir sonraki ziyarette hatırlanması için tarayıcının yerel deposunda (localStorage) eymen-dil adıyla tutulur. Bu kayıt cihazından çıkmaz, sunucuya gönderilmez; tarayıcının site verilerini silerek kaldırabilirsin.",
-          "The language you pick is kept in your browser’s local storage (localStorage) as eymen-dil, so it is remembered next time. It never leaves your device and is not sent to any server; clearing the site data in your browser removes it.",
+          "Seçtiğin dil bir sonraki ziyarette hatırlanması için tarayıcının yerel deposunda (localStorage) eymen-dil, koyu ya da açık tema seçimin eymen-tema adıyla tutulur. Bu kayıtlar cihazından çıkmaz, sunucuya gönderilmez; tarayıcının site verilerini silerek kaldırabilirsin.",
+          "The language you pick is kept in your browser’s local storage (localStorage) as eymen-dil, and your dark or light theme as eymen-tema, so they are remembered next time. They never leave your device and are not sent to any server; clearing the site data in your browser removes them.",
         )}
       </p>
 

@@ -13,24 +13,27 @@
 <meta property="og:site_name" content="akts.tr" />
 <meta property="og:locale" content="tr_TR" />
 <meta property="og:locale:alternate" content="en_GB" />
-<meta property="og:image" content="https://eymen.akts.tr/og/eymen-akts-studyo.jpg" />
+<meta property="og:image" content="https://eymen.akts.tr/og/eymen-akts-portfolyo.jpg" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
-<meta property="og:image:alt" content="Üç boyutlu turuncu harflerle Eymen Aktaş yazısı, üstünde işleri" />
+<meta property="og:image:alt" content="Eymen Aktaş, yanında turuncu zeminde Snoopy logosu" />
 <meta property="og:image:type" content="image/jpeg" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="Eymen Aktaş · aka Nemy" />
-<meta name="twitter:image" content="https://eymen.akts.tr/og/eymen-akts-studyo.jpg" />
+<meta name="twitter:image" content="https://eymen.akts.tr/og/eymen-akts-portfolyo.jpg" />
 <link rel="preload" as="font" type="font/woff2" href="/assets/yazi/familjen-latin.woff2" crossorigin />
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" />
-<meta name="theme-color" content="#d9dadd" />
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff" />
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#131418" />
 <script>
 // İlk boyamadan önce dil: ?lang=, kayıtlı seçim, yoksa Türkçe.
 (() => { let d; try { d = localStorage.getItem("eymen-dil"); } catch {}
   const q = new URLSearchParams(location.search).get("lang");
   if (q === "en" || q === "tr") d = q;
-  document.documentElement.lang = d === "en" ? "en" : "tr"; })();
+  document.documentElement.lang = d === "en" ? "en" : "tr";
+  let k; try { k = localStorage.getItem("eymen-tema"); } catch {}
+  document.documentElement.dataset.tema = k || (matchMedia("(prefers-color-scheme: dark)").matches ? "koyu" : "acik"); })();
 </script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Eymen Aktaş","alternateName":"Nemy","url":"https://eymen.akts.tr/","email":"mailto:eymen@akts.tr","jobTitle":"PaketSoft kurucusu","sameAs":["https://github.com/eymenaktas","https://github.com/Akts-Studio","https://akts.tr"]}</script>
 </head>

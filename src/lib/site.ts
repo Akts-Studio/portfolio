@@ -14,6 +14,11 @@ export function dilKaydet(d: Dil) {
   const u = new URL(location.href);
   if (u.searchParams.has("lang")) { u.searchParams.delete("lang"); history.replaceState(null, "", u.href); }
 }
+/* Tema: kayıtlı seçim, yoksa cihazınki. html[data-tema]'yı ilk boyamadan önce HTML'deki betik yazar. */
+export function temaKaydet(koyu: boolean) {
+  document.documentElement.dataset.tema = koyu ? "koyu" : "acik";
+  try { localStorage.setItem("eymen-tema", koyu ? "koyu" : "acik"); } catch { /* gizli sekme */ }
+}
 export const DilBag = React.createContext<Dil>("tr");
 export const useDil = () => React.useContext(DilBag);
 /** Türkçe ve İngilizce metinden seçili olanı verir. */

@@ -1,33 +1,25 @@
 import * as React from "react";
-import { BECERILER, CALISMALAR, PROJELER, UYGULAMALAR, type Calisma, type Dil } from "@/data";
+import { BECERILER, CALISMALAR, DENEYIM, PROJELER, UYGULAMALAR, type Calisma, type Dil } from "@/data";
 import { DilBag, dilKaydet, ilkDil, useT, varlik } from "@/lib/site";
-import { Sahne } from "@/lib/Sahne";
-import { Alt, Cizim, Ok, Ust } from "@/components/parca";
-import yerler from "@/gen/ad.json";
+import { Alt, Masaustu, Ok, Telefon, Ust } from "@/components/parca";
 
 const BASLIK = {
   tr: ["Eymen Aktaş · Web, Android ve makine öğrenmesi", "Eymen Aktaş (aka Nemy). PaketSoft'un kurucusu, BlankReel'de developer. Yayındaki e-ticaret, uygulama, oyun ve makine öğrenmesi işleri."],
   en: ["Eymen Aktaş · Web, Android and machine learning", "Eymen Aktaş (aka Nemy). Founder of PaketSoft, developer at BlankReel. Live work in e-commerce, apps, games and machine learning."],
 };
-const kare = (i: number) => varlik(`assets/sahne/ad/${String(i).padStart(2, "0")}.webp`);
-const NOKTALAR = [...CALISMALAR, ...UYGULAMALAR].map((c) => ({ id: c.id, ad: c.ad, href: "#" + c.id })).filter((c) => c.id in yerler[0]);
 
 function Acilis() {
   const t = useT();
   return (
-    <section className="acilis" aria-labelledby="ad">
-      <Sahne
-        kare={kare} yerler={yerler as Record<string, number[]>[]} noktalar={NOKTALAR} w={1920} h={1140} dikey={0.1}
-        dar={varlik("assets/sahne/ad-dar.webp")}
-        orta={{ src: varlik("assets/sahne/ad.webp"), srcSet: `${varlik("assets/sahne/ad-1280.webp")} 1280w, ${varlik("assets/sahne/ad.webp")} 2560w` }}
-        alt={t("Üç boyutlu turuncu harflerle Eymen Aktaş yazısı. Harflerin üstünde ve çevresinde işleri duruyor: PaketSoft, MehtApp, StudyTrack, Yörünge’nin tilki pilotu ve bir film makarası.",
-          "The name Eymen Aktaş in orange three-dimensional letters, with his work standing on and around them: PaketSoft, MehtApp, StudyTrack, the fox pilot from Yörünge and a film reel.")}
-      />
-      <div className="kap acilis-yazi">
-        <h1 id="ad"><span className="gizli">Eymen Aktaş. </span>{t("Online mağaza, mobil uygulama ve oyun geliştiriyorum.", "I build online stores, mobile apps and games.")}</h1>
+    <section className="acilis kap" aria-labelledby="ad">
+      <h1 id="ad">Eymen Aktaş</h1>
+      <img className="portre" src={varlik("assets/profile.jpg")} width={512} height={512} alt={t("Eymen’in logosu: turuncu zeminde Snoopy", "Eymen’s logo: Snoopy on orange")} fetchPriority="high" />
+      <div className="giris-yazi">
+        <p>{t("PaketSoft’un kurucusuyum, BlankReel’de developer’ım. Online mağaza, mobil uygulama ve oyun geliştiriyor, kendi makine öğrenmesi modellerimi eğitiyorum.",
+          "I’m the founder of PaketSoft and a developer at BlankReel. I build online stores, mobile apps and games, and train my own machine learning models.")}</p>
         <p className="acilis-dugme">
           <a className="dugme" href="mailto:eymen@akts.tr">{t("Birlikte çalışalım", "Work with me")}</a>
-          <a className="dugme sade" href="#isler">{t("İşleri gör", "See the work")}</a>
+          <a className="dugme sade" href="https://github.com/eymenaktas">GitHub</a>
         </p>
       </div>
     </section>
@@ -38,10 +30,13 @@ function Is({ c }: { c: Calisma }) {
   const t = useT();
   return (
     <article className="is" id={c.id}>
-      <a className="cekim" href={c.url} tabIndex={-1} aria-hidden="true"><Cizim ad={c.sahne} alt="" /></a>
+      <a className={`cekim ${c.id}`} href={c.url} tabIndex={-1} aria-hidden>
+        <Masaustu ad={c.id} />
+        {c.tel && <Telefon ad={c.id + "-tel"} />}
+      </a>
       <div className="is-yazi">
         <div>
-          <h3><a href={c.url}>{c.ad}</a></h3>
+          <h3>{c.ad}</h3>
           <p className="rol">{t(...c.rol)}</p>
         </div>
         <div>
@@ -57,9 +52,9 @@ function Is({ c }: { c: Calisma }) {
 function Isler() {
   const t = useT();
   return (
-    <section id="isler" className="isler" aria-labelledby="isler-b">
-      <h2 id="isler-b" className="gizli">{t("İşler", "Work")}</h2>
-      {CALISMALAR.map((c) => <Is c={c} key={c.id} />)}
+    <section id="isler" className="kap bolum" aria-labelledby="isler-b">
+      <h2 id="isler-b">{t("Seçilmiş işler", "Selected work")}</h2>
+      <div className="isler">{CALISMALAR.map((c) => <Is c={c} key={c.id} />)}</div>
     </section>
   );
 }
@@ -73,7 +68,7 @@ function Uygulamalar() {
         {UYGULAMALAR.map((u) => (
           <li key={u.id} id={u.id}>
             <a href={u.url}>
-              <span className="cekim"><Cizim ad={u.sahne} alt={t(...u.alt)} odak={u.odak} boy="(max-width: 700px) 100vw, 60vw" /></span>
+              <span className={`cekim ${u.id}`}><Telefon ad={u.id} /></span>
               <h3>{u.ad}</h3>
               <p>{t(...u.d)}</p>
               <span className="git">{u.alan}<Ok /></span>
@@ -119,6 +114,15 @@ function Hakkinda() {
         <p>{t("Diğer yarım makine öğrenmesi. Bir kavramı anladığımı düşündüğümde onu yalnız NumPy ile yeniden yazıyor, sonra PyTorch ile kurup karşılaştırıyorum.",
           "My other half is machine learning. When I think I’ve understood a concept, I rewrite it with nothing but NumPy, then build it in PyTorch and compare.")}</p>
       </div>
+      <div className="deneyim">
+        <h3>{t("Deneyim", "Experience")}</h3>
+        <ul>
+          {DENEYIM.map((d) => (
+            <li key={d.ad}><img src={varlik(d.logo)} width={44} height={44} alt="" loading="lazy" /><b>{d.ad}</b><span>{t(...d.rol)}</span><span className="zaman">{d.simdi ? t("Şu an", "Now") : t("Önce", "Earlier")}</span></li>
+          ))}
+        </ul>
+      </div>
+      <h3 className="bec-b">{t("Beceriler", "Skills")}</h3>
       <dl className="beceri">
         {BECERILER.map((b) => <div key={b.ad[1]}><dt>{t(...b.ad)}</dt><dd>{b.oge}</dd></div>)}
       </dl>

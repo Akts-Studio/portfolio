@@ -7,13 +7,16 @@
 <meta name="robots" content="noindex" />
 <link rel="preload" as="font" type="font/woff2" href="/assets/yazi/familjen-latin.woff2" crossorigin />
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
-<meta name="theme-color" content="#ffffff" />
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff" />
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#131418" />
 <script>
 // İlk boyamadan önce dil: ?lang=, kayıtlı seçim, yoksa Türkçe.
 (() => { let d; try { d = localStorage.getItem("eymen-dil"); } catch {}
   const q = new URLSearchParams(location.search).get("lang");
   if (q === "en" || q === "tr") d = q;
-  document.documentElement.lang = d === "en" ? "en" : "tr"; })();
+  document.documentElement.lang = d === "en" ? "en" : "tr";
+  let k; try { k = localStorage.getItem("eymen-tema"); } catch {}
+  document.documentElement.dataset.tema = k || (matchMedia("(prefers-color-scheme: dark)").matches ? "koyu" : "acik"); })();
 </script>
 </head>
 <body>

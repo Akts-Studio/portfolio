@@ -10,14 +10,13 @@ export interface Calisma {
   rol: Cift;
   ozet: Cift;
   madde: Cift[];
-  /** public/assets/sahne altındaki dosya adı (uzantısız) */
-  sahne: string;
-  alt: Cift;
+  /** assets/ekran/<id>-tel.webp var mı */
+  tel?: boolean;
 }
 
 export const CALISMALAR: Calisma[] = [
   {
-    id: "paketsoft", ad: "PaketSoft", url: "https://paketsoft.com", alan: "paketsoft.com", sahne: "paketsoft",
+    id: "paketsoft", tel: true, ad: "PaketSoft", url: "https://paketsoft.com", alan: "paketsoft.com",
     rol: ["Kurucu ve developer", "Founder and developer"],
     ozet: ["İşletmelerin kendi online mağazasını açtığı e-ticaret altyapısı. Ücretsiz alt alan adıyla başlanıyor, istenince kendi alan adına bağlanıyor.",
       "The e-commerce platform businesses use to open their own online store. You start on a free subdomain and connect your own domain when you want."],
@@ -26,10 +25,9 @@ export const CALISMALAR: Calisma[] = [
       ["30 hazır sektör teması ve tasarım düzenleyici", "30 ready-made industry themes and a design editor"],
       ["Ödeme, kargo, muhasebe ve SMS dahil 66+ entegrasyon", "66+ integrations including payments, shipping, accounting and SMS"],
     ],
-    alt: ["Turuncu bir stüdyoda kargo kolilerinin üstünde PaketSoft ana sayfasını gösteren dizüstü ve telefon", "A laptop and phone showing the PaketSoft home page on top of shipping boxes in an orange studio"],
   },
   {
-    id: "avantaj", ad: "Avantaj Depo", url: "https://avantajdepo.com", alan: "avantajdepo.com", sahne: "avantaj",
+    id: "avantaj", tel: true, ad: "Avantaj Depo", url: "https://avantajdepo.com", alan: "avantajdepo.com",
     rol: ["Mağaza ve stok uygulaması", "Store and stock app"],
     ozet: ["Elektrikli el aletleri, banyo, bahçe ve güvenlik ürünleri satan mağaza. PaketSoft’un üzerinde çalışıyor.",
       "A store selling power tools, bathroom, garden and security products. It runs on PaketSoft."],
@@ -37,10 +35,9 @@ export const CALISMALAR: Calisma[] = [
       ["Bosch, Einhell, VitrA, Grohe ve Kärcher dahil marka vitrinleri", "Brand showcases including Bosch, Einhell, VitrA, Grohe and Kärcher"],
       ["Ekibe özel stok uygulaması: kamerayla barkod okutup sayım ve depolar arası sevk", "A custom stock app for the team: camera barcode counts and transfers between warehouses"],
     ],
-    alt: ["Mavi turuncu depo raflarında Avantaj Depo mağazasını gösteren dizüstü ve telefon", "A laptop and phone showing the Avantaj Depo store on blue and orange warehouse shelves"],
   },
   {
-    id: "blankreel", ad: "BlankReel", url: "https://blankreel.com", alan: "blankreel.com", sahne: "blankreel",
+    id: "blankreel", tel: true, ad: "BlankReel", url: "https://blankreel.com", alan: "blankreel.com",
     rol: ["Developer", "Developer"],
     ozet: ["Kodla kısa video üreten API. Sahneleri JSON olarak gönderiyorsun; TikTok, Shorts ve Reels için hazır dikey video dönüyor.",
       "An API that makes short video with code. You send the scenes as JSON; you get back a vertical video ready for TikTok, Shorts and Reels."],
@@ -48,10 +45,9 @@ export const CALISMALAR: Calisma[] = [
       ["Tek istekle render eden REST API ve hazır şablonlar", "A REST API that renders in one request, plus ready templates"],
       ["n8n, Make ve Zapier ile otomasyon, ajanlar için MCP", "Automation with n8n, Make and Zapier, and MCP for agents"],
     ],
-    alt: ["Sarı bir stüdyoda film makaralarının arasında BlankReel sitesini gösteren dizüstü ve telefon", "A laptop and phone showing the BlankReel site among film reels in a yellow studio"],
   },
   {
-    id: "yorunge", ad: "Yörünge", url: "https://yorunge.akts.tr", alan: "yorunge.akts.tr", sahne: "yorunge",
+    id: "yorunge", ad: "Yörünge", url: "https://yorunge.akts.tr", alan: "yorunge.akts.tr",
     rol: ["Tarayıcıda oynanan oyun", "A game that runs in the browser"],
     ozet: ["2–4 kişinin uçan adalarda birlikte bulmaca çözüp kaçtığı macera. Quest 3S’te VR olarak, bilgisayarda ve telefonda aynı odadan oynanıyor.",
       "A co-op adventure where 2–4 people solve puzzles and escape across floating islands. Play in VR on Quest 3S, on a computer or on a phone, all in the same room."],
@@ -59,21 +55,17 @@ export const CALISMALAR: Calisma[] = [
       ["Kurulum yok, oda kodunu gönderen herkes girer", "Nothing to install: anyone with the room code can join"],
       ["Sesli sohbet, muhafız dövüşleri ve üç zorluk kademesi", "Voice chat, guardian fights and three difficulty levels"],
     ],
-    alt: ["Mavi gökyüzünde uçan adalar, değirmen, oyunun tilki pilotu ve Yörünge’yi gösteren dizüstü", "Floating islands, a windmill, the game’s fox pilot and a laptop showing Yörünge against a blue sky"],
   },
 ];
 
-export interface Uygulama { id: string; ad: string; url: string; alan: string; sahne: string; d: Cift; alt: Cift; odak: string }
+export interface Uygulama { id: string; ad: string; url: string; alan: string; d: Cift }
 export const UYGULAMALAR: Uygulama[] = [
-  { id: "mehtapp", ad: "MehtApp", url: "https://ezan.akts.tr", alan: "ezan.akts.tr", sahne: "mehtapp", odak: "49.5%",
-    d: ["Reklamsız, hesapsız namaz vakti. Diyanet’in ilçe tablosuyla internetsiz çalışıyor.", "Prayer times with no ads and no account. Works offline with the Diyanet district table."],
-    alt: ["Yeşil kemerler ve fenerler arasında MehtApp’i gösteren telefon", "A phone showing MehtApp among green arches and lanterns"] },
-  { id: "studytrack", ad: "StudyTrack", url: "https://studytrack.tr", alan: "studytrack.tr", sahne: "studytrack", odak: "47%",
-    d: ["Pomodoro, günlük hedef ve seri. Widget’ları ve Galaxy Watch uygulaması var.", "Pomodoro, a daily goal and streaks, with widgets and a Galaxy Watch app."],
-    alt: ["Kitap yığınının üstünde StudyTrack’i gösteren iki telefon, yanında saat ve kalemler", "Two phones showing StudyTrack on a stack of books, with a watch and pencils"] },
-  { id: "fit", ad: "Aktaş Fit", url: "https://fit.akts.tr", alan: "fit.akts.tr", sahne: "fit", odak: "49%",
-    d: ["Yağ yakarken kası korumak için. Tabağın fotoğrafından yemeği ve gramını çıkarıyor.", "For keeping muscle while burning fat. It reads the food and grams off a photo of your plate."],
-    alt: ["Kırmızı bir stüdyoda dambılların arasında Aktaş Fit’i gösteren telefon", "A phone showing Aktaş Fit among dumbbells in a red studio"] },
+  { id: "mehtapp", ad: "MehtApp", url: "https://ezan.akts.tr", alan: "ezan.akts.tr",
+    d: ["Reklamsız, hesapsız namaz vakti. Diyanet’in ilçe tablosuyla internetsiz çalışıyor.", "Prayer times with no ads and no account. Works offline with the Diyanet district table."], },
+  { id: "studytrack", ad: "StudyTrack", url: "https://studytrack.tr", alan: "studytrack.tr",
+    d: ["Pomodoro, günlük hedef ve seri. Widget’ları ve Galaxy Watch uygulaması var.", "Pomodoro, a daily goal and streaks, with widgets and a Galaxy Watch app."], },
+  { id: "fit", ad: "Aktaş Fit", url: "https://fit.akts.tr", alan: "fit.akts.tr",
+    d: ["Yağ yakarken kası korumak için. Tabağın fotoğrafından yemeği ve gramını çıkarıyor.", "For keeping muscle while burning fat. It reads the food and grams off a photo of your plate."], },
 ];
 
 export interface Proje { ad: Cift; url: string; logo?: string; d: Cift; olcu?: Cift; tur: Cift }
@@ -104,4 +96,11 @@ export const BECERILER: { ad: Cift; oge: string }[] = [
   { ad: ["Makine öğrenmesi", "Machine learning"], oge: "Python, PyTorch, NumPy, ONNX" },
   { ad: ["Sunucu", "Servers"], oge: "Node.js, PostgreSQL, Redis, Docker, Linux" },
   { ad: ["Minecraft", "Minecraft"], oge: "Java, TrPrac, wrus.net" },
+];
+
+export const DENEYIM: { ad: string; logo: string; rol: Cift; simdi: boolean }[] = [
+  { ad: "PaketSoft", logo: "assets/logo/paketsoft.svg", rol: ["Kurucu ve developer", "Founder and developer"], simdi: true },
+  { ad: "BlankReel", logo: "assets/logo/blankreel.svg", rol: ["Developer", "Developer"], simdi: true },
+  { ad: "TrPrac", logo: "assets/trprac.webp", rol: ["Kurucu, Minecraft sunucusu", "Founder, Minecraft server"], simdi: false },
+  { ad: "wrus.net", logo: "assets/wrus.webp", rol: ["Eklenti geliştiricisi, Minecraft sunucusu", "Plugin developer, Minecraft server"], simdi: false },
 ];

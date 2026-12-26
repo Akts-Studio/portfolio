@@ -1,6 +1,12 @@
 # Durum — websitesi (eymen.akts.tr)
 
-Güncelleme: 2026-12-12 | Son araç: claude
+Güncelleme: 2026-12-26 | Son araç: claude
+
+## 2026-12-26: kişi odaklı portfolyo (DAL `yeni-tasarim`, CANLI DEĞİL)
+
+- Eymen 3D stüdyo resimlerini, canlı 3D'yi (performans) ve ürün demosu gibi duran örneği beğenmedi: "portfolyo gibi değil". Bu sürüm: ad + Snoopy portresi + kim olduğu, gerçek ekran görüntüleriyle işler, uygulamalar, liste, deneyim, beceriler, iletişim.
+- Tema tek sayıdan yürür (`--t`, src/index.css); seçim `eymen-tema`. Ekranlar `public/assets/ekran`.
+- Sıradaki: Eymen'in görüşü, onaylarsa main'e al. Yayında akts.tr gizlilik metnine (`landing/src/data/legal.ts`) `eymen-tema` anahtarını ekle.
 
 ## 2026-12-12 — baştan yeniden tasarım (DAL `yeniden-tasarim`, CANLI DEĞİL)
 

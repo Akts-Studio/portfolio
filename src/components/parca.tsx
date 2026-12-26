@@ -1,15 +1,26 @@
 import * as React from "react";
 import type { Dil } from "@/data";
-import { DilBag, dilKaydet, ilkDil, useDil, useT, varlik } from "@/lib/site";
+import { DilBag, dilKaydet, ilkDil, temaKaydet, useDil, useT, varlik } from "@/lib/site";
 
 export const Ok = () => (
   <svg className="ok" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden><path d="M4 12 12 4M5.5 4H12v6.5" /></svg>
 );
 
-/** Stüdyo görseli: 1000 ve 2000 genişlikte iki boy. */
-export function Cizim({ ad, alt, odak, boy = "100vw" }: { ad: string; alt: string; odak?: string; boy?: string }) {
-  const y = (w: number) => varlik(`assets/sahne/${ad}-${w}.webp`);
-  return <img src={y(2000)} srcSet={`${y(1000)} 1000w, ${y(2000)} 2000w`} sizes={boy} width={2000} height={1250} alt={alt} loading="lazy" decoding="async" style={odak ? { objectPosition: `${odak} 50%` } : undefined} />;
+/** Gerçek ekran görüntüleri: public/assets/ekran. Yanlarındaki metin aynı işi anlattığı için süs sayılır. */
+export const Masaustu = ({ ad }: { ad: string }) => {
+  const y = (w: number) => varlik(`assets/ekran/${ad}-${w}.webp`);
+  return <img className="masa" src={y(1800)} srcSet={`${y(900)} 900w, ${y(1800)} 1800w`} sizes="(max-width: 820px) 94vw, 72vw" width={1800} height={1125} alt="" loading="lazy" decoding="async" />;
+};
+export const Telefon = ({ ad }: { ad: string }) => (
+  <img className="tel" src={varlik(`assets/ekran/${ad}.webp`)} width={540} height={1180} alt="" loading="lazy" decoding="async" />
+);
+
+function Tema() {
+  const t = useT();
+  const [koyu, setKoyu] = React.useState(() => document.documentElement.dataset.tema === "koyu");
+  return (
+    <button type="button" className="tema" role="switch" aria-checked={koyu} aria-label={t("Koyu tema", "Dark theme")} onClick={() => { temaKaydet(!koyu); setKoyu(!koyu); }}><i aria-hidden /></button>
+  );
 }
 
 export function Ust({ setDil, ana = "" }: { setDil: (d: Dil) => void; ana?: string }) {
@@ -24,6 +35,7 @@ export function Ust({ setDil, ana = "" }: { setDil: (d: Dil) => void; ana?: stri
           <a href={ana + "#hakkinda"}>{t("Hakkımda", "About")}</a>
           <a href={ana + "#iletisim"}>{t("İletişim", "Contact")}</a>
           <button type="button" lang={dil === "tr" ? "en" : "tr"} onClick={() => setDil(dil === "tr" ? "en" : "tr")}>{dil === "tr" ? "English" : "Türkçe"}</button>
+          <Tema />
         </nav>
       </div>
     </header>
