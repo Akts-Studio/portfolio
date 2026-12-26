@@ -46,16 +46,6 @@ export const CALISMALAR: Calisma[] = [
       ["n8n, Make ve Zapier ile otomasyon, ajanlar için MCP", "Automation with n8n, Make and Zapier, and MCP for agents"],
     ],
   },
-  {
-    id: "yorunge", ad: "Yörünge", url: "https://yorunge.akts.tr", alan: "yorunge.akts.tr",
-    rol: ["Tarayıcıda oynanan oyun", "A game that runs in the browser"],
-    ozet: ["2–4 kişinin uçan adalarda birlikte bulmaca çözüp kaçtığı macera. Quest 3S’te VR olarak, bilgisayarda ve telefonda aynı odadan oynanıyor.",
-      "A co-op adventure where 2–4 people solve puzzles and escape across floating islands. Play in VR on Quest 3S, on a computer or on a phone, all in the same room."],
-    madde: [
-      ["Kurulum yok, oda kodunu gönderen herkes girer", "Nothing to install: anyone with the room code can join"],
-      ["Sesli sohbet, muhafız dövüşleri ve üç zorluk kademesi", "Voice chat, guardian fights and three difficulty levels"],
-    ],
-  },
 ];
 
 export interface Uygulama { id: string; ad: string; url: string; alan: string; d: Cift }

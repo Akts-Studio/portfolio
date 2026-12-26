@@ -1,4 +1,5 @@
 import * as React from "react";
+import { Button } from "@/registry/akts/button/button";
 import { createRoot } from "react-dom/client";
 import "./index.css";
 import { SadeSayfa } from "@/components/parca";
@@ -23,8 +24,8 @@ function Bulunamadi() {
       <p className="giris">{t("Aradığın sayfa taşınmış ya da hiç olmamış olabilir.", "The page you’re looking for may have moved or never existed.")}</p>
       {yol && <p className="soluk">{t("İstenen adres:", "Requested address:")} <code>{yol}</code></p>}
       <p className="sira">
-        <a className="dugme" href={varlik("")}>{t("Ana sayfa", "Home")}</a>
-        <a className="dugme sade" href={varlik("") + "#isler"}>{t("İşleri gör", "See the work")}</a>
+        <Button asChild size="lg"><a href={varlik("")}>{t("Ana sayfa", "Home")}</a></Button>
+        <Button asChild size="lg" tone="outline"><a href={varlik("") + "#isler"}>{t("İşleri gör", "See the work")}</a></Button>
       </p>
     </>
   );

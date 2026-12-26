@@ -1,5 +1,9 @@
 import * as React from "react";
 import type { Dil } from "@/data";
+import { NavbarBlock } from "@/registry/akts/blocks/navbar";
+import { Segmented } from "@/registry/akts/segmented/segmented";
+import { TextAnimate } from "@/registry/akts/text-animate/text-animate";
+import { ThemeToggle } from "@/registry/akts/theme-toggle/theme-toggle";
 import { DilBag, dilKaydet, ilkDil, temaKaydet, useDil, useT, varlik } from "@/lib/site";
 
 export const Ok = () => (
@@ -9,36 +13,56 @@ export const Ok = () => (
 /** Gerçek ekran görüntüleri: public/assets/ekran. Yanlarındaki metin aynı işi anlattığı için süs sayılır. */
 export const Masaustu = ({ ad }: { ad: string }) => {
   const y = (w: number) => varlik(`assets/ekran/${ad}-${w}.webp`);
-  return <img className="masa" src={y(1800)} srcSet={`${y(900)} 900w, ${y(1800)} 1800w`} sizes="(max-width: 820px) 94vw, 72vw" width={1800} height={1125} alt="" loading="lazy" decoding="async" />;
+  return <img className="masa" src={y(1800)} srcSet={`${y(900)} 900w, ${y(1800)} 1800w`} sizes="(max-width: 820px) 100vw, 68vw" width={1800} height={1125} alt="" loading="lazy" decoding="async" />;
 };
 export const Telefon = ({ ad }: { ad: string }) => (
   <img className="tel" src={varlik(`assets/ekran/${ad}.webp`)} width={540} height={1180} alt="" loading="lazy" decoding="async" />
 );
 
-function Tema() {
-  const t = useT();
+/** Bölüm başlığı: ekrana girince kelime kelime yükselir. */
+export const Baslik = ({ id, children }: { id: string; children: string }) => (
+  <TextAnimate as="h2" id={id} text={children} effect="rise" by="word" stagger={70} key={children} />
+);
+
+function Ayarlar({ setDil }: { setDil: (d: Dil) => void }) {
+  const t = useT(), dil = useDil();
   const [koyu, setKoyu] = React.useState(() => document.documentElement.dataset.tema === "koyu");
+  // Menü ve üst çubuk aynı düğmeyi iki kez çizer; ikisi de html[data-tema]'yı izler.
+  React.useEffect(() => {
+    const g = new MutationObserver(() => setKoyu(document.documentElement.dataset.tema === "koyu"));
+    g.observe(document.documentElement, { attributes: true, attributeFilter: ["data-tema"] });
+    return () => g.disconnect();
+  }, []);
   return (
-    <button type="button" className="tema" role="switch" aria-checked={koyu} aria-label={t("Koyu tema", "Dark theme")} onClick={() => { temaKaydet(!koyu); setKoyu(!koyu); }}><i aria-hidden /></button>
+    <div className="flex items-center gap-2">
+      <Segmented<Dil> aria-label={t("Dil", "Language")} size="sm" shape="pill" motion="spring" value={dil} onValueChange={setDil}
+        options={[{ value: "tr", label: "TR" }, { value: "en", label: "EN" }]} />
+      <ThemeToggle system={false} variant="ghost" value={koyu ? "dark" : "light"} onValueChange={(m) => temaKaydet(m === "dark")}
+        labels={{ light: t("Açık", "Light"), dark: t("Koyu", "Dark"), group: t("Tema", "Theme"), toggle: (n) => t(`${n[0].toUpperCase() + n.slice(1)} temaya geç`, `Switch to ${n} theme`) }} />
+    </div>
   );
 }
 
 export function Ust({ setDil, ana = "" }: { setDil: (d: Dil) => void; ana?: string }) {
-  const t = useT(), dil = useDil();
+  const t = useT();
   return (
-    <header className="ust">
+    <>
       <a className="atla" href="#ana">{t("İçeriğe geç", "Skip to content")}</a>
-      <div className="kap">
-        <a className="ust-ad" href={ana || "#ana"}>Eymen Aktaş</a>
-        <nav aria-label={t("Sayfa", "Page")}>
-          <a href={ana + "#isler"}>{t("İşler", "Work")}</a>
-          <a href={ana + "#hakkinda"}>{t("Hakkımda", "About")}</a>
-          <a href={ana + "#iletisim"}>{t("İletişim", "Contact")}</a>
-          <button type="button" lang={dil === "tr" ? "en" : "tr"} onClick={() => setDil(dil === "tr" ? "en" : "tr")}>{dil === "tr" ? "English" : "Türkçe"}</button>
-          <Tema />
-        </nav>
-      </div>
-    </header>
+      <NavbarBlock layout="floating" effect="glide" className="ust" brand="Eymen Aktaş"
+        logo={<img src={varlik("assets/profile.jpg")} width={28} height={28} alt="" className="size-7 rounded-[8px]" />}
+        links={[
+          { label: t("İşler", "Work"), href: ana + "#isler" },
+          { label: t("Hakkımda", "About"), href: ana + "#hakkinda" },
+          { label: t("İletişim", "Contact"), href: ana + "#iletisim" },
+        ]}
+        actions={<Ayarlar setDil={setDil} />}
+        menuLabel={{ open: t("Menüyü aç", "Open menu"), close: t("Menüyü kapat", "Close menu") }}
+        onClick={(e) => {
+          // Ana sayfadayken ad yeniden yüklemez, başa döner.
+          const a = (e.target as HTMLElement).closest("a");
+          if (!ana && a?.getAttribute("href") === "/") { e.preventDefault(); window.scrollTo({ top: 0 }); }
+        }} />
+    </>
   );
 }
 

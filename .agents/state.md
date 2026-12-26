@@ -2,6 +2,13 @@
 
 Güncelleme: 2026-12-26 | Son araç: claude
 
+## 2026-12-26 akşam: akts UI ve kaydırma sahneleri (DAL `yeni-tasarim`, CANLI DEĞİL)
+
+- Bileşenler akts UI'den (`node scripts/akts-ui.mjs ~/Developer/akts-studio-ui`, liste `src/registry/akts/SOURCE.json`). `--akts-*` renkleri sitenin `--t` temasına bağlı; `.iletisim` için eşleme yinelenir.
+- İşler tam ekran yapışık sahneler. Kaydırma hareketi yalnız CSS `animation-timeline` (JS yok); desteklemeyen tarayıcı son hâli görür. Üzerine gelme `transform`, kaydırma `translate/scale/rotate` kullanır.
+- Yörünge çıkarıldı (Eymen). Ölçüm derlenmiş sürümde (vite preview 4402), 6x yavaş işlemcide 16,7 ms.
+- Tuzak: bağımlılık ya da vite ayarı değişince dev sunucusunu yeniden başlat, yoksa Tailwind sınıfları gelmez.
+
 ## 2026-12-26: kişi odaklı portfolyo (DAL `yeni-tasarim`, CANLI DEĞİL)
 
 - Eymen 3D stüdyo resimlerini, canlı 3D'yi (performans) ve ürün demosu gibi duran örneği beğenmedi: "portfolyo gibi değil". Bu sürüm: ad + Snoopy portresi + kim olduğu, gerçek ekran görüntüleriyle işler, uygulamalar, liste, deneyim, beceriler, iletişim.

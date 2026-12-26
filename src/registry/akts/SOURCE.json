@@ -1,0 +1,36 @@
+{
+  "repo": "Akts-Studio/ui",
+  "commit": "14b1dbb99960c56c76fc56efe715e82a5300a458",
+  "components": [
+    "button",
+    "theme-toggle",
+    "segmented",
+    "copy-button",
+    "text-animate",
+    "scroll-reveal",
+    "focus-grid",
+    "navbar",
+    "roll-text",
+    "timeline"
+  ],
+  "copied": [
+    "button",
+    "copy-button",
+    "focus-grid",
+    "lib",
+    "navbar",
+    "roll-text",
+    "scroll-reveal",
+    "segmented",
+    "text-animate",
+    "theme-toggle",
+    "timeline",
+    "tokens"
+  ],
+  "npm": [
+    "@radix-ui/react-slot",
+    "class-variance-authority",
+    "clsx",
+    "tailwind-merge"
+  ]
+}

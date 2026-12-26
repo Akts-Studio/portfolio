@@ -1,4 +1,5 @@
 import { createRoot } from "react-dom/client";
+import { Button } from "@/registry/akts/button/button";
 import "./index.css";
 import { SadeSayfa } from "@/components/parca";
 import { useT } from "@/lib/site";
@@ -66,7 +67,7 @@ function Metin() {
       <h2>{t("İletişim", "Contact")}</h2>
       <p>{t("Her soru için:", "For any question:")} {mail}</p>
 
-      <p className="sira"><a className="dugme" href="./">{t("Ana sayfaya dön", "Back to the home page")}</a></p>
+      <p className="sira"><Button asChild size="lg"><a href="./">{t("Ana sayfaya dön", "Back to the home page")}</a></Button></p>
     </article>
   );
 }

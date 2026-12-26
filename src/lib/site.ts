@@ -15,8 +15,14 @@ export function dilKaydet(d: Dil) {
   if (u.searchParams.has("lang")) { u.searchParams.delete("lang"); history.replaceState(null, "", u.href); }
 }
 /* Tema: kayıtlı seçim, yoksa cihazınki. html[data-tema]'yı ilk boyamadan önce HTML'deki betik yazar. */
+let donus = 0;
 export function temaKaydet(koyu: boolean) {
-  document.documentElement.dataset.tema = koyu ? "koyu" : "acik";
+  const kok = document.documentElement;
+  // Renkler tek sayıdan (--t) birlikte döner. Bileşenlerin kendi renk geçişi o sırada susar, yoksa geriden gelir.
+  kok.classList.add("tema-doner");
+  clearTimeout(donus);
+  donus = window.setTimeout(() => kok.classList.remove("tema-doner"), 700);
+  kok.dataset.tema = koyu ? "koyu" : "acik";
   try { localStorage.setItem("eymen-tema", koyu ? "koyu" : "acik"); } catch { /* gizli sekme */ }
 }
 export const DilBag = React.createContext<Dil>("tr");
