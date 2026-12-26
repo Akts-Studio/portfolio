@@ -1,3 +1,4 @@
+import { CALISMALAR, UYGULAMALAR } from "@/data";
 import * as React from "react";
 import type { Dil } from "@/data";
 import { NavbarBlock } from "@/registry/akts/blocks/navbar";
@@ -62,13 +63,28 @@ export function Ust({ setDil, ana = "" }: { setDil: (d: Dil) => void; ana?: stri
   );
 }
 
+const HESAPLAR = [["GitHub", "https://github.com/eymenaktas"], ["Discord", "https://discord.com/users/1507392064206278919"], ["Akts Studio", "https://akts.tr"], ["Akts Studio UI", "https://ui.akts.tr"]];
+
+/** Kapanış: solda el yazısı imza (soldan sağa yazılır gibi açılır), sağda bağlantılar. */
 export function Alt() {
   const t = useT();
+  const sutun = (b: string, l: string[][]) => <div><h3>{b}</h3><ul>{l.map(([ad, u]) => <li key={u}><a href={u}>{ad}</a></li>)}</ul></div>;
   return (
     <footer className="alt">
       <div className="kap">
-        <p>© {new Date().getFullYear()} Eymen Aktaş, aka Nemy</p>
-        <p><a href="https://github.com/Akts-Studio">Akts Studio</a><a href={varlik("gizlilik.html")}>{t("Gizlilik", "Privacy")}</a></p>
+        <div className="alt-ust">
+          <p className="imza" aria-hidden="true">Eymen Aktaş</p>
+          <nav aria-label={t("Alt menü", "Footer")}>
+            {sutun(t("İşler", "Work"), CALISMALAR.map((c) => [c.ad, c.url]))}
+            {sutun(t("Uygulamalar", "Apps"), UYGULAMALAR.map((u) => [u.ad, u.url]))}
+            {sutun(t("Bağlantılar", "Links"), HESAPLAR)}
+          </nav>
+        </div>
+        <div className="alt-son">
+          <p>© {new Date().getFullYear()} Eymen Aktaş, aka Nemy</p>
+          <a href={varlik("gizlilik.html")}>{t("Gizlilik", "Privacy")}</a>
+          <a className="basa" href="#ana" onClick={(e) => { e.preventDefault(); window.scrollTo({ top: 0 }); }}>{t("Başa dön", "Back to top")}<svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M8 13V3M3.5 7.5 8 3l4.5 4.5" /></svg></a>
+        </div>
       </div>
     </footer>
   );

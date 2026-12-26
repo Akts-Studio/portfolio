@@ -217,17 +217,11 @@ function Iletisim() {
         <RollText className="posta" href="mailto:eymen@akts.tr" text="eymen@akts.tr" />
         <div className="iletisim-alt">
           <CopyButton value="eymen@akts.tr" variant="label" size="lg" tone="solid" effect="morph" label={t("Adresi kopyala", "Copy address")} copiedLabel={t("Kopyalandı", "Copied")} />
-          <a href="https://github.com/eymenaktas">GitHub</a>
-          <a href="https://discord.com/users/1507392064206278919">Discord</a>
-          <a href="https://akts.tr">akts.tr</a>
         </div>
       </div>
     </section>
   );
 }
-
-const Oneri = React.lazy(() => import("@/components/oneri"));
-const EK = new URLSearchParams(location.search).has("ek");
 
 export function App() {
   const [dil, setDilD] = React.useState<Dil>(ilkDil);
@@ -241,7 +235,6 @@ export function App() {
   return (
     <DilBag.Provider value={dil}>
       <Ust setDil={setDil} />
-      {EK && <React.Suspense><Oneri /></React.Suspense>}
       <div className="sayfa">
         <main id="ana" tabIndex={-1}>
           <Acilis /><Isler /><Uygulamalar /><Projeler /><Deneyim /><Hakkinda /><Teknolojiler />
