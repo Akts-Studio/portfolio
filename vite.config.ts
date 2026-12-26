@@ -1,6 +1,5 @@
 import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
-import tailwindcss from "@tailwindcss/vite";
 import { fileURLToPath, URL } from "node:url";
 
 const yol = (p: string) => fileURLToPath(new URL(p, import.meta.url));
@@ -8,7 +7,7 @@ const yol = (p: string) => fileURLToPath(new URL(p, import.meta.url));
 // Üç sayfa aynı adreslerde kalır: /, /gizlilik.html, /404.html.
 // Derlenen JS/CSS /static altına gider; /assets sitenin kendi görselleri (public/assets) için.
 export default defineConfig({
-  plugins: [react(), tailwindcss()],
+  plugins: [react()],
   resolve: { alias: { "@": yol("./src") } },
   build: {
     assetsDir: "static",

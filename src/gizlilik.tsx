@@ -1,19 +1,18 @@
 import { createRoot } from "react-dom/client";
 import "./index.css";
-import { SadeSayfa } from "@/components/Sade";
+import { SadeSayfa } from "@/components/parca";
 import { useT } from "@/lib/site";
-import { Geri } from "@/components/ikon";
 
 const BASLIK = { tr: "Gizlilik · eymen.akts.tr", en: "Privacy · eymen.akts.tr" };
 
 function Metin() {
   const t = useT();
-  const mail = <a className="baglanti" href="mailto:eymen@akts.tr">eymen@akts.tr</a>;
+  const mail = <a href="mailto:eymen@akts.tr">eymen@akts.tr</a>;
   return (
-    <article className="gizlilik">
-      <p className="bolum-etiket">{t("Son güncelleme 18 Aralık 2026", "Last updated 18 December 2026")}</p>
-      <h1>{t("Gizlilik", "Privacy")}</h1>
-      <p className="gz-giris">
+    <article>
+            <h1>{t("Gizlilik", "Privacy")}</h1>
+      <p className="soluk">{t("Son güncelleme 26 Aralık 2026", "Last updated 26 December 2026")}</p>
+      <p className="giris">
         {t(
           "Bu metin eymen.akts.tr için geçerli. Site statik bir sayfa: üyelik, form, yorum, analitik, reklam ve çerez yok. Senden kişisel bir veri toplanmaz.",
           "This applies to eymen.akts.tr. The site is a static page: no accounts, forms, comments, analytics, ads or cookies. No personal data is collected from you.",
@@ -34,24 +33,16 @@ function Metin() {
       <h2>{t("Tarayıcında kalanlar", "What stays in your browser")}</h2>
       <p>
         {t(
-          "Seçtiğin dil ve tema, bir sonraki ziyarette hatırlanması için tarayıcının yerel deposunda (localStorage) iki küçük kayıt olarak tutulur: eymen-dil ve eymen-tema. Bu kayıtlar cihazından çıkmaz, sunucuya gönderilmez; tarayıcının site verilerini silerek kaldırabilirsin.",
-          "The language and theme you pick are kept as two small entries in your browser’s local storage (localStorage), eymen-dil and eymen-tema, so they are remembered next time. They never leave your device and are not sent to any server; clearing the site data in your browser removes them.",
-        )}
-      </p>
-
-      <h2>{t("Discord kartı", "Discord card")}</h2>
-      <p>
-        {t(
-          "Hakkında bölümündeki Discord kartı, Eymen’in Discord durumunu göstermek için akts.tr’deki kendi API’mize istek atar. Bu istek senin hakkında bir şey göndermez; yanıtta yalnız Eymen’in herkese açık profil bilgisi gelir.",
-          "The Discord card in the About section requests Eymen’s Discord status from our own API on akts.tr. The request sends nothing about you; the reply only carries Eymen’s public profile.",
+          "Seçtiğin dil, bir sonraki ziyarette hatırlanması için tarayıcının yerel deposunda (localStorage) eymen-dil adıyla tutulur. Bu kayıt cihazından çıkmaz, sunucuya gönderilmez; tarayıcının site verilerini silerek kaldırabilirsin.",
+          "The language you pick is kept in your browser’s local storage (localStorage) as eymen-dil, so it is remembered next time. It never leaves your device and is not sent to any server; clearing the site data in your browser removes it.",
         )}
       </p>
 
       <h2>{t("Yazı tipleri ve dış kaynaklar", "Fonts and third parties")}</h2>
       <p>
         {t(
-          "Sayfa cihazının kendi sistem yazı tipini kullanır; Google Fonts veya başka bir yazı tipi servisine istek gitmez. Görseller ve betikler aynı sunucudan gelir.",
-          "The page uses your device’s own system font; no request goes to Google Fonts or any other font service. Images and scripts are served from the same server.",
+          "Yazı tipi, görseller ve betikler aynı sunucudan gelir; Google Fonts veya başka bir servise istek gitmez.",
+          "The font, images and scripts are all served from the same server; no request goes to Google Fonts or any other service.",
         )}
       </p>
 
@@ -69,15 +60,15 @@ function Metin() {
           "Bu site akts.tr alan adının parçası. Sunucu kayıtları, Cloudflare, yurt dışına aktarım ve KVKK m.11 haklarını içeren eksiksiz metin tek yerde tutuluyor ve bu siteyi de kapsıyor:",
           "This site is part of the akts.tr domain. The complete text, covering server logs, Cloudflare, transfers abroad and your rights under KVKK art. 11, is kept in one place and covers this site too:",
         )}{" "}
-        <a className="baglanti" href="https://akts.tr/gizlilik.html">{t("akts.tr gizlilik metni", "akts.tr privacy policy")}</a>.
+        <a href="https://akts.tr/gizlilik.html">{t("akts.tr gizlilik metni", "akts.tr privacy policy")}</a>.
       </p>
 
       <h2>{t("İletişim", "Contact")}</h2>
       <p>{t("Her soru için:", "For any question:")} {mail}</p>
 
-      <a className="gz-don" href="./"><Geri className="size-4" />{t("Ana sayfaya dön", "Back to the home page")}</a>
+      <p className="sira"><a className="dugme" href="./">{t("Ana sayfaya dön", "Back to the home page")}</a></p>
     </article>
   );
 }
 
-createRoot(document.getElementById("kok")!).render(<SadeSayfa ana="./" baslik={BASLIK}><Metin /></SadeSayfa>);
+createRoot(document.getElementById("kok")!).render(<SadeSayfa baslik={BASLIK}><Metin /></SadeSayfa>);

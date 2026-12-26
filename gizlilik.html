@@ -1,25 +1,21 @@
 <!doctype html>
-<html lang="tr" data-theme="akts">
+<html lang="tr">
 <head>
 <meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Gizlilik · eymen.akts.tr</title>
 <meta name="description" content="eymen.akts.tr gizlilik metni: çerez yok, analitik yok, form yok." />
 <link rel="canonical" href="https://eymen.akts.tr/gizlilik.html" />
+<link rel="preload" as="font" type="font/woff2" href="/assets/yazi/familjen-latin.woff2" crossorigin />
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" />
-<meta name="theme-color" content="#fbfbfd" media="(prefers-color-scheme: light)" />
-<meta name="theme-color" content="#0a0a0a" media="(prefers-color-scheme: dark)" />
-<meta name="color-scheme" content="light dark" />
+<meta name="theme-color" content="#ffffff" />
 <script>
-// İlk boyamadan önce dil ve tema. Dil: ?lang=, kayıtlı seçim, yoksa Türkçe. Tema: kayıtlı seçim, yoksa sistemin ayarı.
-(() => { const h = document.documentElement; let d, t;
-  try { d = localStorage.getItem("eymen-dil"); t = localStorage.getItem("eymen-tema") || localStorage.getItem("eymen-theme"); } catch {}
+// İlk boyamadan önce dil: ?lang=, kayıtlı seçim, yoksa Türkçe.
+(() => { let d; try { d = localStorage.getItem("eymen-dil"); } catch {}
   const q = new URLSearchParams(location.search).get("lang");
   if (q === "en" || q === "tr") d = q;
-  h.lang = d === "en" ? "en" : "tr";
-  const koyu = t === "dark" || (t !== "light" && matchMedia("(prefers-color-scheme: dark)").matches);
-  h.classList.toggle("dark", koyu); h.style.colorScheme = koyu ? "dark" : "light"; })();
+  document.documentElement.lang = d === "en" ? "en" : "tr"; })();
 </script>
 </head>
 <body>

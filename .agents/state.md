@@ -66,3 +66,8 @@ rootMargin 0 0 40% 0, threshold 0, süre .3 sn (yalnız opacity+transform), kal�
 
 ## 2026-12-18 akts ui yeniden yazım (claude, dal akts-ui, CANLI DEĞİL)
 React 19 + TS + Vite 8 + Tailwind 4 + akts ui. Çok sayfalı derleme (index, gizlilik, 404), statikler public/ altında, 3D vitrin src/uc/ içinde ada. Dil `eymen-dil`, tema `eymen-tema` (eski `eymen-theme` de okunur), `.dark` sınıfı. Yayın akışı artık `npm ci && npm run build` sonrası yalnız dist/'i yüklüyor.
+
+## 2026-12-26 stüdyo tasarımı (claude, dal yeni-tasarim, CANLI DEĞİL)
+eymen.akts.tr baştan yazıldı: düz CSS + React, akts ui ve tema düğmesi kalktı, Familjen Grotesk yerelden. Görseller Blender'da çizildi; kaynak `~/Developer/akts-yeni/sahne` (betik kopyası portfolyo deposunda `tools/sahne`). Açılış 17 kare + `src/gen/*.json` işaret yerleri; sahne değişirse ikisi birlikte yenilenir (`hepsi.sh`, sonra `gorsel.py`).
+Karar (Eymen): akts.tr kırmızı olmasın, siyah-beyaz; portfolyodaki ad Snoopy logosunun turuncusu (#f1711f).
+Sıradaki adım: Eymen onaylarsa `yeni-tasarim`i main'e al (push = yayın), canlıda ekran görüntüsü ve konsolu denetle.
