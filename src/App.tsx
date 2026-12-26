@@ -1,14 +1,16 @@
 import * as React from "react";
-import { BECERILER, CALISMALAR, DENEYIM, PROJELER, UYGULAMALAR, type Calisma, type Dil } from "@/data";
+import { CALISMALAR, DENEYIM, PROJELER, UYGULAMALAR, type Calisma, type Dil } from "@/data";
 import { DilBag, dilKaydet, ilkDil, useT, varlik } from "@/lib/site";
 import { Amblem, Anma, Kayit, Marka } from "@/components/kayit";
 import { Alt, Baslik, Ok, Telefon, Ust } from "@/components/parca";
-import { Button } from "@/registry/akts/button/button";
+import { Dugme } from "@/components/dugme";
+import { TEKNOLOJILER } from "@/marka/teknolojiler";
+import { Annotation } from "@/registry/akts/annotation/annotation";
+import { Marquee, MarqueeItem } from "@/registry/akts/marquee/marquee";
 import { useEgim } from "@/lib/hareket";
 import { ContourField } from "@/registry/akts/contour-field/contour-field";
 import { CopyButton } from "@/registry/akts/copy-button/copy-button";
 import { DitherField } from "@/registry/akts/dither-field/dither-field";
-import { Magnetic } from "@/registry/akts/magnetic/magnetic";
 import { FocusGrid } from "@/registry/akts/focus-grid/focus-grid";
 import { RollText } from "@/registry/akts/roll-text/roll-text";
 import { ScrollReveal } from "@/registry/akts/scroll-reveal/scroll-reveal";
@@ -37,8 +39,10 @@ function Acilis() {
         </span>
       </p>
       <div className="acilis-dugme">
-        <Magnetic strength="soft"><Button asChild size="lg"><a href="mailto:eymen@akts.tr">{t("Birlikte çalışalım", "Work with me")}</a></Button></Magnetic>
-        <Button asChild size="lg" tone="outline"><a href="https://github.com/eymenaktas">GitHub</a></Button>
+        <Annotation className="not" side="bottom" curve="arc" flip note={t("bir fikrin varsa buradan yaz!", "got an idea? write me here!")}>
+          <Dugme href="mailto:eymen@akts.tr">{t("Birlikte çalışalım", "Work with me")}</Dugme>
+        </Annotation>
+        <Dugme href="https://github.com/eymenaktas" tone="outline">GitHub</Dugme>
       </div>
     </section>
   );
@@ -164,10 +168,21 @@ function Hakkinda() {
         <p>{t("Diğer yarım makine öğrenmesi. Bir kavramı anladığımı düşündüğümde onu yalnız NumPy ile yeniden yazıyor, sonra PyTorch ile kurup karşılaştırıyorum.",
           "My other half is machine learning. When I think I’ve understood a concept, I rewrite it with nothing but NumPy, then build it in PyTorch and compare.")}</p>
       </div>
-      <h3 className="bec-b">{t("Beceriler", "Skills")}</h3>
-      <dl className="beceri">
-        {BECERILER.map((b) => <div key={b.ad[1]}><dt>{t(...b.ad)}</dt><dd>{b.oge}</dd></div>)}
-      </dl>
+    </section>
+  );
+}
+
+/** İki sıra, ters yönde akar; üstüne gelince yavaşlar ve ötekiler söner. Azaltılmış harekette düz dizilir. */
+function Teknolojiler() {
+  const t = useT();
+  return (
+    <section className="tekno" aria-labelledby="tk-b">
+      <h2 id="tk-b" className="kap">{t("Kullandığım teknolojiler", "What I build with")}</h2>
+      {TEKNOLOJILER.map((sira, i) => (
+        <Marquee key={i} direction={i ? "right" : "left"} duration={i ? 64 : 56} pause="slow" effect="dim" gap="14px" repeat={3} item="logo">
+          {sira.map((x) => <MarqueeItem key={x.ad} className="tk" icon={<svg viewBox="0 0 24 24" aria-hidden><path fill={x.renk} d={x.d} /></svg>} label={x.ad} />)}
+        </Marquee>
+      ))}
     </section>
   );
 }
@@ -201,7 +216,7 @@ function Iletisim() {
         <Baslik id="il-b">{t("Yaptırmak istediğin bir şey varsa yaz.", "If there’s something you want built, write to me.")}</Baslik>
         <RollText className="posta" href="mailto:eymen@akts.tr" text="eymen@akts.tr" />
         <div className="iletisim-alt">
-          <Magnetic strength="soft"><CopyButton value="eymen@akts.tr" variant="label" size="lg" tone="solid" effect="morph" label={t("Adresi kopyala", "Copy address")} copiedLabel={t("Kopyalandı", "Copied")} /></Magnetic>
+          <CopyButton value="eymen@akts.tr" variant="label" size="lg" tone="solid" effect="morph" label={t("Adresi kopyala", "Copy address")} copiedLabel={t("Kopyalandı", "Copied")} />
           <a href="https://github.com/eymenaktas">GitHub</a>
           <a href="https://discord.com/users/1507392064206278919">Discord</a>
           <a href="https://akts.tr">akts.tr</a>
@@ -210,6 +225,9 @@ function Iletisim() {
     </section>
   );
 }
+
+const Oneri = React.lazy(() => import("@/components/oneri"));
+const EK = new URLSearchParams(location.search).has("ek");
 
 export function App() {
   const [dil, setDilD] = React.useState<Dil>(ilkDil);
@@ -223,9 +241,10 @@ export function App() {
   return (
     <DilBag.Provider value={dil}>
       <Ust setDil={setDil} />
+      {EK && <React.Suspense><Oneri /></React.Suspense>}
       <div className="sayfa">
         <main id="ana" tabIndex={-1}>
-          <Acilis /><Isler /><Uygulamalar /><Projeler /><Deneyim /><Hakkinda />
+          <Acilis /><Isler /><Uygulamalar /><Projeler /><Deneyim /><Hakkinda /><Teknolojiler />
         </main>
         <Perde><Iletisim /><Alt /></Perde>
       </div>

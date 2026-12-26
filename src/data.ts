@@ -78,14 +78,6 @@ export const PROJELER: Proje[] = [
     d: ["Aynı veride MLP ve CNN karşılaştırması, canlı demoyla.", "An MLP and a CNN compared on the same data, with a live demo."] },
 ];
 
-export const BECERILER: { ad: Cift; oge: string }[] = [
-  { ad: ["Web", "Web"], oge: "TypeScript, React, Next.js, Tailwind CSS, three.js" },
-  { ad: ["Android", "Android"], oge: "Kotlin, Jetpack Compose, React Native, Wear OS" },
-  { ad: ["Makine öğrenmesi", "Machine learning"], oge: "Python, PyTorch, NumPy, ONNX" },
-  { ad: ["Sunucu", "Servers"], oge: "Node.js, PostgreSQL, Redis, Docker, Linux" },
-  { ad: ["Minecraft", "Minecraft"], oge: "Java, TrPrac, wrus.net" },
-];
-
 export const DENEYIM: { id: string; ad: string; rol: Cift; simdi: boolean }[] = [
   { id: "paketsoft", ad: "PaketSoft", rol: ["Kurucu ve developer", "Founder and developer"], simdi: true },
   { id: "blankreel", ad: "BlankReel", rol: ["Developer", "Developer"], simdi: true },
