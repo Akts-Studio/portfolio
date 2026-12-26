@@ -2,7 +2,13 @@
 
 Güncelleme: 2026-12-26 | Son araç: claude
 
-## 2026-12-26 akşam: akts UI ve kaydırma sahneleri (DAL `yeni-tasarim`, CANLI DEĞİL)
+## 2026-12-26 gece: nötr dil, canlı kayıtlar, etkileşim (DAL `yeni-tasarim`, CANLI DEĞİL)
+
+- Sahneli sürüm beğenilmedi. Şimdi: Geist, nötr zemin, işlerde sessiz site kaydı (`public/assets/kayit`, 60 kare), markaların kendi logoları (`assets/marka`), akts UI `contour-field` arka planı, imleçle eğilen ekranlar, ad üstüne gelince izleyen önizleme (`src/lib/hareket.ts`), kendi bölümü olan Deneyim.
+- Tuzak: 24 karelik video oynarken tarayıcı sayfayı 30 kareye düşürüyor; kayıtlar 60 kare olmalı. `contour-field` rengi canvas'ta, `.cizgiler canvas { color: inherit }` şart.
+- Sıradaki: Eymen'in görüşü. Safari ve gerçek telefonda denenmedi.
+
+## 2026-12-26 akşam (ESKİ, beğenilmedi): akts UI ve kaydırma sahneleri (DAL `yeni-tasarim`, CANLI DEĞİL)
 
 - Bileşenler akts UI'den (`node scripts/akts-ui.mjs ~/Developer/akts-studio-ui`, liste `src/registry/akts/SOURCE.json`). `--akts-*` renkleri sitenin `--t` temasına bağlı; `.iletisim` için eşleme yinelenir.
 - İşler tam ekran yapışık sahneler. Kaydırma hareketi yalnız CSS `animation-timeline` (JS yok); desteklemeyen tarayıcı son hâli görür. Üzerine gelme `transform`, kaydırma `translate/scale/rotate` kullanır.

@@ -10,13 +10,11 @@ export interface Calisma {
   rol: Cift;
   ozet: Cift;
   madde: Cift[];
-  /** assets/ekran/<id>-tel.webp var mı */
-  tel?: boolean;
 }
 
 export const CALISMALAR: Calisma[] = [
   {
-    id: "paketsoft", tel: true, ad: "PaketSoft", url: "https://paketsoft.com", alan: "paketsoft.com",
+    id: "paketsoft", ad: "PaketSoft", url: "https://paketsoft.com", alan: "paketsoft.com",
     rol: ["Kurucu ve developer", "Founder and developer"],
     ozet: ["İşletmelerin kendi online mağazasını açtığı e-ticaret altyapısı. Ücretsiz alt alan adıyla başlanıyor, istenince kendi alan adına bağlanıyor.",
       "The e-commerce platform businesses use to open their own online store. You start on a free subdomain and connect your own domain when you want."],
@@ -27,7 +25,7 @@ export const CALISMALAR: Calisma[] = [
     ],
   },
   {
-    id: "avantaj", tel: true, ad: "Avantaj Depo", url: "https://avantajdepo.com", alan: "avantajdepo.com",
+    id: "avantaj", ad: "Avantaj Depo", url: "https://avantajdepo.com", alan: "avantajdepo.com",
     rol: ["Mağaza ve stok uygulaması", "Store and stock app"],
     ozet: ["Elektrikli el aletleri, banyo, bahçe ve güvenlik ürünleri satan mağaza. PaketSoft’un üzerinde çalışıyor.",
       "A store selling power tools, bathroom, garden and security products. It runs on PaketSoft."],
@@ -37,7 +35,7 @@ export const CALISMALAR: Calisma[] = [
     ],
   },
   {
-    id: "blankreel", tel: true, ad: "BlankReel", url: "https://blankreel.com", alan: "blankreel.com",
+    id: "blankreel", ad: "BlankReel", url: "https://blankreel.com", alan: "blankreel.com",
     rol: ["Developer", "Developer"],
     ozet: ["Kodla kısa video üreten API. Sahneleri JSON olarak gönderiyorsun; TikTok, Shorts ve Reels için hazır dikey video dönüyor.",
       "An API that makes short video with code. You send the scenes as JSON; you get back a vertical video ready for TikTok, Shorts and Reels."],
@@ -58,7 +56,7 @@ export const UYGULAMALAR: Uygulama[] = [
     d: ["Yağ yakarken kası korumak için. Tabağın fotoğrafından yemeği ve gramını çıkarıyor.", "For keeping muscle while burning fat. It reads the food and grams off a photo of your plate."], },
 ];
 
-export interface Proje { ad: Cift; url: string; logo?: string; d: Cift; olcu?: Cift; tur: Cift }
+export interface Proje { ad: Cift; url: string; logo: string; d: Cift; olcu?: Cift; tur: Cift }
 export const PROJELER: Proje[] = [
   { ad: ["Türkçe Spam Modeli", "Turkish Spam Model"], url: "https://github.com/Akts-Studio/turkce-spam-modeli", logo: "spam.svg", tur: ["Makine öğrenmesi", "Machine learning"], olcu: ["%97,1 doğruluk", "97.1% accuracy"],
     d: ["Türkçe e-postalar için spam sınıflandırıcı. Aktaş Mail’de üretimde çalışıyor.", "A spam classifier for Turkish email, in production in Aktaş Mail."] },
@@ -88,9 +86,9 @@ export const BECERILER: { ad: Cift; oge: string }[] = [
   { ad: ["Minecraft", "Minecraft"], oge: "Java, TrPrac, wrus.net" },
 ];
 
-export const DENEYIM: { ad: string; logo: string; rol: Cift; simdi: boolean }[] = [
-  { ad: "PaketSoft", logo: "assets/logo/paketsoft.svg", rol: ["Kurucu ve developer", "Founder and developer"], simdi: true },
-  { ad: "BlankReel", logo: "assets/logo/blankreel.svg", rol: ["Developer", "Developer"], simdi: true },
-  { ad: "TrPrac", logo: "assets/trprac.webp", rol: ["Kurucu, Minecraft sunucusu", "Founder, Minecraft server"], simdi: false },
-  { ad: "wrus.net", logo: "assets/wrus.webp", rol: ["Eklenti geliştiricisi, Minecraft sunucusu", "Plugin developer, Minecraft server"], simdi: false },
+export const DENEYIM: { id: string; ad: string; rol: Cift; simdi: boolean }[] = [
+  { id: "paketsoft", ad: "PaketSoft", rol: ["Kurucu ve developer", "Founder and developer"], simdi: true },
+  { id: "blankreel", ad: "BlankReel", rol: ["Developer", "Developer"], simdi: true },
+  { id: "trprac", ad: "TrPrac", rol: ["Owner, Minecraft sunucusu", "Owner, Minecraft server"], simdi: false },
+  { id: "wrus", ad: "wrus.net", rol: ["Developer, Minecraft sunucusu", "Developer, Minecraft server"], simdi: false },
 ];

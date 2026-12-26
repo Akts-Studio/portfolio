@@ -1,14 +1,15 @@
 import * as React from "react";
 import { BECERILER, CALISMALAR, DENEYIM, PROJELER, UYGULAMALAR, type Calisma, type Dil } from "@/data";
 import { DilBag, dilKaydet, ilkDil, useT, varlik } from "@/lib/site";
-import { Alt, Baslik, Masaustu, Ok, Telefon, Ust } from "@/components/parca";
+import { Amblem, Anma, Kayit, Marka } from "@/components/kayit";
+import { Alt, Baslik, Ok, Telefon, Ust } from "@/components/parca";
 import { Button } from "@/registry/akts/button/button";
+import { useEgim } from "@/lib/hareket";
+import { ContourField } from "@/registry/akts/contour-field/contour-field";
 import { CopyButton } from "@/registry/akts/copy-button/copy-button";
 import { FocusGrid } from "@/registry/akts/focus-grid/focus-grid";
 import { RollText } from "@/registry/akts/roll-text/roll-text";
 import { ScrollReveal } from "@/registry/akts/scroll-reveal/scroll-reveal";
-import { TextAnimate } from "@/registry/akts/text-animate/text-animate";
-import { Timeline } from "@/registry/akts/timeline/timeline";
 
 const BASLIK = {
   tr: ["Eymen Aktaş · Web, Android ve makine öğrenmesi", "Eymen Aktaş (aka Nemy). PaketSoft'un kurucusu, BlankReel'de developer. Yayındaki e-ticaret, uygulama, oyun ve makine öğrenmesi işleri."],
@@ -19,42 +20,40 @@ function Acilis() {
   const t = useT();
   return (
     <section className="acilis kap" aria-labelledby="ad">
-      <TextAnimate as="h1" id="ad" text="Eymen Aktaş" effect="rise" by="letter" stagger={34} inView={false} />
-      <img className="portre" src={varlik("assets/profile.jpg")} width={512} height={512} alt={t("Eymen’in logosu: turuncu zeminde Snoopy", "Eymen’s logo: Snoopy on orange")} fetchPriority="high" />
-      <div className="giris-yazi">
-        <p>{t("PaketSoft’un kurucusuyum, BlankReel’de developer’ım. Online mağaza, mobil uygulama ve oyun geliştiriyor, kendi makine öğrenmesi modellerimi eğitiyorum.",
-          "I’m the founder of PaketSoft and a developer at BlankReel. I build online stores, mobile apps and games, and train my own machine learning models.")}</p>
-        <p className="acilis-dugme">
-          <Button asChild size="lg"><a href="mailto:eymen@akts.tr">{t("Birlikte çalışalım", "Work with me")}</a></Button>
-          <Button asChild size="lg" tone="outline"><a href="https://github.com/eymenaktas">GitHub</a></Button>
-        </p>
+      <ContourField className="cizgiler" terrain="ridge" density="fine" />
+      <div className="kim">
+        <img src={varlik("assets/profile.jpg")} width={512} height={512} alt={t("Eymen’in logosu: turuncu zeminde Snoopy", "Eymen’s logo: Snoopy on orange")} fetchPriority="high" />
+        <h1 id="ad">Eymen Aktaş</h1>
       </div>
+      <p className="soz">
+        {t("Online mağaza, mobil uygulama ve makine öğrenmesi modelleri geliştiriyorum.", "I build online stores, mobile apps and machine learning models.")}{" "}
+        <span>
+          {t("", "Founder of ")}<Anma id="paketsoft" ad="PaketSoft" href="https://paketsoft.com" />{t("’un kurucusuyum, ", ", developer at ")}
+          <Anma id="blankreel" ad="BlankReel" href="https://blankreel.com" />{t("’de developer’ım.", ".")}
+        </span>
+      </p>
+      <p className="acilis-dugme">
+        <Button asChild size="lg"><a href="mailto:eymen@akts.tr">{t("Birlikte çalışalım", "Work with me")}</a></Button>
+        <Button asChild size="lg" tone="outline"><a href="https://github.com/eymenaktas">GitHub</a></Button>
+      </p>
     </section>
   );
 }
 
-/** Bir iş, bir ekran. Büyük ekranda sahneler üst üste kayar; altta kalan geri çekilir (index.css, "Sahneler"). */
-function Sahne({ c, sira }: { c: Calisma; sira: number }) {
+function Is({ c }: { c: Calisma }) {
   const t = useT();
-  // Klavyeyle altta kalmış bir sahneye dönülürse sayfa o sahnenin yerine gider.
-  const odak = (e: React.FocusEvent<HTMLElement>) => {
-    if (!e.target.matches(":focus-visible")) return;
-    const ust = e.currentTarget.parentElement!, sabit = getComputedStyle(e.currentTarget).position === "sticky";
-    if (sabit) window.scrollTo({ top: ust.getBoundingClientRect().top + scrollY + sira * e.currentTarget.offsetHeight });
-  };
   return (
-    <article className={`sahne ${c.id}`} onFocus={odak} style={{ "--ad": `--s${sira}`, "--ust": `--s${sira + 1}` } as React.CSSProperties}>
-      <div className="sahne-ic">
-        <div className="sahne-yazi">
-          <h3>{c.ad}</h3>
-          <p className="rol">{t(...c.rol)}</p>
+    <article className="is">
+      <div className="yuzey"><Kayit ad={c.id} etiket={t(`${c.ad} sitesinin kaydı`, `Recording of the ${c.ad} site`)} /></div>
+      <div className="is-yazi">
+        <h3><Marka id={c.id} ad={c.ad} /></h3>
+        <div>
           <p className="ozet">{t(...c.ozet)}</p>
           <ul>{c.madde.map((m) => <li key={m[0]}>{t(...m)}</li>)}</ul>
-          <Button asChild size="lg"><a href={c.url}>{c.alan}<Ok /></a></Button>
         </div>
-        <div className="sahne-ekran" aria-hidden>
-          <Masaustu ad={c.id} />
-          {c.tel && <Telefon ad={c.id + "-tel"} />}
+        <div className="is-son">
+          <p>{t(...c.rol)}</p>
+          <a className="git" href={c.url}>{c.alan}<Ok /></a>
         </div>
       </div>
     </article>
@@ -64,11 +63,16 @@ function Sahne({ c, sira }: { c: Calisma; sira: number }) {
 function Isler() {
   const t = useT();
   return (
-    <section id="isler" aria-labelledby="isler-b">
+    <section id="isler" className="kap" aria-labelledby="isler-b">
       <h2 id="isler-b" className="sr-only">{t("Seçilmiş işler", "Selected work")}</h2>
-      <div className="sahneler">{CALISMALAR.map((c, i) => <Sahne c={c} sira={i} key={c.id} />)}</div>
+      {CALISMALAR.map((c) => <Is c={c} key={c.id} />)}
     </section>
   );
+}
+
+function EgikTelefon({ id }: { id: string }) {
+  const egim = useEgim<HTMLSpanElement>();
+  return <span className="yuzey" ref={egim}><Telefon ad={id} /></span>;
 }
 
 function Uygulamalar() {
@@ -79,8 +83,8 @@ function Uygulamalar() {
       <FocusGrid className="uyg" effect="dim" lift={false}>
         {UYGULAMALAR.map((u) => (
           <a href={u.url} key={u.id} id={u.id}>
-            <span className={`cekim ${u.id}`}><Telefon ad={u.id} /></span>
-            <h3>{u.ad}</h3>
+            <EgikTelefon id={u.id} />
+            <h3><img src={varlik(`assets/logo/${u.id}.${u.id === "studytrack" ? "webp" : "svg"}`)} width={32} height={32} alt="" loading="lazy" />{u.ad}</h3>
             <p>{t(...u.d)}</p>
             <span className="git">{u.alan}<Ok /></span>
           </a>
@@ -107,8 +111,8 @@ function Projeler() {
         {PROJELER.map((p) => (
           <li key={p.url} onPointerEnter={(e) => e.pointerType === "mouse" && git(e)} onFocus={git}>
             <a href={p.url}>
-              <h3>{t(...p.ad)}</h3>
-              <p>{t(...p.d)}</p>
+              <img src={varlik(`assets/logo/${p.logo}`)} width={40} height={40} alt="" loading="lazy" />
+              <div><h3>{t(...p.ad)}</h3><p>{t(...p.d)}</p></div>
               <span className="tur">{p.olcu ? t(...p.olcu) : t(...p.tur)}</span>
               <Ok />
             </a>
@@ -119,26 +123,42 @@ function Projeler() {
   );
 }
 
+/** Her satır ekrana girdikçe çizgi oraya iner ve logo yerine oturur; imleçle öteki satırlar geri çekilir. */
+function Deneyim() {
+  const t = useT();
+  return (
+    <section className="kap bolum" aria-labelledby="dn-b">
+      <Baslik id="dn-b">{t("Deneyim", "Experience")}</Baslik>
+      <ol className="deneyim">
+        {DENEYIM.map((d) => <DeneyimSatiri d={d} key={d.ad} />)}
+      </ol>
+    </section>
+  );
+}
+function DeneyimSatiri({ d }: { d: (typeof DENEYIM)[number] }) {
+  const t = useT(), egim = useEgim<HTMLLIElement>();
+  return (
+    <li ref={egim}>
+      <span className="karo" aria-hidden><Amblem id={d.id} /></span>
+      <h3>{d.ad}</h3>
+      <p>{t(...d.rol)}</p>
+      <span className={d.simdi ? "zaman simdi" : "zaman"}>{d.simdi ? t("Şu an", "Now") : t("Önce", "Earlier")}</span>
+    </li>
+  );
+}
+
 function Hakkinda() {
   const t = useT();
   return (
     <section className="kap bolum hakkinda" id="hakkinda" aria-labelledby="hk-b">
       <Baslik id="hk-b">{t("Hakkımda", "About")}</Baslik>
-      <ScrollReveal className="hk-ilk">{t("Zamanımın çoğu PaketSoft’ta geçiyor: işletmelerin kendi mağazasını açtığı altyapıyı kurdum ve geliştiriyorum. Yanında BlankReel’de, kodla video üreten API’nin developer’ıyım.",
+      <ScrollReveal className="hk-ilk" pace="fast">{t("Zamanımın çoğu PaketSoft’ta geçiyor: işletmelerin kendi mağazasını açtığı altyapıyı kurdum ve geliştiriyorum. Yanında BlankReel’de, kodla video üreten API’nin developer’ıyım.",
           "Most of my time goes into PaketSoft: I built the platform businesses use to open their own store, and I keep developing it. Alongside that I’m a developer at BlankReel, on the API that makes video with code.")}</ScrollReveal>
       <div className="hk-yazi">
-        <p>{t("Kod yazmaya Minecraft’ta başladım. TrPrac’ı kurup yönettim, wrus.net’in developer ekibinde eklenti yazdım. Bir işin yalnız kod kısmında değil, insan ve organizasyon kısmında da bulunmuş olmak çok şey öğretti.",
-          "I started coding in Minecraft. I founded and ran TrPrac, and wrote plugins on wrus.net’s developer team. Being part of the people and organisation side of a project, not just the code, taught me a lot.")}</p>
+        <p>{t("Kod yazmaya Minecraft’ta başladım. TrPrac’ın owner’ıydım, wrus.net’in developer ekibindeydim. Bir işin yalnız kod kısmında değil, insan ve organizasyon kısmında da bulunmuş olmak çok şey öğretti.",
+          "I started coding in Minecraft. I was the owner of TrPrac and part of wrus.net’s developer team. Being part of the people and organisation side of a project, not just the code, taught me a lot.")}</p>
         <p>{t("Diğer yarım makine öğrenmesi. Bir kavramı anladığımı düşündüğümde onu yalnız NumPy ile yeniden yazıyor, sonra PyTorch ile kurup karşılaştırıyorum.",
           "My other half is machine learning. When I think I’ve understood a concept, I rewrite it with nothing but NumPy, then build it in PyTorch and compare.")}</p>
-      </div>
-      <div className="deneyim">
-        <h3>{t("Deneyim", "Experience")}</h3>
-        <Timeline effect="draw" items={DENEYIM.map((d) => ({
-          title: d.ad, description: t(...d.rol), time: d.simdi ? t("Şu an", "Now") : t("Önce", "Earlier"),
-          status: d.simdi ? "current" as const : "done" as const,
-          icon: <img src={varlik(d.logo)} width={34} height={34} alt="" loading="lazy" />,
-        }))} />
       </div>
       <h3 className="bec-b">{t("Beceriler", "Skills")}</h3>
       <dl className="beceri">
@@ -152,7 +172,7 @@ function Iletisim() {
   const t = useT();
   return (
     <section className="iletisim" id="iletisim" aria-labelledby="il-b">
-      <div className="iletisim-zemin" aria-hidden />
+      <ContourField className="cizgiler" terrain="tide" density="fine" />
       <div className="kap">
         <Baslik id="il-b">{t("Yaptırmak istediğin bir şey varsa yaz.", "If there’s something you want built, write to me.")}</Baslik>
         <RollText className="posta" href="mailto:eymen@akts.tr" text="eymen@akts.tr" />
@@ -180,7 +200,7 @@ export function App() {
     <DilBag.Provider value={dil}>
       <Ust setDil={setDil} />
       <main id="ana" tabIndex={-1}>
-        <div>{/* Açılış yalnız işler üstünden geçerken yapışık kalır. */}<Acilis /><Isler /></div><Uygulamalar /><Projeler /><Hakkinda /><Iletisim />
+        <Acilis /><Isler /><Uygulamalar /><Projeler /><Deneyim /><Hakkinda /><Iletisim />
       </main>
       <Alt />
     </DilBag.Provider>

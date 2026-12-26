@@ -350,6 +350,23 @@ tr[data-motion="fade"]{animation: akts-dt-fade calc(300ms * var(--akts-motion, 1
 }
 @media (prefers-reduced-motion: reduce){.t-matrix i{animation: none !important;}
 }
+.akts-contours{position: relative;
+  isolation: isolate;
+  width: 100%;
+  min-height: 240px;
+  overflow: hidden;
+  border-radius: var(--akts-radius-rounded);
+  background: linear-gradient(
+    transparent,
+    color-mix(in oklab, var(--akts-primary) 7%, transparent)
+  );}
+.akts-contours canvas{position: absolute;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  color: var(--akts-primary);
+  touch-action: pan-y;}
 @keyframes akts-ca{ 0%, 100% { transform: translate(0, 0); } 35% { transform: translate(86px, 42px); } 70% { transform: translate(24px, 76px); } }
 @keyframes akts-blink{ 0%,49% { opacity: 1; } 50%,100% { opacity: 0; } }
 :where([class^="akts-"], [class*=" akts-"]) :is(button, a[href], summary, [role="button"], [role="tab"], [role="option"], [role="switch"], [role="slider"], [tabindex]:not([tabindex="-1"])):focus-visible{outline: 2px solid var(--akts-ring);

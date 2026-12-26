@@ -10,11 +10,7 @@ export const Ok = () => (
   <svg className="ok" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden><path d="M4 12 12 4M5.5 4H12v6.5" /></svg>
 );
 
-/** Gerçek ekran görüntüleri: public/assets/ekran. Yanlarındaki metin aynı işi anlattığı için süs sayılır. */
-export const Masaustu = ({ ad }: { ad: string }) => {
-  const y = (w: number) => varlik(`assets/ekran/${ad}-${w}.webp`);
-  return <img className="masa" src={y(1800)} srcSet={`${y(900)} 900w, ${y(1800)} 1800w`} sizes="(max-width: 820px) 100vw, 68vw" width={1800} height={1125} alt="" loading="lazy" decoding="async" />;
-};
+/** Uygulamaların gerçek ekran görüntüsü; yanındaki metin aynı işi anlattığı için süs sayılır. */
 export const Telefon = ({ ad }: { ad: string }) => (
   <img className="tel" src={varlik(`assets/ekran/${ad}.webp`)} width={540} height={1180} alt="" loading="lazy" decoding="async" />
 );

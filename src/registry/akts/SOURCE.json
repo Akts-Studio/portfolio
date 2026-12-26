@@ -11,10 +11,12 @@
     "focus-grid",
     "navbar",
     "roll-text",
-    "timeline"
+    "timeline",
+    "contour-field"
   ],
   "copied": [
     "button",
+    "contour-field",
     "copy-button",
     "focus-grid",
     "lib",
