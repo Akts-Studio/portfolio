@@ -63,7 +63,7 @@ export function Ust({ setDil, ana = "" }: { setDil: (d: Dil) => void; ana?: stri
   );
 }
 
-const HESAPLAR = [["GitHub", "https://github.com/eymenaktas"], ["Discord", "https://discord.com/users/1507392064206278919"], ["Akts Studio", "https://akts.tr"], ["Akts Studio UI", "https://ui.akts.tr"]];
+const HESAPLAR = [["GitHub", "https://github.com/eymenaktas"], ["Discord", "https://akts.tr/discord"], ["Akts Studio", "https://akts.tr"], ["Akts Studio UI", "https://ui.akts.tr"]];
 
 /** Kapanış: solda el yazısı imza (soldan sağa yazılır gibi açılır), sağda bağlantılar. */
 export function Alt() {

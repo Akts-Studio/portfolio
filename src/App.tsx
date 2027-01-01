@@ -43,6 +43,7 @@ function Acilis() {
           <Dugme href="mailto:eymen@akts.tr">{t("Birlikte çalışalım", "Work with me")}</Dugme>
         </Annotation>
         <Dugme href="https://github.com/eymenaktas" tone="outline">GitHub</Dugme>
+        <Dugme href="https://akts.tr/discord" tone="outline">Discord</Dugme>
       </div>
     </section>
   );

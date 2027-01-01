@@ -204,7 +204,8 @@ main.sade .sira { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 36px; }
 }
 @media (max-width: 700px) { .uyg.uyg { grid-template-columns: 1fr; gap: 48px; } .uyg .yuzey { padding-inline: 26%; } }
 
-@media (max-width: 480px) { .not .akts-annot-arrow { left: 14px; } .not .akts-annot-note { left: 66px; font-size: 1.4375rem; } }
+.acilis { overflow-x: clip; }
+@media (max-width: 480px) { .acilis-dugme { padding-bottom: 0; } .acilis-dugme .not { flex-basis: 100%; margin-bottom: 56px; } .not .akts-annot-arrow { left: 14px; } .not .akts-annot-note { left: 66px; font-size: 1.4375rem; } }
 @media (max-width: 360px) { .acilis-dugme { flex-wrap: nowrap; gap: 8px; } .acilis-dugme a { padding-inline: 16px; } .not .akts-annot-note { left: 58px; font-size: 1.3125rem; } }
 
 /* Kapanış */
